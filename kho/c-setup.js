@@ -60,7 +60,7 @@ function setupScene(scene) {
   /* 2 bubbles in rain */
   { top(2, water(2.1), 0, 0, 0); const bubs = []; for (let i = 0; i < 9; i++) { const b = new T.Mesh(new T.SphereGeometry(0.28, 12, 8, 0, 6.283, 0, Math.PI / 2), M('#e8f6ff', { transparent: true, opacity: 0.55, roughness: 0.05, emissive: new T.Color('#4a8acc'), emissiveIntensity: 0.3 })); top(2, b, Math.cos(i * 2.4) * (0.4 + (i % 3) * 0.45), 0.12, Math.sin(i * 2.4) * (0.4 + (i % 3) * 0.4)); b.userData.ph = i * 0.37; bubs.push(b); }
     const rain = []; for (let i = 0; i < 24; i++) { const r = new T.Mesh(new T.BoxGeometry(0.03, 0.5, 0.03), basic('#cfe6ff', { transparent: true, opacity: 0.7 })); top(2, r, (rnd() - 0.5) * 3.6, 3, (rnd() - 0.5) * 3); r.userData.ph = rnd(); rain.push(r); }
-    const cl = cloud(1.1); top(2, cl, 0, 5.2, -0.5); s.sim.bub = { bubs, rain }; }
+    const cl = cloud(0.9); top(2, cl, 0, 4.1, -1.4); s.sim.bub = { bubs, rain }; }
   /* 3 stick line on water */
   { top(3, water(2.1, '#3a78b8'), 0, 0, 0); const stick = mk(new T.CylinderGeometry(0.05, 0.05, 2.4, 5), '#7a5236'); top(3, stick, 0, 1.0, 0); stick.rotation.z = 0.5;
     const trail = []; for (let i = 0; i < 16; i++) { const tr = new T.Mesh(new T.BoxGeometry(0.24, 0.02, 0.06), basic('#e8f6ff', { transparent: true })); top(3, tr, -1.6 + i * 0.21, 0.14, 0); trail.push(tr); }
