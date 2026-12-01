@@ -532,12 +532,14 @@
   KC.comb = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ff9fb2'); KC.box(T, 0.9, 0.16, 0.06, m, 0.04, g, 0, 0.1, 0); for (let i = 0; i < 11; i++) KC.box(T, 0.035, 0.2, 0.05, m, 0.015, g, -0.4 + i * 0.08, -0.06, 0); return g; };
   /* one loose hair strand (soft curl), length ~0.6 */
   KC.hairStrand = (T, c) => { const m = new T.Mesh(new T.TorusGeometry(0.3, 0.012, 6, 24, 2.2 + Math.random() * 1.2), KC.mat(T, c || '#3a2a20')); m.userData.noCast = true; return m; };
-  /* 2D product-photo card for the HUD (real seller photo, affiliate clips). img: HTMLImageElement; a: 0..1 (pop-in); note under the card. */
-  KC.photoCard = (g, img, cx, cy, w, a, note) => { if (!img || !img.complete || !img.naturalWidth || a <= 0) return; const h = w * img.naturalHeight / img.naturalWidth, s = 0.85 + 0.15 * Math.min(1, a) + 0.04 * Math.sin(Math.min(1, a) * PI);
-    g.save(); g.globalAlpha = Math.min(1, a); g.translate(cx, cy); g.scale(s, s); g.rotate(-0.025);
+  /* 2D product-photo card for the HUD (real seller photo, affiliate clips). img: HTMLImageElement; a: 0..1 (pop-in); note under the card; o.shine: 0..1 sweep phase (light band across the photo), o.tilt */
+  KC.photoCard = (g, img, cx, cy, w, a, note, o) => { o = o || {}; if (!img || !img.complete || !img.naturalWidth || a <= 0) return; const h = w * img.naturalHeight / img.naturalWidth, k = Math.min(1, a), s = 0.6 + 0.4 * k + 0.12 * Math.sin(k * PI);
+    g.save(); g.globalAlpha = k; g.translate(cx, cy); g.scale(s, s); g.rotate(o.tilt == null ? -0.025 : o.tilt);
     g.shadowColor = 'rgba(120,70,40,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = '#fff8ec'; g.beginPath(); g.roundRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36 + (note ? 44 : 0), 34); g.fill(); g.shadowColor = 'transparent';
     g.strokeStyle = '#f4b487'; g.lineWidth = 6; g.stroke();
-    g.save(); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 22); g.clip(); g.drawImage(img, -w / 2, -h / 2, w, h); g.restore();
+    g.save(); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 22); g.clip(); g.drawImage(img, -w / 2, -h / 2, w, h);
+    if (o.shine != null && o.shine > 0 && o.shine < 1) { const x = -w / 2 - 200 + (w + 400) * o.shine, gr = g.createLinearGradient(x - 90, 0, x + 90, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.transform(1, 0, -0.35, 1, 0, 0); g.fillRect(x - 90, -h, 180, h * 2); }
+    g.restore();
     if (note) { g.font = '600 26px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#9a7a66'; g.fillText(note, 0, h / 2 + 30); }
     g.restore(); };
   /* sit on a chair/bed with the legs stretched forward (+z): hides the standing legs, adds two straight legs + shoes. o: { pants, shoes, len (0.95), drop (0.12) } */
@@ -545,6 +547,31 @@
     ch.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false));
     for (const s of [-1, 1]) { const lg = cyl(T, 0.13, 0.12, L, pm, s * 0.17, hy - (o.drop || 0.12) / 2, L / 2 + 0.05, ch, 14); lg.rotation.x = PI / 2 + Math.atan2(o.drop || 0.12, L);
       const sh = sph(T, 0.16, sm, s * 0.18, hy - (o.drop || 0.12) + 0.08, L + 0.08, ch); sh.scale.set(1, 1.3, 0.65); } return ch; };
+  /* outlined caption-style text drawn in the HUD (for animated numbers). o: { w:800, stroke, lw, scale, align } */
+  KC.outText = (g, text, x, y, px, color, a, o) => { if (a <= 0) return; o = o || {}; g.save(); g.globalAlpha = Math.min(1, a); g.translate(x, y); const sc = o.scale || 1; g.scale(sc, sc);
+    g.font = (o.w || 800) + ' ' + px + 'px Kanit,sans-serif'; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.shadowColor = 'rgba(140,80,50,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6; g.lineWidth = px * 0.36; g.strokeStyle = o.outer || '#f4b487'; g.strokeText(text, 0, 0); g.shadowColor = 'transparent';
+    g.lineWidth = px * 0.26; g.strokeStyle = o.stroke || '#fff6e8'; g.strokeText(text, 0, 0); g.fillStyle = color; g.fillText(text, 0, 0); g.restore(); };
+  /* spinning starburst sticker (discount badge). lines: [[text, px], ...] */
+  KC.starBadge = (g, x, y, r, lines, t, a, c) => { if (a <= 0) return; const k = Math.min(1, a), s = k < 1 ? 0.3 + 0.7 * k + 0.35 * Math.sin(k * PI) : 1 + 0.05 * Math.sin(t * 7);
+    g.save(); g.globalAlpha = k; g.translate(x, y); g.scale(s, s); g.save(); g.rotate(t * 0.5); g.beginPath(); for (let i = 0; i < 32; i++) { const rr = i % 2 ? r * 0.82 : r, an = i / 32 * TAU; g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } g.closePath();
+    g.shadowColor = 'rgba(140,40,30,.4)'; g.shadowBlur = 20; g.fillStyle = c || '#ff4d3d'; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 8; g.strokeStyle = '#fff6e8'; g.stroke(); g.restore();
+    g.rotate(-0.12); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tot = lines.reduce((q, l) => q + l[1] * 1.05, 0); let yy = -tot / 2;
+    for (const [tx, px] of lines) { g.font = '800 ' + px + 'px Kanit,sans-serif'; g.fillText(tx, 0, yy + px * 0.55); yy += px * 1.05; } g.restore(); };
+  /* pulsing CTA button with a light sweep and an arrow down-left to the shop basket */
+  KC.ctaButton = (g, x, y, text, t, a, o) => { if (a <= 0) return; o = o || {}; const k = Math.min(1, a), s = (0.5 + 0.5 * k + 0.2 * Math.sin(k * PI)) * (1 + 0.05 * Math.sin(t * 8)), w = o.w || 540, h = 110;
+    g.save(); g.globalAlpha = k; g.translate(x, y); g.save(); g.scale(s, s);
+    g.shadowColor = 'rgba(140,80,50,.45)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.fillStyle = o.color || KC.pal.orange; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.shadowColor = 'transparent';
+    g.save(); g.clip(); const ph = (t * 0.7) % 1, sx = -w / 2 - 150 + (w + 300) * ph, gr = g.createLinearGradient(sx - 60, 0, sx + 60, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(sx - 60, -h, 120, h * 2); g.restore();
+    g.lineWidth = 8; g.strokeStyle = '#fff6e8'; g.stroke(); g.font = '800 56px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff8ec'; g.fillText(text, 0, 3); g.restore();
+    const b = 10 * Math.sin(t * 6); g.translate(-w / 2 - 20 - b * 0.6, 40 + b); g.rotate(0.75); g.fillStyle = o.color || KC.pal.orange; g.strokeStyle = '#fff6e8'; g.lineWidth = 7; g.beginPath(); g.moveTo(-16, -60); g.lineTo(16, -60); g.lineTo(16, 0); g.lineTo(40, 0); g.lineTo(0, 50); g.lineTo(-40, 0); g.lineTo(-16, 0); g.closePath(); g.stroke(); g.fill(); g.restore(); };
+  /* 2D sparkle burst (0.7 s from t0) around a point */
+  KC.burst2D = (g, x, y, t, t0, r, n) => { const s = t - t0; if (s < 0 || s > 0.8) return; r = r || 260; n = n || 14; const k = s / 0.8, e = 1 - (1 - k) * (1 - k);
+    g.save(); g.globalAlpha = 1 - k; for (let i = 0; i < n; i++) { const an = i / n * TAU + 0.3, d = r * (0.45 + 0.55 * e), px = x + Math.cos(an) * d, py = y + Math.sin(an) * d, sz = (i % 2 ? 16 : 26) * (1 - k * 0.6);
+      g.fillStyle = i % 3 === 0 ? '#ffd166' : i % 3 === 1 ? '#ffffff' : '#ff9fb2'; g.beginPath(); for (let j = 0; j < 8; j++) { const rr = j % 2 ? sz * 0.35 : sz, aa = j / 8 * TAU; g.lineTo(px + Math.cos(aa) * rr, py + Math.sin(aa) * rr); } g.closePath(); g.fill(); } g.restore(); };
+  /* 3D confetti: KC.confetti(T, scene, n, box) then KC.confettiAt(list, t, t0) (falls from the top of box after t0) */
+  KC.confetti = (T, scene, n, b) => { b = b || [-5, 5, 9, 12, -4, 3]; const L = []; for (let i = 0; i < n; i++) { const m = mesh(T, KC.rbox(T, 0.22, 0.04, 0.13, 0.02), KC.mat(T, KC.pal.candy[i % 6]), 0, 0, 0, scene); m.userData = { x: b[0] + rnd() * (b[1] - b[0]), y: b[2] + rnd() * (b[3] - b[2]), z: b[4] + rnd() * (b[5] - b[4]), sp: 1.2 + rnd() * 1.4, ph: rnd() * 6, d: rnd() * 0.6 }; m.userData.noCast = true; m.visible = false; L.push(m); } return L; };
+  KC.confettiAt = (L, t, t0) => L.forEach((m) => { const u = m.userData, s = t - t0 - u.d; m.visible = s > 0 && u.y - s * u.sp > 0.05; if (!m.visible) return; m.position.set(u.x + 0.4 * Math.sin(s * 2 + u.ph), u.y - s * u.sp, u.z + 0.3 * Math.cos(s * 1.7 + u.ph)); m.rotation.set(s * 3 + u.ph, s * 2, s * 4); });
 })();
 
 /* ---------- v1.6 everyday-life props (Dec 2026, "วิธีใช้ชีวิตให้มีความสุขในทุกวัน") ----------
