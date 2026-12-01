@@ -145,7 +145,7 @@
       S.stove.userData.flame.scale.set(1 + 0.12 * Math.sin(t * 17), 1 + 0.2 * Math.sin(t * 13), 1);
       S.breath.forEach((p, i) => { const s = (t * 0.6 + i / 3) % 1, on = fb && t > FB0 + 0.6; p.visible = on; if (!on) return; hp(S.yg, 2.25); p.position.set(S.v.x + 0.2 + s * 0.9, S.v.y + s * 0.5, S.v.z + 0.55 + s * 0.4); p.scale.setScalar(0.12 + s * 0.3); p.userData.mat.opacity = 0.7 * (1 - s); });
       // ---------- labels ----------
-      const pop = (k, a, b, pos) => { const l = S.lab[k], on = win(t, a, b); l.visible = on; if (!on) return; const kk = U.easeBack(cl((t - a) / 0.35)) * (1 - cl((t - b + 0.3) / 0.3)), bs = l.userData.base; l.scale.set(bs[0] * kk, bs[1] * kk, 1); if (pos) l.position.copy(pos); };
+      const pop = (k, a, b, pos) => { const l = S.lab[k], on = win(t, a, b); l.visible = on; if (!on) return; if (!l.userData.fixed && document.fonts && document.fonts.check('800 40px Kanit')) { const tx = l.userData.txt; l.userData.txt = null; l.userData.set(tx); l.userData.fixed = true; } const kk = U.easeBack(cl((t - a) / 0.35)) * (1 - cl((t - b + 0.3) / 0.3)), bs = l.userData.base; l.scale.set(bs[0] * kk, bs[1] * kk, 1); if (pos) l.position.copy(pos); };
       pop('hot', at('fan') + 0.6, end('fan') - 0.1, hp(S.boy, 4.0).clone().add(new T.Vector3(0.3, 0.08 * Math.sin(t * 3), 0)));
       pop('gpSay', at('gp') + 0.5, end('gp') - 0.1, hp(S.gp, 4.7).clone());
       pop('young', FB0 + 0.4, at('isan'), hp(S.yg, 4.3).clone());
@@ -155,7 +155,7 @@
       S.therm.userData.set(tv);
       const tLab = null;
       if (tLab) { S.lab.tval.userData.set(tLab); S.lab.tval.visible = true; S.therm.updateMatrixWorld(); S.v.set(0.9, S.therm.userData.yOf(tv) + 0.1, 0.4); S.therm.localToWorld(S.v); S.lab.tval.position.copy(S.v); const bs = S.lab.tval.userData.base; S.lab.tval.scale.set(bs[0], bs[1], 1); } else S.lab.tval.visible = false;
-      { S.v.set(-1.3, S.therm.userData.yOf(9.9), 0.3); S.therm.localToWorld(S.v); pop('ghost', at('gap') + 0.3, end('gap'), S.v.clone()); }
+      { S.v.set(-1.2, S.therm.userData.yOf(9.9), 1.1); S.therm.localToWorld(S.v); pop('ghost', at('gap') + 0.3, end('gap'), S.v.clone()); }
       pop('sakon', at('isan') + 0.8, end('isan') - 0.1, new T.Vector3(-9.0, 4.6 + 0.1 * Math.sin(t * 2), -0.5));
       // ---------- reason 1: planet + blankets + night ----------
       const plOn = win(t, at('r1') - 0.2, end('r1') + 0.2); S.pl.visible = plOn;
@@ -182,7 +182,7 @@
           x.fillStyle = '#7a4a32'; x.font = '800 34px Kanit'; x.textAlign = 'center'; x.fillText('เอลนีโญ', 290, 110); x.font = '600 24px Kanit'; x.fillText('ทะเลแปซิฟิก อุ่นกว่าปกติ', 290, 290); }); }
       S.coldP.forEach((p, i) => { const on = inB(t, 'r3b') && t > at('r3b') + 0.5, s = ((t - at('r3b') - 0.5) * 0.4 + i / 7) % 1; p.visible = on; if (!on) return;
         p.position.set(U.lerp(-6, 0.5, s) + (i % 3 - 1) * 1.2, U.lerp(11, 3.6, s) + 0.3 * Math.sin(i * 2 + t), U.lerp(-9, 0.8, s) + (i % 2) * 0.8); p.scale.setScalar(0.8 + 0.6 * Math.sin(PI * s)); p.userData.mat.opacity = 0.85 * Math.sin(PI * s); });
-      pop('wave', at('r3b') + 0.6, end('r3b'), new T.Vector3(-2.2, 5.3, -5.0));
+      pop('wave', at('r3b') + 0.6, end('r3b'), new T.Vector3(-2.2, 5.3, -3.6));
       // ---------- recap ----------
       ['r1', 'r2', 'r3'].forEach((k, i) => pop(k, at('recap') + 0.8 + i * 0.6, end('recap'), new T.Vector3(0.6, 7.0 - i * 0.95 + 0.06 * Math.sin(t * 2 + i), 1.2)));
       KC.sparkAt(S.snowP, t, inB(t, 'twist') || inB(t, 'pay') ? 0.6 : 0);
