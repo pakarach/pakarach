@@ -24,6 +24,8 @@ Fixed looks, button eyes (`eye:'button'`), soft smile, blush. ids: boy, girl, da
 ## Props
 KC.room, desk (top y 1.71), chair, bed (top ~1.45), nightstand (top 1.1), mug, laptop, globe, book(c,w,h,d), pencil, ball, plant, potSmall, pillow, rug, tree, house, car, dog, cat. Add new props in the same style (rounded, pastel, matte) to kit-cute.js, not inside video.js.
 
+v1.6 (Dec 2026, khwam-suk-thuk-wan.js): ticket({num}), coin, notebook(c), ring(pct, c, base, r) + userData.set(p); KC.phone(...).userData.draw(fn) for a canvas screen. Held props: place at hand1/hand-1 world position each frame and lookAt(camera).
+
 ## Motion helpers
 - Floating/drifting: `f = KC.floater(obj, {d, k, dx, dz, spin})`, `KC.floatAt(list, t, t0)`; rise grows with s^2 (gentle start). `manual:true` for objects you pose yourself (use KC.fpos).
 - Sparkles: `KC.sparkles(T, scene, n, box)` + `KC.sparkAt(list, t, amount)`. Dust trails: `KC.trail(T, scene, f)` + `KC.trailAt(tr, t, t0)`.

@@ -1,4 +1,4 @@
-/* KC kit v1.5 (Dec 2026; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.6 (Dec 2026; v1.6 adds ticket, coin, notebook, ring + KC.phone userData.draw; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -518,4 +518,32 @@
   /* gold crown (~0.9 wide), for "wanting to be someone" */
   KC.crown = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ffc94a', { roughness: 0.45, emissive: '#5a3a00', emissiveIntensity: 0.15 }); cyl(T, 0.42, 0.38, 0.3, m, 0, 0.15, 0, g, 28);
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; mesh(T, new T.ConeGeometry(0.1, 0.3, 10), m, Math.cos(a) * 0.38, 0.42, Math.sin(a) * 0.38, g); sph(T, 0.055, KC.pal.candy[i % 6], Math.cos(a) * 0.4, 0.15, Math.sin(a) * 0.4, g); } return g; };
+})();
+
+/* ---------- v1.6 everyday-life props (Dec 2026, "วิธีใช้ชีวิตให้มีความสุขในทุกวัน") ----------
+   KC.ticket(o): Thai-style lottery ticket card (faces +z, centred), o:{ num:'123456', c } ~0.9 x 0.5.
+   KC.phone() now also has userData.draw((ctx,w,h) => ...) for a 256x480 screen (old userData.screen still works).
+   KC.coin(): gold coin (face +z, r 0.3).
+   KC.notebook(c): open notebook lying flat (spine along x), lines on pages; userData.pages for ink.
+   KC.ring(pct, c, base, r): flat percentage ring (faces +z, centred), userData.set(pct) redraws the arc. */
+(function () {
+  const PI = Math.PI, TAU = PI * 2;
+  KC.ticket = (T, o) => { o = Object.assign({ num: '842615', c: '#ffe9b8' }, o || {}); const g = new T.Group();
+    const tex = KC.tex(T, 384, 216, (x, W, H) => { x.fillStyle = o.c; x.fillRect(0, 0, W, H); x.fillStyle = '#ff9fb2'; x.fillRect(0, 0, W, 34); x.fillStyle = '#7aa7e8'; x.fillRect(0, H - 22, W, 22);
+      x.fillStyle = '#ffffff'; x.font = '800 22px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('สลาก', W / 2, 18);
+      x.fillStyle = '#7a4a32'; x.font = '800 64px Kanit,sans-serif'; x.fillText(o.num, W / 2, H / 2 + 6);
+      x.strokeStyle = 'rgba(122,74,50,.35)'; x.setLineDash([6, 5]); x.lineWidth = 3; x.beginPath(); x.moveTo(W * 0.82, 40); x.lineTo(W * 0.82, H - 28); x.stroke(); });
+    KC.box(T, 0.92, 0.52, 0.04, KC.mat(T, '#ffffff', { map: tex }), 0.015, g); return g; };
+  /* give the v1.4 KC.phone a drawable screen: phone.userData.draw((ctx,w,h) => ...) (256x480 canvas, created on first use) */
+  const phone0 = KC.phone; KC.phone = (T, c) => { const g = phone0(T, c), sc = g.userData.screen; let cv = null, tx = null;
+    g.userData.draw = (fn) => { if (!cv) { cv = document.createElement('canvas'); cv.width = 256; cv.height = 480; tx = new T.CanvasTexture(cv); sc.material = new T.MeshBasicMaterial({ map: tx }); sc.userData.noCast = true; } fn(cv.getContext('2d'), 256, 480); tx.needsUpdate = true; }; return g; };
+  KC.coin = (T) => { const g = new T.Group(), m = KC.mat(T, '#ffc94a', { roughness: 0.45, metalness: 0.25 }); const c = KC.mesh(T, new T.CylinderGeometry(0.3, 0.3, 0.08, 28), m, 0, 0, 0, g); c.rotation.x = PI / 2;
+    KC.mesh(T, new T.TorusGeometry(0.22, 0.025, 8, 28), KC.mat(T, '#ffdd7a', { roughness: 0.4, metalness: 0.2 }), 0, 0, 0.045, g); KC.mesh(T, new T.TorusGeometry(0.22, 0.025, 8, 28), KC.mat(T, '#ffdd7a', { roughness: 0.4, metalness: 0.2 }), 0, 0, -0.045, g); return g; };
+  KC.notebook = (T, c) => { const g = new T.Group(); c = c || '#7aa7e8'; KC.box(T, 1.1, 0.05, 0.8, c, 0.03, g, 0, 0.025, 0);
+    const pg = KC.tex(T, 256, 192, (x, W, H) => { x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(122,167,232,.55)'; x.lineWidth = 2; for (let i = 1; i < 7; i++) { x.beginPath(); x.moveTo(8, i * 26); x.lineTo(W - 8, i * 26); x.stroke(); } x.fillStyle = 'rgba(122,74,50,.18)'; x.fillRect(W / 2 - 2, 0, 4, H); });
+    const p = KC.box(T, 1.0, 0.05, 0.72, KC.mat(T, '#ffffff', { map: pg }), 0.02, g, 0, 0.07, 0); g.userData.pages = p; return g; };
+  KC.ring = (T, pct, c, base, r) => { r = r || 1; const g = new T.Group(); const bg = KC.mesh(T, new T.TorusGeometry(r, r * 0.16, 12, 64), KC.mat(T, base || '#fff3e0'), 0, 0, 0, g);
+    const m = KC.mat(T, c || KC.pal.orange); let arc = null;
+    g.userData.set = (p) => { p = Math.max(0.001, Math.min(1, p)); if (arc && arc.userData.p === p) return; if (arc) { g.remove(arc); arc.geometry.dispose(); } arc = new T.Mesh(new T.TorusGeometry(r, r * 0.2, 12, 64, TAU * p), m); arc.rotation.z = PI / 2; arc.position.z = 0.02; arc.userData.p = p; arc.castShadow = true; g.add(arc); };
+    g.userData.set(pct == null ? 0.5 : pct); return g; };
 })();
