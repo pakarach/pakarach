@@ -1,4 +1,4 @@
-/* KC kit v1.3 (Dec 2026; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.4 (Dec 2026; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -399,4 +399,69 @@
   /* rooftop water tank on legs */
   KC.tank = (T) => { const g = new T.Group(); for (const [x, z] of [[-0.45, -0.45], [0.45, -0.45], [-0.45, 0.45], [0.45, 0.45]]) KC.box(T, 0.1, 1.0, 0.1, '#9aa3ad', 0.03, g, x, 0.5, z);
     cyl(T, 0.7, 0.7, 1.3, '#7aa7e8', 0, 1.65, 0, g, 24); cyl(T, 0.72, 0.72, 0.12, '#5f8fd0', 0, 2.36, 0, g, 24); return g; };
+
+  /* ---------- v1.4 (Dec 2026): monks, Buddha, temple yard and story props ----------
+     KC.monk(T, {skin, robe, robe2, old, scale}) bald monk in a robe (right shoulder bare, sash over the left), button eyes.
+     KC.buddha(T, o) gold skin + robe + halo, BALD (never hair/ushnisha). userData.halo. KC.lotus(T) pedestal (top y 0.42).
+     KC.sala(T) open pavilion (floor top y 0.34), KC.bodhi(T, s), KC.phone, KC.tray, KC.chest (userData.lid), KC.basket(T, c), KC.rock(T, s), KC.leaf(T, c), KC.mapScroll(T). */
+  const bodyOf = (ch) => ch.children.find((m) => m.isMesh && m.geometry.parameters && m.geometry.parameters.radius === 0.46);
+  KC.monk = (T, o) => {
+    o = Object.assign({ skin: '#efc09a', robe: '#e8913a', robe2: '#cf7429', scale: 1.3 }, o || {});
+    const ch = CK.chibi(T, Object.assign({ bald: true, ears: true, hair: o.skin, brow: o.brow || (o.old ? '#cfc9c2' : '#d9a27e'), top: o.robe, bottom: o.robe, sleeve: o.robe, longSleeve: true, shoes: o.skin, skin: o.skin, eye: 'button', mouth: 'smile', eyeScale: o.old ? 0.9 : 1.0, scale: o.scale }, o.extra || {}));
+    const ud = ch.userData, sk = KC.mat(T, o.skin), rm = KC.mat(T, o.robe), r2 = KC.mat(T, o.robe2);
+    ud['arm-1'].children[0].material = sk; ud['arm-1'].children[1].material = sk; // bare right shoulder (character's right = screen left)
+    const adult = o.scale >= 1.2, legH = adult ? 0.36 : 0.12, hS = legH + 0.06;
+    mesh(T, new T.CylinderGeometry(0.4, 0.5, hS, 26), rm, 0, 0.1 + hS / 2, 0, ch);
+    const body = bodyOf(ch);
+    if (body) { const s = new T.Mesh(new T.TorusGeometry(0.47, 0.075, 10, 44), r2); s.quaternion.setFromEuler(new T.Euler(0, PI / 2, -0.62, 'ZYX')); body.add(s);
+      const f = new T.Mesh(new T.SphereGeometry(0.47, 24, 12, PI / 2 + 0.15, 1.5, 0.35, 1.45), rm); body.add(f); }
+    if (o.old) ud.old = true;
+    return ch;
+  };
+  KC.buddha = (T, o) => {
+    o = Object.assign({ skin: '#f2c45a', robe: '#e98a2e', robe2: '#d0701f', scale: 1.42 }, o || {});
+    const ch = KC.monk(T, o), hm = KC.mat(T, '#ffd56b', { emissive: '#ffcf5a', emissiveIntensity: 0.55, roughness: 0.4 });
+    const halo = new T.Group(); halo.position.set(0, 0.05, -0.42); ch.userData.head.add(halo);
+    const ring = new T.Mesh(new T.TorusGeometry(1.0, 0.055, 12, 64), hm); ring.userData.noCast = true; halo.add(ring);
+    const disc = new T.Mesh(new T.CircleGeometry(0.98, 48), new T.MeshBasicMaterial({ color: '#fff0b8', transparent: true, opacity: 0.5, depthWrite: false })); disc.position.z = -0.02; disc.userData.noCast = true; halo.add(disc);
+    ch.userData.halo = halo; return ch;
+  };
+  KC.lotus = (T, s) => { s = s || 1; const g = new T.Group(); cyl(T, 0.95 * s, 1.05 * s, 0.22 * s, '#8fd0a0', 0, 0.11 * s, 0, g, 30);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, p = sph(T, 0.32 * s, i % 2 ? '#ffb3c6' : '#ffc9d6', Math.cos(a) * 0.82 * s, 0.3 * s, Math.sin(a) * 0.82 * s, g); p.scale.set(0.6, 0.5, 1.0); p.rotation.y = -a; }
+    cyl(T, 0.85 * s, 0.8 * s, 0.1 * s, '#ffe08a', 0, 0.37 * s, 0, g, 30); return g; };
+  KC.sala = (T, o) => { o = Object.assign({ w: 4.4, d: 3.4, h: 2.6, roof: '#e0703c', trim: '#ffd166' }, o || {}); const g = new T.Group(), P = KC.pal;
+    KC.box(T, o.w + 0.4, 0.34, o.d + 0.4, P.cream, 0.1, g, 0, 0.17, 0);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) KC.box(T, 0.26, o.h, 0.26, '#fff6e8', 0.08, g, sx * (o.w / 2 - 0.15), 0.34 + o.h / 2, sz * (o.d / 2 - 0.15));
+    KC.box(T, o.w + 0.3, 0.2, o.d + 0.3, o.trim, 0.08, g, 0, 0.34 + o.h + 0.1, 0);
+    const sh = new T.Shape(); sh.moveTo(-(o.w / 2 + 0.7), 0); sh.lineTo(o.w / 2 + 0.7, 0); sh.lineTo(0.15, 1.7); sh.lineTo(-0.15, 1.7); sh.lineTo(-(o.w / 2 + 0.7), 0);
+    const r = new T.Mesh(new T.ExtrudeGeometry(sh, EXT(o.d + 0.6)), KC.mat(T, o.roof)); r.position.set(0, 0.34 + o.h + 0.2, -(o.d + 0.6) / 2); g.add(r);
+    for (const sx of [-1, 1]) { const c = cyl(T, 0.05, 0.12, 0.7, o.trim, sx * (o.w / 2 + 0.75), 0.34 + o.h + 0.55, (o.d + 0.6) / 2 + 0.1, g, 10); c.rotation.z = sx * 0.5; }
+    g.userData.floor = 0.34; return g; };
+  KC.bodhi = (T, s) => { s = s || 1; const g = new T.Group(); const tr = cyl(T, 0.32 * s, 0.5 * s, 2.6 * s, '#9a6440', 0, 1.3 * s, 0, g, 16);
+    [[0, 3.3, 0, 1.5], [-1.2, 2.9, 0.2, 1.1], [1.2, 3.0, -0.1, 1.15], [0.3, 3.9, -0.5, 1.1], [-0.5, 3.6, 0.8, 0.95], [0.8, 3.4, 0.9, 0.9]].forEach(([x, y, z, r], i) => sph(T, r * s, i % 2 ? '#7cc95c' : '#8fd36a', x * s, y * s, z * s, g));
+    return g; };
+  KC.phone = (T, c) => { const g = new T.Group(); KC.box(T, 0.38, 0.7, 0.07, c || '#ff9fb2', 0.05, g, 0, 0, 0); const sc = mesh(T, new T.PlaneGeometry(0.3, 0.58), new T.MeshBasicMaterial({ color: '#cfe8ff' }), 0, 0, 0.037, g); g.userData.screen = sc; return g; };
+  KC.tray = (T) => { const g = new T.Group(); cyl(T, 0.75, 0.68, 0.08, '#c98a5a', 0, 0.04, 0, g, 32); cyl(T, 0.74, 0.74, 0.04, '#e0a46c', 0, 0.09, 0, g, 32);
+    [[-0.32, 0.05, '#ffffff', '#ffe9b8'], [0.3, -0.1, '#9fd3ff', '#ff9f6b'], [0.0, 0.38, '#ffffff', '#c9e88a']].forEach(([x, z, b, f]) => { cyl(T, 0.2, 0.14, 0.15, b, x, 0.18, z, g, 22); const fd = sph(T, 0.17, f, x, 0.25, z, g); fd.scale.y = 0.5; });
+    [[0.25, 0.3, '#ff8a65'], [0.4, 0.22, '#ffd166'], [-0.2, -0.35, '#ff6f6f']].forEach(([x, z, c]) => sph(T, 0.1, c, x, 0.2, z, g)); return g; };
+  KC.chest = (T) => { const g = new T.Group(); KC.box(T, 1.3, 0.7, 0.85, '#b9773f', 0.1, g, 0, 0.35, 0);
+    [-0.45, 0.45].forEach((x) => KC.box(T, 0.12, 0.72, 0.88, '#ffd166', 0.04, g, x, 0.36, 0));
+    const lid = new T.Group(); lid.position.set(0, 0.7, -0.42); g.add(lid); const lm = mesh(T, new T.CylinderGeometry(0.42, 0.42, 1.3, 24, 1, false, 0, PI), KC.mat(T, '#c9854a'), 0, 0, 0.42, lid); lm.rotation.z = PI / 2;
+    [-0.45, 0.45].forEach((x) => { const b = mesh(T, new T.CylinderGeometry(0.44, 0.44, 0.12, 24, 1, false, 0, PI), KC.mat(T, '#ffd166'), x, 0, 0.42, lid); b.rotation.z = PI / 2; });
+    const glow = mesh(T, new T.BoxGeometry(1.1, 0.12, 0.7), new T.MeshBasicMaterial({ color: '#fff1a8' }), 0, 0.66, 0, g); glow.userData.noCast = true;
+    g.userData.lid = lid; return g; };
+  KC.basket = (T, c) => { const g = new T.Group(); const m = KC.mat(T, c || '#e0b07a'); mesh(T, new T.CylinderGeometry(0.62, 0.46, 0.7, 28, 1, true), Object.assign(m, { side: T.DoubleSide }), 0, 0.35, 0, g);
+    cyl(T, 0.46, 0.46, 0.06, c || '#e0b07a', 0, 0.03, 0, g, 28); const rim = mesh(T, new T.TorusGeometry(0.62, 0.06, 10, 36), KC.mat(T, '#ffffff'), 0, 0.7, 0, g); rim.rotation.x = PI / 2; return g; };
+  KC.rock = (T, s) => { s = s || 1; const geo = new T.SphereGeometry(1, 40, 28), p = geo.attributes.position, v = new T.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + 0.08 * Math.sin(v.x * 5.1 + v.y * 3.3) + 0.06 * Math.sin(v.z * 6.7 - v.y * 2.1); v.multiplyScalar(k); p.setXYZ(i, v.x, v.y * 0.78, v.z); }
+    geo.computeVertexNormals(); const m = mesh(T, geo, KC.mat(T, '#b9b2ab', { roughness: 0.95 })); m.scale.setScalar(s); m.position.y = 0.7 * s; const g = new T.Group(); g.add(m); return g; };
+  KC.leaf = (T, c) => { const sh = new T.Shape(); sh.moveTo(0, -0.5); sh.quadraticCurveTo(0.42, -0.1, 0, 0.5); sh.quadraticCurveTo(-0.42, -0.1, 0, -0.5);
+    const m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2, curveSegments: 16 }), KC.mat(T, c || '#8fd36a')); const g = new T.Group(); g.add(m);
+    const st = mesh(T, new T.CylinderGeometry(0.015, 0.02, 0.3, 6), KC.mat(T, '#6aa84f'), 0, -0.6, 0.02, g); return g; };
+  KC.mapScroll = (T) => { const tx = KC.tex(T, 512, 384, (x, w, h) => { x.fillStyle = '#f6e2b8'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d4b07a'; x.lineWidth = 10; x.strokeRect(10, 10, w - 20, h - 20);
+      x.setLineDash([18, 14]); x.lineWidth = 8; x.strokeStyle = '#b5603a'; x.beginPath(); x.moveTo(60, 320); x.bezierCurveTo(160, 200, 260, 330, 330, 210); x.bezierCurveTo(380, 130, 420, 160, 430, 110); x.stroke(); x.setLineDash([]);
+      x.strokeStyle = '#e8463c'; x.lineWidth = 16; x.beginPath(); x.moveTo(405, 80); x.lineTo(455, 135); x.moveTo(455, 80); x.lineTo(405, 135); x.stroke();
+      x.fillStyle = '#7cc95c'; [[110, 110], [200, 90], [300, 300]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 26, 0, TAU); x.fill(); }); });
+    const g = new T.Group(); mesh(T, new T.PlaneGeometry(1.6, 1.2), new T.MeshStandardMaterial({ map: tx, roughness: 0.9, side: T.DoubleSide }), 0, 0, 0, g);
+    [-0.82, 0.82].forEach((x) => cyl(T, 0.07, 0.07, 1.3, '#c98a5a', x, 0, 0.02, g, 12)); return g; };
 })();
