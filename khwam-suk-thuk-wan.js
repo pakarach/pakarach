@@ -70,7 +70,7 @@
       KC.mesh(T, new T.CylinderGeometry(0.32, 0.24, 0.24, 24), KC.mat(T, '#fff6e8'), -0.3, 0.97, 1.1, S.food);
       // cast
       S.dad = add(KC.cast(T, 'dad'), 0.4, 0, 2.0, 0.45);
-      S.mom = add(KC.cast(T, 'mom'), 3.2, 0, 0.3, -0.3);
+      S.mom = add(KC.cast(T, 'mom'), 3.9, 0, 0.6, -0.4);
       S.gp = add(KC.cast(T, 'grandpa'), -2.2, 0, -1.2, 0.5);
       S.gm = add(KC.cast(T, 'grandma'), 6.8, 0, 1.6, -0.6);
       S.boy = add(KC.cast(T, 'boy'), -0.9, 0, 3.0, 0.4);
