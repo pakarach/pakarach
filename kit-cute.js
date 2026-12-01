@@ -601,3 +601,169 @@
     g.userData.set = (p) => { p = Math.max(0.001, Math.min(1, p)); if (arc && arc.userData.p === p) return; if (arc) { g.remove(arc); arc.geometry.dispose(); } arc = new T.Mesh(new T.TorusGeometry(r, r * 0.2, 12, 64, TAU * p), m); arc.rotation.z = PI / 2; arc.position.z = 0.02; arc.userData.p = p; arc.castShadow = true; g.add(arc); };
     g.userData.set(pct == null ? 0.5 : pct); return g; };
 })();
+
+/* ---------- v1.7 set builders + props (Dec 2026, "ตัณหา 108") ----------
+   Sets: build each at the origin in its own group and show one at a time (.visible). Floor top y = 0. Each returns { g, noCast, ...anchors }.
+   KC.bellSet(T): snowy Japanese temple yard, bell pavilion. anchors: bell, striker (swing: striker.rotation.z, + = pulled back), lanterns, bellPos.
+   KC.streetSet(T): shop street corner (shoe shop, bakery stall, bubble-tea kiosk, tree, bench, lamp). anchors: shoe, bakery, tea ([x,0,z] in front of each).
+   KC.classSet(T): classroom = KC.room + chalkboard (anchors.board.userData.draw(fn)) + 4 school desks (anchors.desks = [[x,z],...], seat faces -z).
+   KC.monasterySet(T): forest monastery on a sky isle: open sala (floor y 0.34 at anchors.sala), bodhi trees, gate (anchors.gate) and path stones.
+   KC.palaceSet(T): ancient palace courtyard: hall, throne on a dais (anchors.throne = [x, seatY, z]), parasols.
+   KC.cloudSet(T, { palace:true } | { four:true }): heaven on a cloud base; palace = golden hall + 2 thrones (anchors.thrones), four = 4 small pavilions (anchors.four).
+   KC.gardenSet(T): royal park on a sky isle: blossom trees, bushes, pond, bench.
+   Props: KC.bonsho (hangs down from its origin), KC.toro, KC.pine(s, snow), KC.sneaker(c), KC.bubbleTea(c), KC.bread, KC.glass (userData.set(level 0..1)),
+   KC.chalkboard(w,h) (userData.draw((ctx,w,h)=>...)), KC.schoolDesk, KC.throne(c), KC.gem(c), KC.parasol(c), KC.blossomTree(s), KC.album, KC.calendar(text),
+   KC.note(c), KC.alarm(c), KC.snow(T, scene, n, box) + KC.snowAt(list, t, on). */
+(function () {
+  const PI = Math.PI, TAU = PI * 2, mesh = KC.mesh, P = KC.pal;
+  const M = (T, c) => (typeof c === 'string' ? KC.mat(T, c) : c);
+  const sph = (T, r, c, x, y, z, p) => mesh(T, new T.SphereGeometry(r, 24, 18), M(T, c), x, y, z, p);
+  const cyl = (T, r1, r2, h, c, x, y, z, p, seg) => mesh(T, new T.CylinderGeometry(r1, r2, h, seg || 22), M(T, c), x, y, z, p);
+  const put = (o, p, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; p.add(o); return o; };
+  const sign = (T, text, w, h, bg, fg, px) => { const tx = KC.tex(T, 512, Math.round(512 * h / w), (x, W, H) => { x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = fg; x.font = '800 ' + (px || Math.round(H * 0.62)) + 'px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, W / 2, H / 2 + 4); });
+    return KC.box(T, w, h, 0.12, KC.mat(T, '#ffffff', { map: tx }), 0.05); };
+  /* 4-sided pyramid roof (rectangle w x d at the base, height h) */
+  const pyramid = (T, w, d, h, c) => { const m = mesh(T, new T.ConeGeometry(0.7072, h, 4, 1), M(T, c)); m.rotation.y = PI / 4; const g = new T.Group(); g.add(m); m.position.y = h / 2; g.scale.set(w, 1, d); return g; };
+
+  /* ---------- props ---------- */
+  KC.bonsho = (T) => { const g = new T.Group(), br = KC.mat(T, '#78ab98', { roughness: 0.55, metalness: 0.15 }), dk = KC.mat(T, '#5f907e', { roughness: 0.55, metalness: 0.15 });
+    mesh(T, new T.TorusGeometry(0.16, 0.06, 10, 20), dk, 0, -0.05, 0, g);
+    const dome = sph(T, 0.74, br, 0, -0.5, 0, g); dome.scale.y = 0.42; cyl(T, 0.74, 0.8, 1.55, br, 0, -1.3, 0, g, 32);
+    mesh(T, new T.TorusGeometry(0.8, 0.07, 10, 40), dk, 0, -2.06, 0, g).rotation.x = PI / 2; mesh(T, new T.TorusGeometry(0.76, 0.05, 10, 40), dk, 0, -0.9, 0, g).rotation.x = PI / 2;
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; for (let j = 0; j < 2; j++) sph(T, 0.06, dk, Math.cos(a) * 0.76, -0.68 - j * 0.15, Math.sin(a) * 0.76, g); }
+    const pad = cyl(T, 0.2, 0.2, 0.06, dk, 0.8, -1.55, 0, g, 20); pad.rotation.z = PI / 2; return g; };
+  KC.striker = (T) => { const g = new T.Group(), rope = KC.mat(T, '#f3e3c8'); for (const x of [-0.7, 0.7]) cyl(T, 0.03, 0.03, 1.2, rope, x, -0.6, 0, g, 6);
+    const log = cyl(T, 0.18, 0.18, 2.3, '#c9945e', 0, -1.25, 0, g, 18); log.rotation.z = PI / 2; cyl(T, 0.185, 0.185, 0.12, '#a8774e', -1.1, -1.25, 0, g, 18).rotation.z = PI / 2; g.userData.log = log; return g; };
+  KC.toro = (T) => { const g = new T.Group(), st = KC.mat(T, '#c4c8cf'); cyl(T, 0.45, 0.5, 0.2, st, 0, 0.1, 0, g, 6); cyl(T, 0.14, 0.18, 1.0, st, 0, 0.7, 0, g, 12); KC.box(T, 0.7, 0.14, 0.7, st, 0.05, g, 0, 1.25, 0);
+    KC.box(T, 0.5, 0.5, 0.5, st, 0.06, g, 0, 1.55, 0); KC.box(T, 0.3, 0.3, 0.52, KC.mat(T, '#ffe08a', { emissive: '#ffcf5a', emissiveIntensity: 0.6 }), 0.04, g, 0, 1.56, 0);
+    const r = cyl(T, 0.01, 0.62, 0.36, st, 0, 1.98, 0, g, 6); r.rotation.y = PI / 6; sph(T, 0.09, st, 0, 2.2, 0, g); g.userData.light = true; return g; };
+  KC.pine = (T, s, snow) => { s = s || 1; const g = new T.Group(); cyl(T, 0.14 * s, 0.2 * s, 1.0 * s, '#9a6440', 0, 0.5 * s, 0, g, 12);
+    [[1.25, 1.0, 1.05], [1.0, 1.0, 1.75], [0.7, 0.9, 2.4]].forEach(([r, h, y]) => { cyl(T, 0.02, r * s, h * s, '#5f9e74', 0, y * s, 0, g, 9); if (snow) cyl(T, 0.02, r * s * 0.62, h * s * 0.42, '#fbfdff', 0, (y + h * 0.3) * s, 0, g, 9); });
+    return g; };
+  KC.snow = (T, scene, n, b) => { b = b || [-6, 6, 0.2, 11, -5, 5]; const L = [], m = new T.MeshBasicMaterial({ color: '#ffffff' }); for (let i = 0; i < n; i++) { const s = mesh(T, new T.SphereGeometry(0.05 + KC.rnd() * 0.05, 8, 6), m, 0, 0, 0, scene); s.userData = { x: b[0] + KC.rnd() * (b[1] - b[0]), z: b[4] + KC.rnd() * (b[5] - b[4]), y0: b[2], y1: b[3], ph: KC.rnd(), sp: 0.05 + KC.rnd() * 0.04, w: KC.rnd() * 6, noCast: true }; L.push(s); } return L; };
+  KC.snowAt = (L, t, on) => L.forEach((s) => { const u = s.userData; s.visible = !!on; if (!on) return; const k = (t * u.sp + u.ph) % 1; s.position.set(u.x + 0.3 * Math.sin(t * 0.9 + u.w), u.y1 - k * (u.y1 - u.y0), u.z + 0.2 * Math.cos(t * 0.7 + u.w)); });
+  KC.sneaker = (T, c) => { const g = new T.Group(); KC.box(T, 0.42, 0.12, 0.95, '#ffffff', 0.05, g, 0, 0.06, 0); const up = KC.box(T, 0.38, 0.3, 0.72, c || '#ff8a65', 0.13, g, 0, 0.26, -0.1);
+    const toe = sph(T, 0.2, c || '#ff8a65', 0, 0.18, 0.28, g); toe.scale.set(0.95, 0.75, 1.1); KC.box(T, 0.3, 0.06, 0.3, '#fff6e8', 0.03, g, 0, 0.42, 0.05);
+    for (let i = 0; i < 3; i++) KC.box(T, 0.26, 0.03, 0.04, '#ffffff', 0.015, g, 0, 0.42 + 0.01, -0.05 + i * 0.1); KC.box(T, 0.04, 0.12, 0.3, '#ffd166', 0.02, g, 0.2, 0.25, -0.15); return g; };
+  KC.bubbleTea = (T, c) => { const g = new T.Group(); cyl(T, 0.26, 0.21, 0.7, c || '#d9a877', 0, 0.35, 0, g, 24);
+    mesh(T, new T.CylinderGeometry(0.3, 0.23, 0.78, 24, 1, true), new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false, side: T.DoubleSide }), 0, 0.39, 0, g);
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; sph(T, 0.055, '#4a2c22', Math.cos(a) * 0.15, 0.1 + (i % 2) * 0.06, Math.sin(a) * 0.15, g); }
+    const lid = sph(T, 0.3, KC.mat(T, '#ffffff', { transparent: true, opacity: 0.5, roughness: 0.1 }), 0, 0.78, 0, g); lid.scale.y = 0.35;
+    const st = cyl(T, 0.045, 0.045, 0.9, '#ff9fb2', 0.06, 1.05, 0, g, 10); st.rotation.z = -0.2; KC.box(T, 0.4, 0.14, 0.02, '#ffd166', 0.03, g, 0, 0.4, 0.25); return g; };
+  KC.bread = (T) => { const g = new T.Group(); const l = sph(T, 0.32, '#e3a45c', 0, 0.2, 0, g); l.scale.set(1.5, 0.75, 0.95); for (let i = 0; i < 3; i++) { const s = KC.box(T, 0.05, 0.03, 0.42, '#f6d9a0', 0.012, g, -0.22 + i * 0.22, 0.43, 0); s.rotation.y = 0.5; } return g; };
+  KC.glass = (T) => { const g = new T.Group(); mesh(T, new T.CylinderGeometry(0.3, 0.25, 0.8, 24, 1, true), new T.MeshStandardMaterial({ color: '#e8f6ff', transparent: true, opacity: 0.4, roughness: 0.05, depthWrite: false, side: T.DoubleSide }), 0, 0.4, 0, g);
+    cyl(T, 0.25, 0.25, 0.04, '#e8f6ff', 0, 0.02, 0, g, 24); const w = cyl(T, 0.27, 0.24, 1, KC.mat(T, '#7cc4f2', { roughness: 0.2, transparent: true, opacity: 0.85 }), 0, 0, 0, g, 24);
+    g.userData.set = (lv) => { lv = Math.max(0.02, Math.min(1, lv)); w.scale.y = 0.72 * lv; w.position.y = 0.04 + 0.36 * lv; }; g.userData.set(1); return g; };
+  KC.chalkboard = (T, w, h) => { w = w || 6; h = h || 3; const g = new T.Group(); KC.box(T, w + 0.3, h + 0.3, 0.16, KC.pal.woodD, 0.06, g);
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * h / w); const tx = new T.CanvasTexture(cv);
+    const pl = mesh(T, new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tx, roughness: 0.9 }), 0, 0, 0.09, g); KC.box(T, w * 0.9, 0.1, 0.25, KC.pal.woodL, 0.04, g, 0, -h / 2 - 0.12, 0.15);
+    g.userData.draw = (fn) => { const x = cv.getContext('2d'); x.fillStyle = '#4f7a5e'; x.fillRect(0, 0, cv.width, cv.height); fn(x, cv.width, cv.height); tx.needsUpdate = true; }; g.userData.draw(() => {}); g.userData.plane = pl; return g; };
+  KC.schoolDesk = (T, c) => { const g = new T.Group(); KC.box(T, 1.5, 0.12, 0.95, c || '#e9c38f', 0.05, g, 0, 1.15, 0); for (const x of [-0.65, 0.65]) for (const z of [-0.38, 0.38]) cyl(T, 0.045, 0.045, 1.1, '#9aa6b5', x, 0.55, z, g, 8);
+    KC.box(T, 0.95, 0.1, 0.8, c || '#e9c38f', 0.05, g, 0, 0.7, 0.95); for (const x of [-0.38, 0.38]) for (const z of [0.65, 1.25]) cyl(T, 0.04, 0.04, 0.66, '#9aa6b5', x, 0.33, z, g, 8); KC.box(T, 0.95, 0.7, 0.08, c || '#e9c38f', 0.04, g, 0, 1.15, 1.35); return g; };
+  KC.throne = (T, c) => { c = c || '#e8463c'; const g = new T.Group(), gd = KC.mat(T, '#ffc94a', { roughness: 0.45, emissive: '#5a3a00', emissiveIntensity: 0.12 });
+    KC.box(T, 1.7, 0.8, 1.4, gd, 0.12, g, 0, 0.4, 0); KC.box(T, 1.5, 0.22, 1.2, c, 0.1, g, 0, 0.9, 0.05); const bk = KC.box(T, 1.6, 2.0, 0.3, gd, 0.14, g, 0, 1.8, -0.6); KC.box(T, 1.3, 1.6, 0.06, c, 0.06, g, 0, 1.85, -0.43);
+    sph(T, 0.2, gd, 0, 2.95, -0.6, g); for (const s of [-1, 1]) { KC.box(T, 0.2, 0.5, 1.2, gd, 0.08, g, s * 0.85, 1.15, 0.0); sph(T, 0.12, gd, s * 0.85, 1.42, 0.55, g); } g.userData.seat = 1.01; return g; };
+  KC.gem = (T, c) => { const m = mesh(T, new T.OctahedronGeometry(0.2, 0), KC.mat(T, c || '#ff6f91', { roughness: 0.25, metalness: 0.1, emissive: c || '#ff6f91', emissiveIntensity: 0.25, flatShading: true })); m.scale.y = 1.3; return m; };
+  KC.parasol = (T, c) => { const g = new T.Group(); cyl(T, 0.05, 0.05, 3.6, '#ffc94a', 0, 1.8, 0, g, 10); cyl(T, 0.3, 0.35, 0.2, '#ffc94a', 0, 0.1, 0, g, 16);
+    [[0.95, 2.6], [0.75, 3.05], [0.55, 3.45]].forEach(([r, y]) => { cyl(T, r * 0.3, r, 0.28, c || '#fff3e0', 0, y, 0, g, 24); cyl(T, r + 0.02, r + 0.02, 0.06, '#ffc94a', 0, y - 0.13, 0, g, 24); }); sph(T, 0.12, '#ffc94a', 0, 3.75, 0, g); return g; };
+  KC.blossomTree = (T, s, c) => { s = s || 1; const g = new T.Group(); cyl(T, 0.16 * s, 0.24 * s, 1.6 * s, '#9a6440', 0, 0.8 * s, 0, g, 14);
+    [[0, 2.1, 0, 0.95], [-0.7, 1.85, 0.2, 0.7], [0.7, 1.9, -0.1, 0.72], [0.1, 2.6, -0.3, 0.68], [0.2, 1.8, 0.6, 0.6]].forEach(([x, y, z, r], i) => sph(T, r * s, i % 2 ? (c || '#ffc2d6') : '#ffd5e3', x * s, y * s, z * s, g)); return g; };
+  KC.album = (T) => { const g = new T.Group(); const ph = (c1, c2) => KC.tex(T, 128, 128, (x) => { x.fillStyle = '#fff6e8'; x.fillRect(0, 0, 128, 128); x.fillStyle = c1; x.fillRect(14, 14, 100, 76); x.fillStyle = c2; x.beginPath(); x.arc(64, 60, 18, 0, TAU); x.fill(); x.fillRect(46, 74, 36, 16); });
+    for (const s of [-1, 1]) { const p = KC.box(T, 0.62, 0.05, 0.8, '#ff9fb2', 0.02, g, s * 0.32, 0.025, 0); p.rotation.z = -s * 0.08; const f = mesh(T, new T.PlaneGeometry(0.46, 0.46), KC.mat(T, '#ffffff', { map: s < 0 ? ph('#9fd3ff', '#ffd166') : ph('#c9e88a', '#ff8a65') }), s * 0.32, 0.06 + 0.03, 0, g); f.rotation.x = -PI / 2; f.rotation.y = -s * 0.08; }
+    return g; };
+  KC.calendar = (T, text) => { const g = new T.Group(); const tx = KC.tex(T, 256, 224, (x, W, H) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); x.fillStyle = '#e8463c'; x.fillRect(0, 0, W, 58); x.fillStyle = '#fff'; x.font = '800 40px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ปีหน้า', W / 2, 30); x.fillStyle = '#7a4a32'; x.font = '800 92px Kanit,sans-serif'; x.fillText(text || '2027', W / 2, 140); });
+    const p = KC.box(T, 1.0, 0.88, 0.06, KC.mat(T, '#ffffff', { map: tx }), 0.03, g, 0, 0.5, 0); p.rotation.x = -0.25; const b = KC.box(T, 1.0, 0.8, 0.05, '#c98a5a', 0.03, g, 0, 0.42, -0.22); b.rotation.x = 0.3; return g; };
+  KC.note = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#7aa7e8'); const h = sph(T, 0.16, m, 0, 0, 0, g); h.scale.set(1.2, 0.85, 0.7); KC.box(T, 0.05, 0.7, 0.05, m, 0.02, g, 0.16, 0.34, 0); const f = KC.box(T, 0.22, 0.08, 0.05, m, 0.03, g, 0.26, 0.64, 0); f.rotation.z = -0.5; return g; };
+  KC.alarm = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ff8a65'); const b = cyl(T, 0.42, 0.42, 0.28, m, 0, 0.5, 0, g, 28); b.rotation.x = PI / 2;
+    const tx = KC.tex(T, 128, 128, (x) => { x.fillStyle = '#fffaf0'; x.beginPath(); x.arc(64, 64, 62, 0, TAU); x.fill(); x.strokeStyle = '#7a4a32'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(64, 64); x.lineTo(64, 28); x.moveTo(64, 64); x.lineTo(90, 70); x.stroke(); });
+    const f = mesh(T, new T.CircleGeometry(0.34, 28), KC.mat(T, '#ffffff', { map: tx }), 0, 0.5, 0.145, g); for (const s of [-1, 1]) { const bl = sph(T, 0.15, '#ffd166', s * 0.27, 0.92, 0, g); bl.scale.y = 0.7; cyl(T, 0.03, 0.03, 0.22, '#9aa6b5', s * 0.25, 0.12, 0.05, g, 6).rotation.z = s * 0.4; }
+    g.userData.face = f; return g; };
+
+  /* ---------- sets ---------- */
+  KC.bellSet = (T) => { const g = new T.Group(), noCast = [];
+    put(KC.skyIsle(T, 13, 12, { grass: '#f3f6fb', soil: '#a9b0ba', soil2: '#949ca8' }), g, 0, 0, 0);
+    KC.box(T, 5.0, 0.5, 5.0, '#c9ced6', 0.12, g, -1.2, 0.25, -1.6); KC.box(T, 2.2, 0.25, 1.0, '#c9ced6', 0.08, g, -1.2, 0.12, 1.3);
+    const BX = -1.2, BZ = -1.6, H = 3.9; for (const sx of [-1, 1]) for (const sz of [-1, 1]) KC.box(T, 0.3, H, 0.3, '#c9473c', 0.08, g, BX + sx * 1.9, 0.5 + H / 2, BZ + sz * 1.9);
+    KC.box(T, 4.4, 0.3, 0.34, '#a83a30', 0.08, g, BX, 0.5 + H - 0.15, BZ); KC.box(T, 4.6, 0.26, 4.6, '#a83a30', 0.08, g, BX, 0.5 + H + 0.1, BZ);
+    put(pyramid(T, 6.0, 6.0, 1.9, '#5a6784'), g, BX, 0.5 + H + 0.22, BZ); put(pyramid(T, 3.4, 3.4, 1.05, '#fbfdff'), g, BX, 0.5 + H + 1.06, BZ); sph(T, 0.16, '#ffc94a', BX, 0.5 + H + 2.2, BZ, g);
+    const bell = put(KC.bonsho(T), g, BX, 0.5 + H - 0.3, BZ); const striker = put(KC.striker(T), g, BX + 1.95, 0.5 + H - 0.3, BZ + 0.0); striker.userData.log.position.y = -1.6; striker.children.slice(0, 2).forEach((r) => { r.scale.y = 1.35; r.position.y = -0.8; });
+    const lanterns = [[2.6, 2.6], [-4.4, 2.4]].map(([x, z]) => put(KC.toro(T), g, x, 0, z));
+    [[-5.0, -4.6, 1.3], [1.8, -4.8, 1.1], [4.6, -2.6, 1.0], [-5.4, 0.4, 0.95], [4.9, 3.8, 0.8]].forEach(([x, z, s]) => put(KC.pine(T, s, true), g, x, 0, z));
+    [[3.2, 1.2], [3.7, -0.6], [2.6, -0.2]].forEach(([x, z], i) => { const r = KC.rock(T, 0.4 + 0.1 * i); r.position.set(x, 0.1, z); g.add(r); const c = sph(T, 0.32 + 0.08 * i, '#fbfdff', x, 0.3 + 0.05 * i, z, g); c.scale.y = 0.4; });
+    for (let i = 0; i < 5; i++) { const s = cyl(T, 0.42, 0.45, 0.08, '#b9bfc8', 0.4 + i * 0.55, 0.04, 2.6 + i * 0.4, g, 16); s.scale.z = 0.75; }
+    return { g, noCast, bell, striker, lanterns, bellPos: [BX, 0.5, BZ] }; };
+
+  KC.streetSet = (T) => { const g = new T.Group(), noCast = [];
+    KC.box(T, 12.4, 0.8, 11.4, '#d8c6ae', 0.3, g, 0, -0.4, 0);
+    const tile = KC.tex(T, 256, 256, (x) => { x.fillStyle = '#efe2cf'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(160,120,80,.25)'; x.lineWidth = 4; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 256); x.moveTo(0, i * 64); x.lineTo(256, i * 64); x.stroke(); } }, [4, 4]);
+    const fl = new T.Mesh(new T.PlaneGeometry(12, 8.2), KC.mat(T, '#ffffff', { map: tile })); fl.rotation.x = -PI / 2; fl.position.set(0, 0.005, -1.4); g.add(fl); noCast.push(fl);
+    KC.box(T, 12, 0.06, 2.9, '#a7b0bb', 0.03, g, 0, 0.0, 4.2); for (let i = 0; i < 5; i++) KC.box(T, 1.0, 0.04, 0.16, '#ffffff', 0.02, g, -5 + i * 2.5, 0.05, 4.2); KC.box(T, 12, 0.2, 0.3, '#cfd6df', 0.06, g, 0, 0.1, 2.75);
+    const back = KC.box(T, 12, 6.6, 1.0, '#ffe2c6', 0.2, g, 0, 3.3, -5.4); noCast.push(back);
+    [['#ff9fb2', -3.9], ['#ffd166', 0], ['#9fdcc0', 3.9]].forEach(([c, x]) => { KC.box(T, 3.6, 0.5, 0.5, c, 0.12, g, x, 4.55, -4.8); });
+    const shoeWin = KC.box(T, 3.2, 2.6, 0.2, '#fff8ec', 0.1, g, -3.9, 2.0, -4.85); noCast.push(shoeWin);
+    KC.box(T, 3.3, 0.14, 0.9, KC.pal.woodL, 0.05, g, -3.9, 1.3, -4.45); KC.box(T, 3.3, 0.14, 0.9, KC.pal.woodL, 0.05, g, -3.9, 2.4, -4.45);
+    const shoes = [['#ff8a65', -4.9, 1.37], ['#7aa7e8', -3.9, 1.37], ['#c9a6ff', -2.9, 1.37], ['#7cc95c', -4.4, 2.47], ['#ffd166', -3.4, 2.47]].map(([c, x, y]) => put(KC.sneaker(T, c), g, x, y, -4.4, 0.5));
+    put(sign(T, 'SHOES', 3.0, 0.7, '#ff9fb2', '#ffffff'), g, -3.9, 5.25, -4.75); put(sign(T, 'BAKERY', 3.0, 0.7, '#ffd166', '#7a4a32'), g, 0, 5.25, -4.75); put(sign(T, 'ชานม', 3.0, 0.7, '#9fdcc0', '#7a4a32'), g, 3.9, 5.25, -4.75);
+    KC.box(T, 1.0, 2.6, 0.12, '#c98a5a', 0.05, g, 0, 1.3, -4.85);
+    const stall = put(KC.stall(T, '#ffb36b'), g, 0, 0, -3.2); [[-0.7, 0.1], [0, -0.15], [0.7, 0.1]].forEach(([x, z]) => put(KC.bread(T), g, x, 1.08, -3.2 + z, 0.3));
+    KC.box(T, 3.0, 1.3, 1.1, '#9fdcc0', 0.14, g, 3.9, 0.65, -3.6); KC.box(T, 3.1, 0.14, 1.2, '#fff6e8', 0.05, g, 3.9, 1.35, -3.6);
+    const menu = put(sign(T, 'เมนู', 1.6, 1.1, '#fff8ec', '#e8743f', 54), g, 4.4, 2.8, -4.82); [['#d9a877', 3.2], ['#c9a6ff', 3.8], ['#ffb3c6', 4.4]].forEach(([c, x]) => put(KC.bubbleTea(T, c), g, x, 1.42, -3.5));
+    put(KC.tree(T, 1.15), g, -5.2, 0, 1.4); put(KC.plant(T, 0.8), g, 5.4, 0, -1.2);
+    const bench = new T.Group(); KC.box(T, 2.2, 0.16, 0.7, KC.pal.woodL, 0.06, bench, 0, 0.75, 0); KC.box(T, 2.2, 0.6, 0.12, KC.pal.woodL, 0.05, bench, 0, 1.15, -0.32); for (const x of [-0.9, 0.9]) KC.box(T, 0.14, 0.75, 0.6, '#9aa6b5', 0.04, bench, x, 0.37, 0); put(bench, g, -4.6, 0, -1.2, PI / 2);
+    const lamp = new T.Group(); cyl(T, 0.07, 0.09, 4.6, '#7a8aa0', 0, 2.3, 0, lamp, 10); sph(T, 0.3, KC.mat(T, '#fff1b8', { emissive: '#ffe08a', emissiveIntensity: 0.6 }), 0, 4.7, 0, lamp); put(lamp, g, 5.4, 0, 2.2);
+    return { g, noCast, shoes, stall, shoe: [-3.9, 0, -3.0], bakery: [0, 0, -1.9], tea: [3.9, 0, -2.4] }; };
+
+  KC.classSet = (T) => { const R = KC.room(T, { wall: '#d8eedd', floor: '#e3bd8c', door: false });
+    const board = KC.chalkboard(T, 6.0, 3.0); board.position.set(-0.9, 4.7, -4.84); R.g.add(board);
+    const desks = [[-2.6, -1.4], [0.8, -1.4], [-2.6, 1.4], [0.8, 1.4]]; desks.forEach(([x, z]) => put(KC.schoolDesk(T), R.g, x, 0, z));
+    const td = new T.Group(); KC.box(T, 2.4, 0.16, 1.1, KC.pal.wood, 0.06, td, 0, 1.25, 0); KC.box(T, 2.2, 1.2, 0.9, KC.pal.woodD, 0.1, td, 0, 0.6, 0); put(td, R.g, 3.3, 0, -3.4);
+    const ck = put(KC.alarm(T, '#7aa7e8'), R.g, -5.25, 6.6, -2.6, PI / 2); ck.scale.setScalar(1.2);
+    R.board = board; R.desks = desks; return R; };
+
+  KC.monasterySet = (T) => { const g = new T.Group(), noCast = [];
+    put(KC.skyIsle(T, 14, 12.5), g, 0, 0, 0);
+    const sala = put(KC.sala(T, { w: 5.2, d: 4.2, h: 4.0, roof: '#d9603c', trim: '#ffd166' }), g, -1.4, 0, -2.2);
+    put(KC.bodhi(T, 1.15), g, -5.2, 0, -4.4); put(KC.bodhi(T, 1.0), g, 3.8, 0, -4.6); [[-5.6, 1.6, 1.0], [-5.0, 4.4, 0.9], [5.6, -1.0, 1.0]].forEach(([x, z, s]) => put(KC.tree(T, s), g, x, 0, z));
+    const gate = new T.Group(); for (const x of [-1.1, 1.1]) KC.box(T, 0.36, 2.8, 0.36, '#fff3e0', 0.08, gate, x, 1.4, 0); KC.box(T, 3.0, 0.36, 0.5, '#d9603c', 0.1, gate, 0, 2.95, 0); put(gate, g, 5.3, 0, 2.4, PI / 2);
+    const path = []; for (let i = 0; i < 6; i++) { const u = i / 5, s = cyl(T, 0.48, 0.52, 0.1, '#e8dcc4', U(5.0, 0.6, u), 0.05, U(2.4, 0.2, u), g, 18); s.scale.z = 0.8; path.push(s); }
+    put(KC.lotus(T, 0.8), g, 2.6, 0, 3.8); KC.box(T, 2.4, 0.08, 1.6, '#7cc4f2', 0.04, g, -3.6, 0.04, 3.6);
+    return { g, noCast, sala: [-1.4, 0.34, -2.2], gate: [5.3, 0, 2.4], path }; };
+  const U = (a, b, u) => a + (b - a) * u;
+
+  KC.palaceSet = (T) => { const g = new T.Group(), noCast = [];
+    KC.box(T, 13, 0.8, 12, '#e6d6ba', 0.3, g, 0, -0.4, 0);
+    const tile = KC.tex(T, 256, 256, (x) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#f6ead2' : '#efdcbc'; x.fillRect(i * 64, j * 64, 64, 64); } }, [3, 3]);
+    const fl = new T.Mesh(new T.PlaneGeometry(12.6, 11.6), KC.mat(T, '#ffffff', { map: tile })); fl.rotation.x = -PI / 2; fl.position.y = 0.005; g.add(fl); noCast.push(fl);
+    KC.box(T, 11, 0.6, 3.6, '#fff3e0', 0.12, g, 0, 0.3, -4.0);
+    for (let i = 0; i < 6; i++) { const x = -4.5 + i * 1.8; cyl(T, 0.24, 0.28, 3.6, '#fff8ec', x, 2.4, -2.6, g, 18); cyl(T, 0.36, 0.36, 0.2, '#ffc94a', x, 4.25, -2.6, g, 18); }
+    const wall = KC.box(T, 10.4, 3.7, 0.4, '#ffe6c8', 0.12, g, 0, 2.45, -5.2); noCast.push(wall); KC.box(T, 2.0, 2.8, 0.1, '#c9473c', 0.06, g, 0, 2.0, -4.95);
+    KC.box(T, 11.4, 0.4, 3.9, '#ffc94a', 0.12, g, 0, 4.5, -3.9); put(pyramid(T, 12.6, 4.6, 1.6, '#d9604a'), g, 0, 4.7, -3.9); KC.box(T, 6.4, 0.3, 2.6, '#ffc94a', 0.1, g, 0, 6.35, -3.9); put(pyramid(T, 7.2, 3.1, 1.3, '#e8743f'), g, 0, 6.5, -3.9);
+    cyl(T, 0.02, 0.18, 1.2, '#ffc94a', 0, 8.3, -3.9, g, 10);
+    KC.box(T, 3.4, 0.3, 2.6, '#ffffff', 0.1, g, 0, 0.15, -0.4); KC.box(T, 2.6, 0.3, 2.0, '#ffc94a', 0.1, g, 0, 0.45, -0.5); const th = put(KC.throne(T), g, 0, 0.6, -0.7);
+    put(KC.parasol(T), g, -2.0, 0, -0.6); put(KC.parasol(T), g, 2.0, 0, -0.6);
+    for (const x of [-5.8, 5.8]) for (let i = 0; i < 4; i++) { cyl(T, 0.18, 0.2, 1.2, '#fff3e0', x, 0.6, -1.0 + i * 1.9, g, 12); sph(T, 0.22, '#ffc94a', x, 1.3, -1.0 + i * 1.9, g); }
+    put(KC.plant(T, 0.9), g, -4.6, 0, 3.6); put(KC.plant(T, 0.9), g, 4.6, 0, 3.6);
+    return { g, noCast, throne: [0, 0.6 + th.userData.seat, -0.7] }; };
+
+  KC.cloudSet = (T, o) => { o = o || {}; const g = new T.Group(), noCast = [], cm = KC.mat(T, '#ffffff', { roughness: 1 });
+    const base = KC.box(T, 12.2, 0.9, 11.2, '#f7f3ff', 0.45, g, 0, -0.45, 0);
+    for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, rx = 6.2, rz = 5.7, r = 0.8 + KC.rnd() * 0.5; const s = sph(T, r, cm, Math.cos(a) * rx, -0.55 + KC.rnd() * 0.2, Math.sin(a) * rz, g); s.scale.y = 0.6; }
+    for (let i = 0; i < 9; i++) { const s = sph(T, 1.2 + KC.rnd() * 0.6, cm, (KC.rnd() - 0.5) * 9, -1.4 - KC.rnd(), (KC.rnd() - 0.5) * 8, g); s.scale.y = 0.55; }
+    const out = { g, noCast };
+    if (o.palace) { KC.box(T, 10, 0.5, 3.4, '#fff8ec', 0.12, g, 0, 0.25, -4.0); for (let i = 0; i < 5; i++) cyl(T, 0.22, 0.26, 3.4, '#ffffff', -4 + i * 2, 2.2, -2.8, g, 18);
+      const w = KC.box(T, 9.4, 3.4, 0.4, '#fff1c6', 0.12, g, 0, 2.2, -5.1); noCast.push(w); KC.box(T, 10.6, 0.4, 3.8, '#ffc94a', 0.12, g, 0, 4.1, -3.9);
+      put(pyramid(T, 11.6, 4.4, 1.4, '#ffd166'), g, 0, 4.3, -3.9); put(pyramid(T, 5.4, 2.4, 1.3, '#ffe39a'), g, 0, 5.6, -3.9); sph(T, 0.22, KC.mat(T, '#fff1b8', { emissive: '#ffd166', emissiveIntensity: 0.5 }), 0, 7.1, -3.9, g);
+      KC.box(T, 5.4, 0.3, 2.4, '#ffc94a', 0.1, g, 0, 0.15, -0.6); out.thrones = [-1.3, 1.3].map((x, i) => put(KC.throne(T, i ? '#7cc95c' : '#e8463c'), g, x, 0.3, -0.8)); out.seatY = 0.3 + 1.01; }
+    if (o.four) { out.four = [[-3.8, -3.0], [3.4, -3.4], [-4.0, 2.4], [3.8, 2.2]].map(([x, z], i) => { const s = put(KC.sala(T, { w: 2.2, d: 2.0, h: 2.2, roof: ['#7aa7e8', '#ff8a65', '#c9a6ff', '#7cc95c'][i], trim: '#ffd166' }), g, x, 0, z); return [x, z]; });
+      KC.box(T, 2.6, 0.3, 2.0, '#ffc94a', 0.1, g, 0, 0.15, -0.6); out.throne = put(KC.throne(T), g, 0, 0.3, -0.8); out.seatY = 0.3 + 1.01; }
+    return out; };
+
+  KC.gardenSet = (T) => { const g = new T.Group(), noCast = [];
+    put(KC.skyIsle(T, 13.5, 12), g, 0, 0, 0);
+    [[-4.6, -3.6, 1.25], [3.6, -4.2, 1.1], [-5.2, 2.0, 1.0], [5.0, 0.6, 0.95]].forEach(([x, z, s]) => put(KC.blossomTree(T, s), g, x, 0, z));
+    for (let i = 0; i < 9; i++) { const x = -5.6 + KC.rnd() * 11.2, z = -5 + KC.rnd() * 2.2; const b = sph(T, 0.5 + KC.rnd() * 0.3, i % 2 ? '#7cc95c' : '#8fd36a', x, 0.35, z, g); b.scale.y = 0.75; }
+    for (let i = 0; i < 22; i++) { const x = -5.8 + KC.rnd() * 11.6, z = -5.2 + KC.rnd() * 10.4; if (Math.hypot(x - 0.2, z - 0.6) < 2.6) continue; sph(T, 0.1, KC.pal.candy[i % 6], x, 0.08, z, g); }
+    put(KC.water(T, 3.4, 2.4, '#8fd0f2'), g, 3.2, 0, 3.4); put(KC.lotus(T, 0.45), g, 3.6, 0.0, 3.6);
+    const bench = new T.Group(); KC.box(T, 2.2, 0.16, 0.7, KC.pal.woodL, 0.06, bench, 0, 0.75, 0); KC.box(T, 2.2, 0.6, 0.12, KC.pal.woodL, 0.05, bench, 0, 1.15, -0.32); for (const x of [-0.9, 0.9]) KC.box(T, 0.14, 0.75, 0.6, KC.pal.woodD, 0.04, bench, x, 0.37, 0); put(bench, g, -1.4, 0, -2.6);
+    return { g, noCast }; };
+})();
