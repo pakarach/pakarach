@@ -9,8 +9,8 @@
   const LK = [0.4, 2.3, 0.4], C = (az, el, d, lk, t, fov) => ({ t, pos: KC.cam(az, el, d, lk), look: lk, fov: fov || 30 });
   const PL = [0, 80, 0];
   const CAM = [
-    C(0.5, 0.4, 29, LK, 0), C(0.48, 0.38, 28, [0.2, 2.3, 0.2], 6), C(0.4, 0.34, 22, [-1.2, 2.5, -0.5], 11.5), C(0.46, 0.38, 26, [0, 2.4, 0.2], 16.6),
-    C(0.5, 0.4, 28, [0, 2.6, 0.2], 18.5), C(0.34, 0.34, 25, [-2.8, 2.8, -0.4], 22), C(0.5, 0.42, 30, [0, 3.0, 0], 27),
+    C(0.5, 0.4, 29, LK, 0), C(0.48, 0.38, 28, [0.2, 2.3, 0.2], 6), C(0.4, 0.34, 22, [-1.2, 2.5, -0.5], 11.5), C(0.46, 0.38, 26, [0, 2.4, 0.2], 16.6), C(0.47, 0.38, 26.5, [0, 2.4, 0.2], 17.35),
+    C(0.5, 0.62, 100, [0, 0, 1.5], 19.1), C(0.56, 0.64, 108, [0, 0, 1.5], 20.7), C(0.34, 0.34, 25, [-2.8, 2.8, -0.4], 22.4), C(0.5, 0.42, 30, [0, 3.0, 0], 27),
     C(0.42, 0.5, 30, [-3, 3.2, -1.5], 31), C(-1.0, 0.3, 24, [-8.5, 2.6, -0.5], 35.6), C(-0.86, 0.32, 24, [-9.3, 3.0, 0], 43.6),
     C(0.5, 0.38, 25, [1.0, 2.2, 0.3], 45.5), C(0.44, 0.34, 20, [-0.6, 2.4, 0], 50), C(0.46, 0.36, 23, [-0.4, 2.5, 0], 57),
     C(0.05, 0.5, 12, [-3.85, 1.7, -4.4], 60.5), C(0.08, 0.52, 13.2, [-3.8, 1.8, -4.4], 69.9),
@@ -24,6 +24,8 @@
   const LANG = ['ปู้ด!', 'PFFT!', 'プッ!', '噗!', 'BRRRT!', 'PRRR!'];
   const LANGP = [[-3.6, 4.4, -2.6], [2.8, 4.6, -3.2], [-0.4, 5.0, -2.6], [4.2, 3.8, 1.0], [-4.2, 3.6, 2.4], [1.0, 3.6, 3.6]];
   const HUM = ['gp', 'dad', 'mom', 'boy', 'girl'];
+  const CROWD_LANG = ['ปู้ด!', 'PFFT!', 'プッ!', '噗!', 'PUPS!', 'ПУК!', 'PRRR!', 'BRRRT!', 'ปู้ดดด!'];
+  const CROWD_LP = [[-9, 8, 13], [5, 8.5, 15], [11, 8, -2], [9, 9, -13], [-2, 10, -15], [-12, 9, -8], [-3, 11, 17], [12, 7.5, 7], [-11, 8, 4]];
 
   VE.run({
     DUR: 147, file: 'tod-phromkan', title: 'ถ้าทุกคนบนโลก ตดพร้อมกัน', coverAt0: true,
@@ -94,6 +96,24 @@
       S.tally = []; for (let i = 0; i < 32; i++) { const p = KC.puff(T, i % 2 ? '#b2e07c' : '#d8f0a8', 0.85); const a = i / 32 * PI * 2; p.userData.h = [0.4 + Math.cos(a) * 3.6, 5.6 + 0.35 * Math.sin(i * 1.7), 0.4 + Math.sin(a) * 2.8]; p.visible = false; scene.add(p); S.tally.push(p); }
       S.miniP = HUM.map((k) => { const p = KC.puff(T, '#c6ea9a', 0.7); p.visible = false; scene.add(p); return { k, p }; });
       S.notme = KC.label(T, 'ผมเปล่านะ...', { px: 60, h: 0.85, tail: true }); S.notme.visible = false; scene.add(S.notme);
+      // neighbourhood + crowd for the wide shot at the pop
+      KC.box(T, 46, 0.4, 46, P.grass, 0.2, scene, -1, -0.47, 0);
+      KC.box(T, 46, 0.08, 2.4, '#a7b0bb', 0.04, scene, -1, -0.24, 9.0);
+      [[-13, -15, '#fff3e0', '#7cc95c'], [12, -16, '#ffe8f0', '#ff8a65'], [16, 14, '#e8f4ff', '#c9a6ff'], [-16, 15, '#fff3e0', '#ffd166'], [17, -3, '#fff8e0', '#7aa7e8']].forEach(([x, z, c, r], i) => { const h = KC.house(T, c, r); h.position.set(x, -0.25, z); h.rotation.y = i * 0.7; h.scale.setScalar(1.3); scene.add(h); });
+      [[-18, -6], [18, 7], [-4, 18], [8, 18], [-19, 4], [3, -17], [18, -11]].forEach(([x, z], i) => { const tr = KC.tree(T, 1.1 + 0.2 * (i % 3)); tr.position.set(x, -0.25, z); scene.add(tr); });
+      const TOPS = ['#a9cdf0', '#ffc4a8', '#9fdcc0', '#c9b8f0', '#ffd166', '#ff9fb2', '#7cc95c', '#f3e3c8'], IDS = ['boy', 'girl', 'dad', 'mom', 'grandpa', 'grandma'];
+      const ZONES = [[-14, 14, 11, 19], [9, 17, -13, 7], [-9, 13, -19, -10.5], [-19, -12.5, -13, -5]];
+      S.crowd = []; let tries = 0;
+      while (S.crowd.length < 56 && tries++ < 3000) {
+        const zn = ZONES[S.crowd.length % ZONES.length], x = zn[0] + KC.rnd() * (zn[1] - zn[0]), z = zn[2] + KC.rnd() * (zn[3] - zn[2]);
+        if (S.crowd.some((q) => Math.hypot(q.position.x - x, q.position.z - z) < 1.9)) continue;
+        if (Math.abs(z - 9.0) < 1.3 || Math.abs(z + 8.6) < 1.2) continue; { const an = Math.atan2(x - 0.4, z - 0.4); if (z > 0 && an > -0.05 && an < 1.05) continue; } // keep the room cameras' foreground clear
+        const id = IDS[Math.floor(KC.rnd() * IDS.length)], c = KC.cast(T, id, { top: TOPS[Math.floor(KC.rnd() * TOPS.length)], bottom: KC.pal.candy[Math.floor(KC.rnd() * 6)] });
+        c.position.set(x, -0.25, z); c.rotation.y = Math.atan2(-x, 6 - z) + (KC.rnd() - 0.5) * 0.8; c.userData.d = Math.hypot(x, z) / 22 * 1.1 + KC.rnd() * 0.25; c.userData.y0 = -0.25;
+        const pf = KC.puff(T, KC.rnd() > 0.5 ? '#b2e07c' : '#c6ea9a', 0.85); pf.visible = false; scene.add(pf); c.userData.puff = pf;
+        scene.add(c); S.crowd.push(c);
+      }
+      S.clang = CROWD_LANG.map((s2, i) => { const l = KC.label(T, s2, { px: 72, h: 3.4, tail: true, color: i % 2 ? GR : O }); l.position.set(...CROWD_LP[i]); l.visible = false; scene.add(l); return l; });
       S.foc = new T.Object3D(); scene.add(S.foc);
       KC.shadows(scene, room.noCast);
       S.v = new T.Vector3();
@@ -107,7 +127,7 @@
       // focus target
       const hp = (o, dy) => { o.getWorldPosition(S.v); S.v.y += dy; return S.v; };
       let F = hp(S.gp, 2.4).clone();
-      if (win(t, 21.5, 26)) F.set(-4.3, 3.0, -1.0); else if (win(t, 26, 31)) F.set(0, 3.2, 0); else if (win(t, 31, 35.2)) F.set(-4, 3.5, -1.1); else if (win(t, 35.2, 44.2)) F.set(-8.5, 2.6, -1.5); else if (win(t, 58, SP0)) F.set(-3.85, 1.8, -4.4); else if (inSpace) F.set(PL[0], PL[1], PL[2] + 5); else if (win(t, 88, 99.6)) F.set(0.4, 3.6, 0.6); else if (win(t, 120.2, 126)) F.set(0.4, 1.3, 0.95);
+      if (win(t, 17.5, 21.6)) F.set(0, 0.5, 3); else if (win(t, 21.6, 26)) F.set(-4.3, 3.0, -1.0); else if (win(t, 26, 31)) F.set(0, 3.2, 0); else if (win(t, 31, 35.2)) F.set(-4, 3.5, -1.1); else if (win(t, 35.2, 44.2)) F.set(-8.5, 2.6, -1.5); else if (win(t, 58, SP0)) F.set(-3.85, 1.8, -4.4); else if (inSpace) F.set(PL[0], PL[1], PL[2] + 5); else if (win(t, 88, 99.6)) F.set(0.4, 3.6, 0.6); else if (win(t, 120.2, 126)) F.set(0.4, 1.3, 0.95);
       S.foc.position.copy(F);
       // ---------- people ----------
       const belly = fact ? 0 : t < 2.4 ? 1 : g < T0 ? ez(ph(g, 7, T0 - 0.2)) : 1 - eo(ph(g, T0, T0 + 0.5));
@@ -133,6 +153,13 @@
         KC.groundBlob(c);
       });
       S.soot.visible = !fact && win(g, 50.35, 60);
+      S.crowd.forEach((c, i) => { const ud = c.userData, s0 = T0 + 0.25 + ud.d, u = fact ? 0 : ph(g, s0, s0 + 0.8);
+        c.position.y = ud.y0 + (u > 0 && u < 1 ? 1.2 * Math.sin(PI * u) : 0);
+        ud.setExpr(fact || g < T0 ? 'happy' : g < 22 ? (i % 3 ? 'giggle' : 'worried') : 'sick'); ud.tick(t, { wave: false });
+        if (!fact && win(g, s0, s0 + 1.0)) { ud.arm1.rotation.z = 2.3; ud['arm-1'].rotation.z = -2.3; }
+        KC.groundBlob(c, ud.y0);
+        const p = ud.puff, s = g - s0, on = !fact && s > 0 && s < 4.5; p.visible = on; if (on) { p.position.set(c.position.x - 0.3 * Math.sin(c.rotation.y), ud.y0 + 0.7 + s * 0.5, c.position.z - 0.8 * Math.cos(c.rotation.y)); p.scale.setScalar(0.4 + 1.4 * eo(cl(s / 1.0)) + s * 0.12); p.userData.mat.opacity = 0.85 * (1 - cl((s - 2.5) / 2)); } });
+      S.clang.forEach((l, i) => { const s = g - (T0 + 0.9 + i * 0.25), on = !fact && s > 0 && g < 21.4; l.visible = on; if (!on) return; const k = U.easeBack(cl(s / 0.35)) * (1 - cl((g - 21.0) / 0.4)), b = l.userData.base; l.scale.set(b[0] * k, b[1] * k, 1); l.position.y = CROWD_LP[i][1] + 0.3 * Math.sin(t * 3 + i); });
       // dog plays dead, cat puffs up
       const dead = !fact && win(g, T0 + 0.4, 69.5) ? ez(ph(g, T0 + 0.4, T0 + 1.0)) : 0;
       S.dog.rotation.set(0, 0.6 + (t >= 138 ? 0.3 * Math.sin(t * 4) : 0), dead * PI / 2); S.dog.position.y = dead * 0.45;
@@ -275,7 +302,7 @@
       [0.15, 'chime'], [2.6, 'soft'], [6.8, 'pop'], [7.4, 'pop'], [10.8, 'tummy'], [12.4, 'tummy'], [13.6, 'tummy'],
       [14.25, 'beep'], [15.2, 'beep'], [16.15, 'beep'],
       [17.0, 'fart', { n: 22, vol: 0.055 }], [17.1, 'pfft'], [17.25, 'fart', { n: 10, vol: 0.04 }], [17.4, 'boing'], [17.6, 'pfft'], [17.8, 'giggle'],
-      [17.3, 'pop'], [17.8, 'pop'], [18.3, 'pop'], [18.8, 'pop'], [19.3, 'pop'], [19.8, 'pop'],
+      [17.3, 'pop'], [17.8, 'pop'], [18.3, 'pop'], ...Array.from({ length: 9 }, (_, i) => [17.9 + i * 0.32, 'pop']), [18.2, 'fart', { n: 12, vol: 0.035 }], [18.7, 'pfft'], [19.2, 'fart', { n: 9, vol: 0.03 }], [19.6, 'giggle'],
       [21.2, 'glide', { dur: 1.2 }], [22.2, 'soft'], [25.8, 'tok'], [26.3, 'tok'], [26.8, 'tok'],
       [30.2, 'glide', { dur: 1.6 }], [31.0, 'roar', { dur: 2 }], [35.2, 'soft'], [36.0, 'tok'],
       [38.0, 'twinkle'], [40.3, 'glide', { dur: 1.0 }], [41.3, 'boing'], [41.5, 'twinkle'], [42.6, 'giggle'],
