@@ -1,5 +1,5 @@
 /* RuNgee cute clay — "หน้าหนาว หายไปไหน?" (series ทันข่าว), ~128 s design (grows with VO). One world of floating clay islands; the camera flies island to island.
-   Build: node build.js nao-hai-pai-nai.js nao-hai-pai-nai.html --kit fact,clay,cute --data asia=nao-asia.json
+   Build: node build.js nao-hai-pai-nai.js nao-hai-pai-nai.html --kit fact,clay,cute --data asia=nao-asia.json --data vo=vo-nao-hai-pai-nai.json
    Facts: TMD (Bangkok 9.9 C 12 Jan 2498; Sakon Nakhon -1.4 C 2 Jan 2517; winter 2569 from 9 Nov, ~2 C warmer than normal, El Nino, Bangkok low ~19-21 C Jan 2570;
    Jan 2568 Bangkok 15.2 C, La Nina), Limjirakan & Limsakul 2012 (JMSJ, 1970-2009: fewer cold nights/days, more warm nights), World Bank 2025 (cool-season sunrise UHI up to 6.4 C). */
 (function () {
