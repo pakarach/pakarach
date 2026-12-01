@@ -182,7 +182,7 @@
           x.fillStyle = '#7a4a32'; x.font = '800 34px Kanit'; x.textAlign = 'center'; x.fillText('เอลนีโญ', 290, 110); x.font = '600 24px Kanit'; x.fillText('ทะเลแปซิฟิก อุ่นกว่าปกติ', 290, 290); }); }
       S.coldP.forEach((p, i) => { const on = inB(t, 'r3b') && t > at('r3b') + 0.5, s = ((t - at('r3b') - 0.5) * 0.4 + i / 7) % 1; p.visible = on; if (!on) return;
         p.position.set(U.lerp(-6, 0.5, s) + (i % 3 - 1) * 1.2, U.lerp(11, 3.6, s) + 0.3 * Math.sin(i * 2 + t), U.lerp(-9, 0.8, s) + (i % 2) * 0.8); p.scale.setScalar(0.8 + 0.6 * Math.sin(PI * s)); p.userData.mat.opacity = 0.85 * Math.sin(PI * s); });
-      pop('wave', at('r3b') + 0.6, end('r3b'), new T.Vector3(0.4, 5.6, -5.0));
+      pop('wave', at('r3b') + 0.6, end('r3b'), new T.Vector3(-2.2, 5.3, -5.0));
       // ---------- recap ----------
       ['r1', 'r2', 'r3'].forEach((k, i) => pop(k, at('recap') + 0.8 + i * 0.6, end('recap'), new T.Vector3(0.6, 7.0 - i * 0.95 + 0.06 * Math.sin(t * 2 + i), 1.2)));
       KC.sparkAt(S.snowP, t, inB(t, 'twist') || inB(t, 'pay') ? 0.6 : 0);
