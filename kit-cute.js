@@ -1,4 +1,4 @@
-/* KC kit v1.1 (Dec 2026; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.2 (Dec 2026; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -264,4 +264,55 @@
   /* gas jar (glass + lid + tinted gas), centred on y=0 base */
   KC.jar = (T, c, s) => { s = s || 1; const g = new T.Group(); mesh(T, new T.CylinderGeometry(0.2 * s, 0.2 * s, 0.5 * s, 22), new T.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false }), 0, 0.25 * s, 0, g);
     const gas = sph(T, 0.15 * s, new T.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.8, roughness: 1, depthWrite: false }), 0, 0.24 * s, 0, g); gas.scale.y = 1.4; cyl(T, 0.215 * s, 0.215 * s, 0.08 * s, '#ff9fb2', 0, 0.54 * s, 0, g, 22); g.userData.gas = gas; return g; };
+
+  /* ---------- v1.2 bathroom + oral-care props (Dec 2026, ยาสีฟันขิงขิง ad) ----------
+     KC.sink(): vanity + basin + faucet, counter top y 1.7 (userData.topY), faces +z.
+     KC.mirror(w,h): round-top mirror plate for a back wall (faces +z, centre on its group origin).
+     KC.tub(): small bathtub with water + rubber duck, faces +z.
+     KC.tube({body, band, text, sub, brand, cap}): squeeze tube standing on its cap (cap at y=0), front label faces +z; height ~1.3.
+     KC.toothbrush(c): brush along +x, head at +x end (bristles up, +y). KC.foam(): white puff (KC.puff white).
+     KC.ginger(), KC.clove(), KC.mintLeaf(), KC.amla(): ingredient props ~0.5 wide, centred on origin.
+     KC.tooth(stain): big clay molar centred on origin (~1 tall); userData.stain = stain material (opacity 0..1 to fade). */
+  KC.sink = (T) => { const g = new T.Group(), P = KC.pal; KC.box(T, 3.0, 1.55, 1.3, '#fff6e8', 0.14, g, 0, 0.78, 0);
+    KC.box(T, 1.3, 1.0, 0.06, '#e8dcc8', 0.03, g, -0.7, 0.75, 0.66); KC.box(T, 1.3, 1.0, 0.06, '#e8dcc8', 0.03, g, 0.7, 0.75, 0.66);
+    [-0.15, 0.15].forEach((x) => KC.box(T, 0.08, 0.3, 0.08, P.woodD, 0.03, g, x, 0.9, 0.72));
+    KC.box(T, 3.2, 0.16, 1.45, P.woodL, 0.06, g, 0, 1.62, 0);
+    const basin = cyl(T, 0.62, 0.5, 0.34, '#ffffff', 0, 1.82, 0.05, g, 32); basin.scale.z = 0.8; const wat = cyl(T, 0.52, 0.52, 0.02, KC.mat(T, '#bfe6ff', { roughness: 0.25 }), 0, 1.99, 0.05, g, 32); wat.scale.z = 0.8;
+    cyl(T, 0.07, 0.08, 0.5, '#cfd6df', 0, 1.95, -0.52, g, 14); const sp = cyl(T, 0.055, 0.055, 0.42, '#cfd6df', 0, 2.17, -0.36, g, 14); sp.rotation.x = PI / 2;
+    sph(T, 0.09, '#ff9fb2', -0.2, 2.02, -0.52, g); sph(T, 0.09, '#7aa7e8', 0.2, 2.02, -0.52, g);
+    g.userData.topY = 1.7; return g; };
+  KC.mirror = (T, w, h) => { w = w || 2.2; h = h || 2.4; const g = new T.Group(); const a = [-w / 2, w / 2, -h / 2, h / 2 - w / 2];
+    const fr = KC.archFrame(T, a, 0.16, '#fff3e0'); g.add(fr);
+    const s = KC.arch(new T.Shape(), a[0], a[1], a[2], a[3]); const gl = new T.Mesh(new T.ShapeGeometry(s, 24), KC.mat(T, '#d6ecff', { roughness: 0.15, metalness: 0.1 })); gl.position.z = 0.12; g.add(gl);
+    const hl = KC.box(T, 0.12, h * 0.55, 0.02, KC.mat(T, '#ffffff', { roughness: 0.2 }), 0.04, g, -w * 0.22, 0, 0.14); hl.rotation.z = -0.5; return g; };
+  KC.tub = (T) => { const g = new T.Group(); KC.box(T, 3.2, 1.0, 1.7, '#ffffff', 0.4, g, 0, 0.62, 0);
+    const w = KC.box(T, 2.8, 0.05, 1.3, KC.mat(T, '#9fd8ff', { roughness: 0.25 }), 0.02, g, 0, 1.1, 0);
+    [[-1.3, -0.6], [1.3, -0.6], [-1.3, 0.6], [1.3, 0.6]].forEach(([x, z]) => sph(T, 0.14, '#ffd166', x, 0.1, z, g));
+    const d = new T.Group(); sph(T, 0.24, '#ffd166', 0, 0.2, 0, d); sph(T, 0.16, '#ffd166', 0.14, 0.44, 0, d); const bk = mesh(T, new T.ConeGeometry(0.07, 0.14, 12), KC.mat(T, '#ff8a65'), 0.3, 0.42, 0, d); bk.rotation.z = -PI / 2;
+    sph(T, 0.03, KC.mat(T, '#2b2024', { roughness: 0.3 }), 0.2, 0.5, 0.11, d); sph(T, 0.03, KC.mat(T, '#2b2024', { roughness: 0.3 }), 0.2, 0.5, -0.11, d);
+    d.position.set(0.6, 1.08, 0.1); d.rotation.y = -0.8; g.add(d); g.userData.duck = d; return g; };
+  KC.tube = (T, o) => { o = Object.assign({ body: '#ffffff', band: '#ffc94a', text: 'ขิงขิง', sub: 'TOOTHPASTE', brand: '', cap: '#ffffff', ink: '#7a4a32' }, o || {}); const g = new T.Group();
+    cyl(T, 0.3, 0.3, 0.26, o.cap, 0, 0.13, 0, g, 24); cyl(T, 0.33, 0.33, 0.04, o.cap, 0, 0.28, 0, g, 24);
+    const tex = KC.tex(T, 512, 512, (x, W, H) => { x.fillStyle = o.body; x.fillRect(0, 0, W, H); x.fillStyle = o.band; x.fillRect(0, H * 0.62, W, H * 0.38);
+      x.save(); x.translate(W * 0.25, H * 0.3); x.fillStyle = '#e9c27a'; [[0, 0, 46, 30], [40, -26, 30, 22], [-36, 20, 26, 18]].forEach(([a, b, rx, ry]) => { x.beginPath(); x.ellipse(a, b, rx, ry, 0.3, 0, TAU); x.fill(); }); x.fillStyle = '#7cc95c'; x.beginPath(); x.ellipse(-20, -40, 30, 14, -0.8, 0, TAU); x.fill(); x.restore();
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = o.ink; x.font = '800 58px Kanit,sans-serif'; x.fillText(o.text, W * 0.25, H * 0.5); x.font = '600 22px Kanit,sans-serif'; x.fillText(o.sub, W * 0.25, H * 0.72); if (o.brand) { x.fillStyle = '#ffffff'; x.font = '800 30px Kanit,sans-serif'; x.fillText(o.brand, W * 0.25, H * 0.86); } });
+    tex.offset.x = 0.0; const bm = KC.mat(T, '#ffffff', { map: tex, bumpScale: 0.006 });
+    const body = cyl(T, 0.36, 0.33, 1.0, bm, 0, 0.8, 0, g, 32); body.rotation.y = -PI / 2; body.scale.z = 0.92;
+    const top = mesh(T, KC.rbox(T, 0.82, 0.12, 0.24, 0.05), KC.mat(T, o.body), 0, 1.36, 0, g); const crimp = mesh(T, new T.CylinderGeometry(0.36, 0.36, 0.14, 32, 1, true), bm, 0, 1.26, 0, g); crimp.scale.set(1.05, 1, 0.55); crimp.rotation.y = -PI / 2;
+    top.material.bumpScale = 0.006; return g; };
+  KC.toothbrush = (T, c) => { const g = new T.Group(); KC.box(T, 1.3, 0.12, 0.16, c || '#7aa7e8', 0.06, g, 0, 0, 0); KC.box(T, 0.32, 0.1, 0.18, c || '#7aa7e8', 0.04, g, 0.72, 0.02, 0);
+    KC.box(T, 0.3, 0.14, 0.16, '#ffffff', 0.04, g, 0.72, 0.13, 0); KC.box(T, 0.12, 0.13, 0.17, '#9fdcc0', 0.04, g, 0.66, 0.135, 0); return g; };
+  KC.foam = (T) => KC.puff(T, '#ffffff', 0.95);
+  KC.ginger = (T) => { const g = new T.Group(), m = KC.mat(T, '#e3b873'); [[0, 0, 0, 0.26, 1.5], [0.3, 0.12, 0.02, 0.18, 1.4], [-0.28, 0.08, -0.02, 0.17, 1.3], [0.12, -0.2, 0.05, 0.14, 1.2]].forEach(([x, y, z, r, sx]) => { const k = sph(T, r, m, x, y, z, g); k.scale.x = sx; k.rotation.z = x * 1.5; });
+    sph(T, 0.12, '#ffe39a', -0.42, 0.06, 0.05, g).scale.x = 0.5; return g; };
+  KC.clove = (T) => { const g = new T.Group(), m = KC.mat(T, '#7a4a32'); cyl(T, 0.05, 0.03, 0.5, m, 0, -0.1, 0, g, 10); [0, 1, 2, 3].forEach((i) => { const a = i * PI / 2; sph(T, 0.07, m, Math.cos(a) * 0.08, 0.2, Math.sin(a) * 0.08, g); }); sph(T, 0.08, '#a8674a', 0, 0.26, 0, g); return g; };
+  KC.mintLeaf = (T) => { const g = new T.Group(), m = KC.mat(T, '#5fc27a'); [[-0.14, 0, 0.6], [0.14, 0.06, -0.6], [0, 0.18, 0]].forEach(([x, y, r]) => { const l = sph(T, 0.2, m, x, y, 0, g); l.scale.set(0.7, 1.25, 0.25); l.rotation.z = r; }); cyl(T, 0.025, 0.025, 0.3, '#4aa363', 0, -0.25, 0, g, 8); return g; };
+  KC.amla = (T) => { const g = new T.Group(); [[0, 0, 0, '#c8d96a'], [0.3, -0.06, 0.08, '#b5cc5a'], [-0.28, -0.08, 0.05, '#d4e07a']].forEach(([x, y, z, c]) => { const b = sph(T, 0.18, c, x, y, z, g); b.scale.y = 0.9; }); return g; };
+  KC.tooth = (T, stain) => { const g = new T.Group(), m = KC.mat(T, '#ffffff', { roughness: 0.45 });
+    KC.box(T, 1.1, 0.7, 0.8, m, 0.3, g, 0, 0.15, 0); [-0.27, 0.27].forEach((x) => { const r = cyl(T, 0.2, 0.12, 0.7, m, x, -0.4, 0, g, 18); r.rotation.z = x * 0.35; });
+    [-0.25, 0.25].forEach((x) => sph(T, 0.3, m, x, 0.42, 0, g).scale.set(1, 0.5, 1.2));
+    const sm = new T.MeshStandardMaterial({ color: '#e0b04a', roughness: 0.9, transparent: true, opacity: stain == null ? 1 : stain, depthWrite: false });
+    [[-0.3, 0.2, 0.41, 0.18], [0.22, 0.05, 0.41, 0.22], [0.0, 0.35, 0.41, 0.13], [-0.1, -0.05, 0.41, 0.12]].forEach(([x, y, z, r]) => { const p = sph(T, r, sm, x, y, z, g); p.scale.z = 0.25; p.userData.noCast = true; });
+    const hl = sph(T, 0.07, KC.mat(T, '#ffffff', { roughness: 0.1, emissive: '#ffffff', emissiveIntensity: 0.4 }), -0.35, 0.4, 0.38, g); hl.scale.set(1, 1.6, 0.5);
+    g.userData.stain = sm; return g; };
 })();
