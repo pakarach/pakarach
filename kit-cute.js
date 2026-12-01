@@ -1,4 +1,4 @@
-/* KC kit v1.4 (Dec 2026; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.5 (Dec 2026; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -464,4 +464,58 @@
       x.fillStyle = '#7cc95c'; [[110, 110], [200, 90], [300, 300]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 26, 0, TAU); x.fill(); }); });
     const g = new T.Group(); mesh(T, new T.PlaneGeometry(1.6, 1.2), new T.MeshStandardMaterial({ map: tx, roughness: 0.9, side: T.DoubleSide }), 0, 0, 0, g);
     [-0.82, 0.82].forEach((x) => cyl(T, 0.07, 0.07, 1.3, '#c98a5a', x, 0, 0.02, g, 12)); return g; };
+  /* ---------- v1.5 (Dec 2026, "อริยสัจ 4"): skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown ----------
+     KC.skyIsle(T, w, d, o): floating grass slab (top y=0) + oval soil rock under it; o: { grass, soil, depth }.
+     KC.seated(T, ch, {robe, cushion}): cross-legged on a cushion (legs hidden). KC.thumbs(T, ch, skin): thumbs + fingers on the sphere hands.
+     KC.deer(T): lying deer (faces +z). KC.leafBunch(T, n): fan of KC.leaf on a twig (origin = grip), userData.leaves.
+     KC.wheel(T, n, c): dhamma wheel in the XY plane (faces +z), userData.spokes (own materials: .emissiveIntensity to light up).
+     KC.heart(T, c): clay heart ~1 tall (faces +z). KC.console(T, c): handheld game console (faces +z), userData.draw(fn) screen 256x160, userData.scratch.
+     KC.beads(T, scene, n, c, r): rope of clay beads; .set(a, b, sag), .show(v), .snap(u) cut in the middle and drop (u 0..1).
+     KC.piggy(T, c): piggy bank. KC.gift(T, c, rib): gift box, userData.lid. KC.dentChair(T): dentist chair + lamp (seat top ~1.05).
+     KC.stone(T, c): flat stepping stone (top y 0.16). KC.crown(T, c): small gold crown. */
+  KC.skyIsle = (T, w, d, o) => { o = o || {}; const g = new T.Group();
+    KC.box(T, w, 0.5, d, o.grass || KC.pal.grass, 0.22, g, 0, -0.25, 0);
+    const rk = cyl(T, 0.5, 0.2, o.depth || 3.2, o.soil || '#c98654', 0, -0.5 - (o.depth || 3.2) / 2, 0, g, 9); rk.scale.set(w * 0.95, 1, d * 0.95);
+    const rk2 = cyl(T, 0.42, 0.06, 1.4, o.soil2 || '#b97a4c', 0, -(o.depth || 3.2) - 1.15, 0, g, 9); rk2.scale.set(w * 0.95, 1, d * 0.95); rk2.rotation.y = 0.3; return g; };
+  KC.deer = (T) => { const g = new T.Group(), fur = KC.mat(T, '#d9a066'), lt = KC.mat(T, '#fff1e0'), eye = KC.mat(T, '#2b2024', { roughness: 0.3 });
+    const b = sph(T, 0.45, fur, 0, 0.36, -0.1, g); b.scale.set(0.85, 0.62, 1.35); for (let i = 0; i < 5; i++) sph(T, 0.06, lt, (i % 2 ? 0.2 : -0.18), 0.6, -0.35 + i * 0.14, g);
+    for (const s of [-1, 1]) { const l = sph(T, 0.14, fur, s * 0.3, 0.14, 0.35, g); l.scale.set(0.7, 0.45, 1.4); }
+    const nk = cyl(T, 0.14, 0.18, 0.55, fur, 0, 0.75, 0.4, g, 14); nk.rotation.x = 0.4; sph(T, 0.3, fur, 0, 1.08, 0.55, g); const mz = sph(T, 0.16, lt, 0, 1.0, 0.78, g); mz.scale.set(1, 0.8, 0.9); sph(T, 0.05, eye, 0, 1.04, 0.92, g);
+    for (const s of [-1, 1]) { sph(T, 0.05, eye, s * 0.13, 1.16, 0.78, g); const e = sph(T, 0.14, fur, s * 0.3, 1.26, 0.45, g); e.scale.set(0.45, 1.1, 0.7); e.rotation.z = s * 0.6; }
+    sph(T, 0.1, lt, 0, 0.5, -0.68, g); g.userData.headY = 1.1; return g; };
+  KC.leafBunch = (T, n) => { const g = new T.Group(), L = []; n = n || 5; for (let i = 0; i < n; i++) { const p = new T.Group(), l = KC.leaf(T, ['#7cc95c', '#8fd36a', '#6cbb52'][i % 3]); l.position.y = 0.75; p.add(l); p.rotation.set(0.15 * (i % 2), 0, (i - (n - 1) / 2) * 0.32); g.add(p); L.push(l); } cyl(T, 0.025, 0.025, 0.3, '#8d5531', 0, -0.05, 0, g, 6); g.userData.leaves = L; return g; };
+  /* seat any chibi/monk cross-legged: legs hidden, robe lap + cushion (figure stays at y=0); thumbs: KC.thumbs(T, ch, skin) so hands read as hands */
+  KC.seated = (T, ch, o) => { o = o || {}; ch.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false)); const lap = sph(T, 0.62, o.robe || '#e8913a', 0, 0.34, 0.14, ch); lap.scale.set(1.3, 0.45, 1.05); cyl(T, 0.95, 1.0, 0.2, o.cushion || '#f3d27a', 0, 0.1, 0.05, ch, 32); ch.userData.lap = lap; return ch; };
+  KC.thumbs = (T, ch, skin) => { for (const s of [-1, 1]) { const h = ch.userData['hand' + s]; if (!h) continue; const th = sph(T, 0.045, skin, -s * 0.085, 0.03, 0.06, h); th.scale.set(0.9, 1.3, 0.9); for (let k = 0; k < 3; k++) sph(T, 0.035, skin, -s * 0.02 + s * 0.035 * (k - 1), -0.11, 0.03, h); } return ch; };
+  KC.wheel = (T, n, c) => { n = n || 12; const g = new T.Group(), gm = KC.mat(T, c || '#ffc94a', { roughness: 0.5, emissive: '#5a3a00', emissiveIntensity: 0.15 });
+    mesh(T, new T.TorusGeometry(1, 0.09, 12, 64), gm, 0, 0, 0, g); mesh(T, new T.TorusGeometry(0.24, 0.07, 10, 32), gm, 0, 0, 0, g); sph(T, 0.13, gm, 0, 0, 0, g);
+    const sp = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, m = KC.mat(T, c || '#ffc94a', { roughness: 0.5, emissive: '#ffb000', emissiveIntensity: 0 }), s = cyl(T, 0.035, 0.035, 0.74, m, Math.sin(a) * 0.61, Math.cos(a) * 0.61, 0, g, 8); s.rotation.z = -a; sph(T, 0.06, gm, Math.sin(a) * 1.0, Math.cos(a) * 1.0, 0.06, g); sp.push(s); }
+    g.userData.spokes = sp; return g; };
+  KC.heart = (T, c) => { const s = new T.Shape(); s.moveTo(0, -0.5); s.bezierCurveTo(-0.15, -0.32, -0.55, -0.12, -0.55, 0.16); s.bezierCurveTo(-0.55, 0.42, -0.3, 0.52, -0.15, 0.48); s.bezierCurveTo(-0.05, 0.45, 0, 0.36, 0, 0.3); s.bezierCurveTo(0, 0.36, 0.05, 0.45, 0.15, 0.48); s.bezierCurveTo(0.3, 0.52, 0.55, 0.42, 0.55, 0.16); s.bezierCurveTo(0.55, -0.12, 0.15, -0.32, 0, -0.5);
+    const geo = new T.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.14, bevelSegments: 6, curveSegments: 24 }); geo.translate(0, 0, -0.1); return new T.Mesh(geo, KC.mat(T, c || '#ff6f91')); };
+  KC.console = (T, c) => { const g = new T.Group(), bm = KC.mat(T, c || '#7aa7e8'); KC.box(T, 1.3, 0.66, 0.14, bm, 0.1, g, 0, 0, 0);
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const tx = new T.CanvasTexture(cv), scr = mesh(T, new T.PlaneGeometry(0.62, 0.42), new T.MeshBasicMaterial({ map: tx }), 0, 0.02, 0.075, g); scr.userData.noCast = true;
+    KC.box(T, 0.18, 0.05, 0.04, '#5a6a88', 0.02, g, -0.45, 0, 0.08); KC.box(T, 0.05, 0.18, 0.04, '#5a6a88', 0.02, g, -0.45, 0, 0.08); sph(T, 0.04, '#ff5d73', 0.42, 0.05, 0.08, g); sph(T, 0.04, '#ffd166', 0.5, -0.03, 0.08, g);
+    const sc = new T.Group(); sc.position.set(0, 0.02, 0.08); g.add(sc); const wm = new T.MeshBasicMaterial({ color: '#ffffff' }); [[-0.16, 0.08, 0.2, 0.7], [-0.02, -0.02, 0.18, -0.4], [0.1, -0.1, 0.16, 0.5], [0.0, 0.1, 0.12, -1.2]].forEach(([x, y, l, a]) => { const k = mesh(T, new T.BoxGeometry(l, 0.012, 0.004), wm, x, y, 0, sc); k.rotation.z = a; }); sc.visible = false;
+    g.userData.draw = (fn) => { fn(cv.getContext('2d'), 256, 160); tx.needsUpdate = true; }; g.userData.scratch = sc;
+    g.userData.draw((x, w, h) => { x.fillStyle = '#a8e0ff'; x.fillRect(0, 0, w, h); x.fillStyle = '#7cc95c'; x.fillRect(0, h * 0.72, w, h); x.fillStyle = '#ff8a65'; x.beginPath(); x.arc(w * 0.4, h * 0.6, 16, 0, TAU); x.fill(); x.fillStyle = '#ffd166'; x.beginPath(); x.arc(w * 0.75, h * 0.3, 12, 0, TAU); x.fill(); }); return g; };
+  KC.beads = (T, scene, n, c, r) => { n = n || 18; const m = KC.mat(T, c || '#e8463c'), L = [], v = new T.Vector3(); for (let i = 0; i < n; i++) { const b = mesh(T, new T.SphereGeometry(r || 0.07, 10, 8), m, 0, 0, 0, scene); b.visible = false; b.userData.noCast = true; L.push(b); }
+    const o = { list: L, cut: 0, set(a, b, sag) { for (let i = 0; i < n; i++) { const u = i / (n - 1), y = (1 - u) * a.y + u * b.y - (sag || 0) * 4 * u * (1 - u); let dy = 0; if (o.cut > 0) { const k = Math.abs(u - 0.5) * 2; dy = -o.cut * o.cut * 3 * (1 - k * 0.6); } L[i].position.set((1 - u) * a.x + u * b.x, y + dy, (1 - u) * a.z + u * b.z); if (o.cut > 0 && Math.abs(u - 0.5) < 0.06) L[i].visible = false; } },
+      show(vis) { L.forEach((b) => (b.visible = vis)); }, snap(u) { o.cut = u; } }; return o; };
+  KC.piggy = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ff9fb2'), eye = KC.mat(T, '#2b2024', { roughness: 0.3 });
+    const b = sph(T, 0.42, m, 0, 0.45, 0, g); b.scale.set(1.15, 0.95, 0.95); const sn = cyl(T, 0.14, 0.14, 0.12, m, 0.5, 0.45, 0, g, 18); sn.rotation.z = PI / 2;
+    for (const s of [-1, 1]) { sph(T, 0.03, '#c9627a', 0.57, 0.47, s * 0.05, g); sph(T, 0.045, eye, 0.36, 0.6, s * 0.17, g); const e = mesh(T, new T.ConeGeometry(0.09, 0.16, 12), m, 0.22, 0.82, s * 0.18, g); e.rotation.x = s * 0.3; for (const x of [-0.25, 0.25]) cyl(T, 0.07, 0.08, 0.2, m, x, 0.1, s * 0.2, g, 10); }
+    KC.box(T, 0.28, 0.04, 0.06, '#7a4a32', 0.015, g, -0.02, 0.88, 0); g.rotation.y = -PI / 2; const o = new T.Group(); o.add(g); return o; };
+  KC.gift = (T, c, rib) => { const g = new T.Group(), m = KC.mat(T, c || '#7aa7e8'), rm = KC.mat(T, rib || '#ffd166'); KC.box(T, 1.0, 0.7, 1.0, m, 0.08, g, 0, 0.35, 0); KC.box(T, 0.16, 0.72, 1.02, rm, 0.04, g, 0, 0.35, 0); KC.box(T, 1.02, 0.72, 0.16, rm, 0.04, g, 0, 0.35, 0);
+    const lid = new T.Group(); lid.position.y = 0.72; g.add(lid); KC.box(T, 1.12, 0.2, 1.12, m, 0.08, lid, 0, 0.08, 0); KC.box(T, 0.17, 0.22, 1.14, rm, 0.04, lid, 0, 0.08, 0); for (const s of [-1, 1]) { const bw = sph(T, 0.16, rm, s * 0.15, 0.3, 0, lid); bw.scale.set(1.2, 0.7, 0.6); } g.userData.lid = lid; return g; };
+  KC.dentChair = (T) => { const g = new T.Group(), P = KC.pal; cyl(T, 0.6, 0.7, 0.2, '#cfd6df', 0, 0.1, 0, g, 28); cyl(T, 0.16, 0.2, 0.7, '#cfd6df', 0, 0.55, 0, g, 16);
+    KC.box(T, 1.3, 0.28, 1.5, '#7fd1c7', 0.12, g, 0, 1.0, 0.1); const bk = KC.box(T, 1.3, 1.7, 0.3, '#7fd1c7', 0.14, g, 0, 1.75, -0.75); bk.rotation.x = -0.45; KC.box(T, 0.6, 0.3, 0.3, '#5fbfb2', 0.1, g, 0, 2.6, -1.2).rotation.x = -0.45;
+    const ft = KC.box(T, 1.1, 0.24, 0.9, '#7fd1c7', 0.1, g, 0, 0.85, 1.15); ft.rotation.x = 0.35;
+    cyl(T, 0.06, 0.06, 3.6, '#e8e2f5', 1.3, 1.8, -0.9, g, 10); const arm = cyl(T, 0.05, 0.05, 1.3, '#e8e2f5', 0.85, 3.55, -0.5, g, 10); arm.rotation.z = PI / 2 - 0.3; arm.rotation.y = 0.6;
+    const lamp = cyl(T, 0.32, 0.22, 0.18, '#fff6e8', 0.35, 3.4, -0.1, g, 20); lamp.rotation.x = -0.7; const lg = mesh(T, new T.CircleGeometry(0.24, 20), new T.MeshBasicMaterial({ color: '#fff3b0' }), 0.35, 3.33, -0.03, g); lg.rotation.x = PI / 2 + 0.8; lg.userData.noCast = true;
+    g.userData.seatY = 1.05; return g; };
+  KC.stone = (T, c) => { const s = cyl(T, 0.6, 0.66, 0.16, c || '#e8e2d8', 0, 0.08, 0, null, 24); s.scale.z = 0.8; return s; };
+  /* gold crown (~0.9 wide), for "wanting to be someone" */
+  KC.crown = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ffc94a', { roughness: 0.45, emissive: '#5a3a00', emissiveIntensity: 0.15 }); cyl(T, 0.42, 0.38, 0.3, m, 0, 0.15, 0, g, 28);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; mesh(T, new T.ConeGeometry(0.1, 0.3, 10), m, Math.cos(a) * 0.38, 0.42, Math.sin(a) * 0.38, g); sph(T, 0.055, KC.pal.candy[i % 6], Math.cos(a) * 0.4, 0.15, Math.sin(a) * 0.4, g); } return g; };
 })();
