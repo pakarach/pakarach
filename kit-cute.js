@@ -410,6 +410,8 @@
     const ch = CK.chibi(T, Object.assign({ bald: true, ears: true, hair: o.skin, brow: o.brow || (o.old ? '#cfc9c2' : '#d9a27e'), top: o.robe, bottom: o.robe, sleeve: o.robe, longSleeve: true, shoes: o.skin, skin: o.skin, eye: 'button', mouth: 'smile', eyeScale: o.old ? 0.9 : 1.0, scale: o.scale }, o.extra || {}));
     const ud = ch.userData, sk = KC.mat(T, o.skin), rm = KC.mat(T, o.robe), r2 = KC.mat(T, o.robe2);
     ud['arm-1'].children[0].material = sk; ud['arm-1'].children[1].material = sk; // bare right shoulder (character's right = screen left)
+    // one plain ear per side: drop the bald style's side tufts and back band (they read as a second ear in skin colour)
+    const drop = []; ud.headSpace.traverse((m) => { const r = m.isMesh && m.geometry.parameters && m.geometry.parameters.radius; if (r === 0.2 || r === 0.752) drop.push(m); }); drop.forEach((m) => m.parent.remove(m));
     const adult = o.scale >= 1.2, legH = adult ? 0.36 : 0.12, hS = legH + 0.06;
     mesh(T, new T.CylinderGeometry(0.4, 0.5, hS, 26), rm, 0, 0.1 + hS / 2, 0, ch);
     const body = bodyOf(ch);

@@ -28,20 +28,20 @@
     C(A('h3') + 0.7, 0.5, 0.36, 19, [0.9, 2.2, 1.1]), C(E('h3'), 0.47, 0.35, 19.5, [0.8, 2.3, 1.1]),
     C(A('h4') + 1.6, 0.38, 0.26, 24, [-1.2, 3.6, 0]), C(IRIS1 - 0.01, 0.3, 0.22, 26, [-3.0, 5.0, -0.5]),
     C(IRIS1 + 0.01, 0.5, 0.46, 34, Y(0, 2.0, 0)), C(A('c1a'), 0.5, 0.44, 32, Y(0, 2.0, 0.8)),
-    C(A('c1a') + 2.5, 0.42, 0.4, 26, Y(-0.2, 2.0, 2.8)), C(A('c1b') + 0.8, 0.14, 0.4, 25, Y(-2.0, 2.3, -0.5)), C(E('c1c') - 0.3, 0.18, 0.4, 24.5, Y(-2.0, 2.3, -0.5)),
-    C(A('c1d') + 1.0, 0.16, 0.4, 25, Y(1.7, 2.3, -0.5)), C(E('c1d') - 0.2, 0.2, 0.4, 24.5, Y(1.7, 2.3, -0.5)),
-    C(A('c1e') + 0.9, 0.14, 0.4, 25, Y(3.2, 2.2, 2.3)), C(E('c1e') - 0.2, 0.17, 0.4, 25.5, Y(3.2, 2.2, 2.3)),
-    C(A('c1f') + 1.0, 0.45, 0.46, 36, Y(0.4, 2.4, 0)), C(E('c1f'), 0.45, 0.46, 36.5, Y(0.4, 2.4, 0)),
-    C(A('c1g') + 1.0, 0.45, 0.5, 26, Y(-0.5, 2.6, -0.8)), C(E('c1h'), 0.5, 0.5, 27, Y(-0.4, 2.6, -0.6)),
-    C(A('c1i') + 1.0, 0.5, 0.44, 30, Y(0.2, 2.3, 0.3)), C(A('c1j') + 0.8, 0.25, 0.38, 27, Y(2.2, 2.3, -0.6)), C(E('c1j'), 0.22, 0.38, 27, Y(2.0, 2.3, -0.8)),
-    C(A('k2') + 1.2, 0.3, 0.44, 30, Y(0.8, 2.3, -1.0)), C(A('c2a') + 1.0, 0.22, 0.36, 24, Y(1.0, 2.4, -1.4)), C(E('c2b'), 0.26, 0.36, 23, Y(1.2, 2.4, -1.4)),
-    C(A('c2c') + 1.0, 0.16, 0.36, 23.5, Y(0.8, 2.5, -1.5)), C(E('c2f'), 0.2, 0.36, 24, Y(0.9, 2.5, -1.5)),
-    C(A('c2g') + 0.8, 0.3, 0.37, 22.5, Y(1.3, 2.4, -1.3)), C(E('c2g'), 0.3, 0.37, 23, Y(1.3, 2.4, -1.3)),
-    C(A('c2h') + 1.0, 0.2, 0.4, 26, Y(0.9, 2.5, -1.3)), C(A('c2i') + 1.0, 0.28, 0.38, 24, Y(1.4, 2.4, -1.2)), C(E('c2j'), 0.3, 0.42, 29, Y(0.8, 2.4, -1.0)),
-    C(A('k3') + 1.2, 0.3, 0.44, 30, Y(0, 2.3, 0.4)), C(A('c3a') + 1.0, 0.25, 0.36, 23.5, Y(0.6, 2.3, 0.4)), C(E('c3b'), 0.18, 0.36, 23.5, Y(0, 2.3, 0.4)),
-    C(A('c3c') + 0.8, 0.12, 0.37, 23.5, Y(0, 2.5, 0.4)), C(E('c3d'), 0.12, 0.38, 24.5, Y(0, 2.7, 0.5)),
-    C(A('c3e') + 0.8, 0.15, 0.42, 23, Y(0, 2.0, 1.4)), C(E('c3e'), 0.18, 0.42, 23.5, Y(0, 2.0, 1.4)),
-    C(A('c3f') + 1.2, 0.2, 0.4, 28, Y(-0.3, 2.6, -0.4)), C(E('c3g'), 0.24, 0.42, 29, Y(-0.3, 2.6, -0.4)),
+    C(A('c1a') + 2.5, 0.3, 0.4, 27, Y(0.4, 2.0, 2.4)), C(A('c1b') + 0.8, 0.12, 0.38, 27, Y(-1.3, 2.3, -0.9)), C(E('c1c') - 0.3, 0.16, 0.38, 26.5, Y(-1.3, 2.3, -0.9)),
+    C(A('c1d') + 1.0, 0.12, 0.38, 27, Y(0.8, 2.3, -0.7)), C(E('c1d') - 0.2, 0.16, 0.38, 26.5, Y(0.8, 2.3, -0.7)),
+    C(A('c1e') + 0.9, 0.12, 0.38, 27, Y(2.2, 2.2, 2.2)), C(E('c1e') - 0.2, 0.16, 0.38, 27.5, Y(2.2, 2.2, 2.2)),
+    C(A('c1f') + 1.0, -0.3, 0.46, 41, Y(0.5, 2.4, 0.2)), C(E('c1f'), -0.28, 0.46, 41.5, Y(0.5, 2.4, 0.2)),
+    C(A('c1g') + 1.0, 0.14, 0.42, 28, Y(0, 2.5, -1.2)), C(E('c1h'), 0.2, 0.43, 29, Y(0, 2.5, -1.1)),
+    C(A('c1i') + 1.0, 0.3, 0.44, 31, Y(0.4, 2.3, -0.4)), C(A('c1j') + 0.8, 0.3, 0.4, 29, Y(2.4, 2.3, -0.4)), C(E('c1j'), 0.28, 0.4, 29, Y(2.4, 2.3, -0.4)),
+    C(A('k2') + 1.2, 0.3, 0.44, 30, Y(1.4, 2.3, -1.4)), C(A('c2a') + 1.0, 0.18, 0.36, 25, Y(1.5, 2.4, -1.8)), C(E('c2b'), 0.22, 0.36, 24.5, Y(1.6, 2.4, -1.8)),
+    C(A('c2c') + 1.0, 0.14, 0.36, 25, Y(1.5, 2.5, -1.9)), C(E('c2f'), 0.18, 0.36, 25.5, Y(1.5, 2.5, -1.9)),
+    C(A('c2g') + 0.8, 0.26, 0.37, 24.5, Y(1.8, 2.4, -1.6)), C(E('c2g'), 0.26, 0.37, 25, Y(1.8, 2.4, -1.6)),
+    C(A('c2h') + 1.0, 0.18, 0.4, 27, Y(1.5, 2.5, -1.7)), C(A('c2i') + 1.0, 0.24, 0.38, 25.5, Y(1.8, 2.4, -1.5)), C(E('c2j'), 0.26, 0.42, 30, Y(1.4, 2.4, -1.4)),
+    C(A('k3') + 1.2, 0.3, 0.44, 33.5, Y(0, 2.3, 0.4)), C(A('c3a') + 1.0, 0.2, 0.36, 29.0, Y(0.6, 2.3, 0.6)), C(E('c3b'), 0.14, 0.36, 29.0, Y(0, 2.3, 0.6)),
+    C(A('c3c') + 0.8, 0.1, 0.37, 29.0, Y(0, 2.6, 0.6)), C(E('c3d'), 0.1, 0.38, 30.0, Y(0, 2.9, 0.7)),
+    C(A('c3e') + 0.8, 0.12, 0.42, 28.5, Y(0, 2.1, 1.6)), C(E('c3e'), 0.15, 0.42, 29.0, Y(0, 2.1, 1.6)),
+    C(A('c3f') + 1.2, 0.16, 0.4, 32.5, Y(0, 2.6, -0.6)), C(E('c3g'), 0.2, 0.42, 33.5, Y(0, 2.6, -0.6)),
     C(IRIS2 - 0.01, 0.48, 0.24, 30, Y(0, 5.5, -1)),
     C(IRIS2 + 0.01, 0.5, 0.44, 30, [0.0, 2.2, 0.8]), C(A('c4a') + 1.0, 0.5, 0.38, 23, [0.0, 2.2, 1.2]),
     C(A('c4b') + 0.8, 0.46, 0.38, 20, [-0.8, 1.9, 2.1]), C(E('c4d'), 0.5, 0.38, 20.5, [-0.7, 1.9, 2.0]),
@@ -101,26 +101,24 @@
       const yd = new T.Group(); yd.position.set(VX, 0, 0); scene.add(yd); S.yd = yd;
       KC.box(T, 17, 0.9, 14, '#d89a64', 0.3, yd, 0, -0.6, 0); KC.box(T, 16.4, 0.3, 13.4, P.grass, 0.12, yd, 0, -0.15, 0);
       for (let i = 0; i < 6; i++) { const s = KC.mesh(T, new T.CylinderGeometry(0.42, 0.45, 0.08, 18), KC.mat(T, '#efe6d8'), 0.6 - i * 0.15, 0.02, 5.6 - i * 1.15, yd); s.scale.z = 0.8; }
-      const sala = KC.sala(T); sala.position.set(3.9, 0, -3.4); yd.add(sala);
+      const sala = KC.sala(T); sala.position.set(5.0, 0, -4.4); yd.add(sala);
       const bodhi = KC.bodhi(T, 1.05); bodhi.position.set(-4.8, 0, -3.6); yd.add(bodhi);
       [[-7.2, 2.5, 0.9], [7.0, 3.0, 1.0], [-6.8, -5.6, 1.1], [6.6, -5.8, 0.95], [-1.6, -5.9, 0.9], [7.2, -1.2, 0.8]].forEach(([x, z, s]) => { const t = KC.tree(T, s); t.position.set(x, 0, z); yd.add(t); });
       [[-6.0, 5.2], [5.6, 5.4], [-3.4, 5.9]].forEach(([x, z]) => { const b = KC.mesh(T, new T.SphereGeometry(0.55, 18, 14), KC.mat(T, '#8fd36a'), x, 0.3, z, yd); b.scale.y = 0.65; });
-      S.lotus = add(KC.lotus(T), -0.6, 0, -1.8, 0, yd);
+      S.lotus = add(KC.lotus(T), 0, 0, -2.2, 0, yd);
       const yp = (x, y, z) => [VX + x, y, z];
-      S.bud = add(KC.buddha(T), ...yp(-0.6, 0.42, -1.8), 0.35);
+      S.bud = add(KC.buddha(T), ...yp(0, 0.42, -2.2), 0.35);
       S.revata = add(KC.monk(T), ...yp(-3.9, 0, -0.9), 1.1);
       S.sari = add(KC.monk(T, { robe: '#d9822e', robe2: '#b8601f' }), ...yp(3.9, 0.34, -3.6), 0.25);
       S.ananda = add(KC.monk(T, { robe: '#f0a04a', robe2: '#d0802a' }), ...yp(4.8, 0, 2.3), -1.0);
       S.atula = add(KC.cast(T, 'dad', { hair: '#2a2228', top: '#ffffff', bottom: '#f3ead8', shoes: '#c98a5a', scale: 1.32 }), 0, 0, 0);
-      S.fol = [KC.cast(T, 'mom', { hair: '#2a2228', bun: true, scrunchie: '#ffd166', top: '#ffe0b8', bottom: '#d9a86a', shoes: '#c98a5a', scale: 1.22 }),
-        KC.cast(T, 'dad', { hair: '#3a2a20', top: '#cfe8d0', bottom: '#b89a70', shoes: '#c98a5a', scale: 1.24 }),
-        KC.cast(T, 'grandma', { glasses: false, top: '#f6d6c8', bottom: '#c9a77c', scale: 1.18 })].map((c) => add(c, 0, 0, 0));
+      S.fol = [KC.cast(T, 'mom', { hair: '#2a2228', bun: true, scrunchie: '#ffd166', top: '#ffe0b8', bottom: '#d9a86a', shoes: '#c98a5a', scale: 1.22 })].map((c) => add(c, 0, 0, 0));
       S.brah = add(KC.cast(T, 'grandpa', { glasses: false, bald: false, hair: '#eeeae4', bangs: 'part', bun: true, scrunchie: '#eeeae4', mustache: '#eeeae4', brow: '#b9b2ab', top: '#fffaf0', inner: null, bottom: '#fffaf0', shoes: '#c98a5a', scale: 1.3 }), 0, 0, 0);
-      S.brahMonk = add(KC.monk(T, { old: true, skin: '#e8b892' }), ...yp(2.4, 0, -1.3));
-      S.radha = add(KC.cast(T, 'grandpa', { glasses: false, top: '#c9b28a', bottom: '#a88f68', inner: null, shoes: '#e8b892', scale: 1.25 }), ...yp(1.4, 0, 0.4), -0.6);
+      S.brahMonk = add(KC.monk(T, { old: true, skin: '#e8b892' }), ...yp(3.0, 0, -1.6));
+      S.radha = add(KC.cast(T, 'grandpa', { glasses: false, hair: '#d9d3cf', mustache: '#d9d3cf', top: '#c9b28a', bottom: '#a88f68', inner: null, shoes: '#e8b892', scale: 1.25 }), ...yp(2.6, 0, 0.6), -0.6);
       S.radhaMonk = add(KC.monk(T, { old: true, skin: '#e8b892', scale: 1.25 }), ...yp(1.5, 0, 0.8), -0.6);
       S.tray = add(KC.tray(T), ...yp(0.7, 2.6, -0.3));
-      S.chest = add(KC.chest(T), ...yp(0, 0, 2.3), 0.15); S.chest.scale.setScalar(1.45); S.chest.userData.s0 = 1.45;
+      S.chest = add(KC.chest(T), ...yp(0, 0, 2.6), 0.15); S.chest.scale.setScalar(1.45); S.chest.userData.s0 = 1.45;
       S.map = add(KC.mapScroll(T), ...yp(-0.1, 3.4, 1.0));
       S.spoon = KC.mesh(T, new T.CylinderGeometry(0.16, 0.1, 0.12, 16), KC.mat(T, '#c98a5a'), 0, 0, 0, scene); KC.mesh(T, new T.SphereGeometry(0.13, 12, 8), KC.mat(T, '#ffffff'), 0, 0.07, 0, S.spoon).scale.y = 0.5; S.spoon.visible = false;
       S.yLbl = {};
@@ -220,13 +218,12 @@
       const vis = (o, on) => { o.visible = on; };
       // Atula + friends: ch1 only
       const ch1 = win(t, A('k1') - 0.5, E('c1j'));
-      const FM = { in: [[0.6, 5.2], [-0.4, 5.9], [1.6, 5.9], [0.6, 6.5]], R: [[-2.2, -0.6], [-1.3, -1.4], [-1.3, 0.2], [-0.4, -0.6]], S: [[1.7, -0.4], [0.8, -1.2], [0.8, 0.4], [-0.1, -0.4]],
-        A: [[3.2, 2.4], [2.4, 1.6], [2.3, 3.1], [1.5, 2.3]], Bd: [[-0.6, 1.4], [-2.0, 1.8], [0.8, 1.8], [-0.6, 2.7]] };
+      const FM = { in: [[-0.6, 5.0], [1.8, 5.0]], R: [[-1.3, -0.9], [1.3, -1.2]], S: [[0.8, -0.6], [-1.8, -0.9]], A: [[2.2, 2.3], [-0.4, 2.1]], Bd: [[-2.9, -0.6], [2.9, -0.6]] };
       const gKeys = (i) => { const f = (k) => FM[k][i]; return [[A('k1'), ...f('in')], [A('c1a') + 0.3, ...f('in')], [A('c1b'), ...f('R')], [A('c1d') - 0.6, ...f('R')], [A('c1d') + 0.5, ...f('S')],
         [A('c1e') - 0.4, ...f('S')], [A('c1e') + 0.4, ...f('A')], [A('c1g') - 0.2, ...f('A')], [A('c1g') + 1.0, ...f('Bd')]]; };
       [S.atula].concat(S.fol).forEach((ch, i) => {
         vis(ch, ch1); if (!ch1) return; const mv = walk(ch, gKeys(i));
-        let tx = VX - 3.9, tz = -0.9; if (t >= A('c1d') - 0.6) { tx = VX + 3.4; tz = -0.6; } if (t >= A('c1e') - 0.4) { tx = VX + 4.8; tz = 2.3; } if (t >= A('c1f')) { tx = camera.position.x; tz = camera.position.z; } if (t >= A('c1g') - 0.2) { tx = VX - 0.6; tz = -1.8; }
+        let tx = VX - 3.9, tz = -0.9; if (t >= A('c1d') - 0.6) { tx = VX + 3.4; tz = -0.6; } if (t >= A('c1e') - 0.4) { tx = VX + 4.8; tz = 2.3; } if (t >= A('c1f')) { tx = camera.position.x; tz = camera.position.z; } if (t >= A('c1g') - 0.2) { tx = VX; tz = -2.2; }
         if (!mv) face(ch, tx, tz, 0.35);
         const u = ch.userData; let ex = 'happy';
         if (win(t, A('c1c'), A('c1d') - 0.4) || win(t, A('c1d') + 2.4, A('c1e') - 0.2) || win(t, A('c1e') + 2.6, A('c1f'))) ex = i === 0 ? 'angry' : 'worried';
@@ -238,41 +235,41 @@
       const sariOn = win(t, A('c1d') - 0.4, E('c1f')) || win(t, A('k3') - 0.5, E('c3h'));
       vis(S.sari, sariOn); if (sariOn) { const su = S.sari.userData;
         if (t < A('k2')) { S.sari.position.set(VX + 3.4, 0, -0.6); S.sari.rotation.y = -1.0; su.setExpr('happy'); su.tick(t, { wave: win(t, A('c1d') + 0.3, A('c1d') + 3.4) }); }
-        else { S.sari.position.set(VX - 1.4, 0, 0.4); face(S.sari, VX + 1.4, 0.4, 0.45); su.setExpr(win(t, A('c3c'), E('c3c')) ? 'worried' : 'happy'); su.tick(t);
+        else { S.sari.position.set(VX - 2.6, 0, 0.6); face(S.sari, VX + 2.6, 0.6, 0.45); su.setExpr(win(t, A('c3c'), E('c3c')) ? 'worried' : 'happy'); su.tick(t);
           if (win(t, A('c3c') + 0.2, E('c3c'))) { su.arm1.rotation.x = -1.4; su.arm1.rotation.z = 0.3 + 0.1 * Math.sin(t * 6); } } }
       const anOn = win(t, A('c1e') - 0.3, E('c1f')); vis(S.ananda, anOn); if (anOn) { S.ananda.rotation.y = -1.1; S.ananda.userData.setExpr('happy'); S.ananda.userData.tick(t); }
       // Buddha + lotus
       const budOn = win(t, A('c1g'), E('c2j') + 0.4) || win(t, A('c3f'), E('c3h'));
       { const a = t < E('c2j') + 0.4 ? A('c1g') : A('c3f'), b = t < E('c2j') + 0.4 ? E('c2j') + 0.4 : E('c3h');
-        if (budOn) { const k = pop(S.bud, a, b, S.bud.userData.s0, 0.6); S.bud.position.y = 0.42; face(S.bud, t < A('k3') ? VX + 2.4 : VX, t < A('k3') ? -1.3 : 1.5, 0.45); S.bud.userData.setExpr(win(t, A('c2b'), E('c2b')) ? 'sleepy' : 'happy'); S.bud.userData.tick(t); S.bud.userData.halo.rotation.z = t * 0.2; }
+        if (budOn) { const k = pop(S.bud, a, b, S.bud.userData.s0, 0.6); S.bud.position.y = 0.42; face(S.bud, t < A('k3') ? VX + 3.0 : VX, t < A('k3') ? -1.6 : 1.5, 0.45); S.bud.userData.setExpr(win(t, A('c2b'), E('c2b')) ? 'sleepy' : 'happy'); S.bud.userData.tick(t); S.bud.userData.halo.rotation.z = t * 0.2; }
         else S.bud.visible = false; S.lotus.visible = true; }
       // Brahmin (c1j - c2i), monk version after
       const brOn = win(t, A('c1j'), A('c2i') + 1.6), bmOn = win(t, A('c2i') + 1.4, E('c2j'));
       vis(S.brah, brOn); if (brOn) { const bu = S.brah.userData;
-        const mv = walk(S.brah, [[A('c1j') + 0.2, 7.2, 0.6], [A('c1j') + 2.6, 3.8, -0.4], [A('k2') + 0.6, 3.8, -0.4], [A('c2a') + 1.2, 2.4, -1.3]]);
-        if (!mv) face(S.brah, VX - 0.6, -1.8, 0.45);
+        const mv = walk(S.brah, [[A('c1j') + 0.2, 7.2, 0.6], [A('c1j') + 2.6, 5.7, 1.8], [A('k2') + 0.6, 5.7, 1.8], [A('c2a') + 1.2, 3.0, -1.6]]);
+        if (!mv) face(S.brah, VX, -2.2, 0.45);
         let ex = 'angry'; if (t >= A('c2c')) ex = 'worried'; if (win(t, A('c2d'), E('c2d')) || win(t, A('c2f'), E('c2f'))) ex = 'happy'; if (t >= A('c2g')) ex = 'worried'; if (t >= A('c2h') + 2.4) ex = 'happy';
         bu.setExpr(ex); bu.tick(t, { wave: win(t, A('c2b'), E('c2b')) });
         if (win(t, A('c2b'), E('c2b'))) { bu['arm-1'].rotation.z = -(2.2 + 0.4 * Math.sin(t * 10)); S.brah.position.y = 0.06 * Math.abs(Math.sin(t * 7)); }
         if (win(t, A('c2g') + 1.4, A('c2h') + 2.4)) { bu['arm-1'].rotation.x = -1.2; bu.arm1.rotation.x = -1.2; }
         if (t > A('c2i') + 1.2) S.brah.scale.setScalar(S.brah.userData.s0 * (1 - ph(t, A('c2i') + 1.2, A('c2i') + 1.6)) + 0.001); else S.brah.scale.setScalar(S.brah.userData.s0); }
-      vis(S.brahMonk, bmOn); if (bmOn) { pop(S.brahMonk, A('c2i') + 1.4, E('c2j') + 0.3, S.brahMonk.userData.s0, 0.5); face(S.brahMonk, VX - 0.6, -1.8, 0.45); S.brahMonk.userData.setExpr('happy'); S.brahMonk.userData.tick(t); }
+      vis(S.brahMonk, bmOn); if (bmOn) { pop(S.brahMonk, A('c2i') + 1.4, E('c2j') + 0.3, S.brahMonk.userData.s0, 0.5); face(S.brahMonk, VX, -2.2, 0.45); S.brahMonk.userData.setExpr('happy'); S.brahMonk.userData.tick(t); }
       // tray: appears in c2d, hovers, flies to the brahmin in c2g, gone after c2h
       { const on = win(t, A('c2d') + 0.3, A('c2h') + 2.6); S.tray.visible = on;
-        if (on) { const k = eb(ph(t, A('c2d') + 0.3, A('c2d') + 0.8)) * (1 - ph(t, A('c2h') + 2.2, A('c2h') + 2.6)); S.tray.scale.setScalar(Math.max(0.001, k));
+        if (on) { const k = eb(ph(t, A('c2d') + 0.3, A('c2d') + 0.8)) * (1 - ph(t, A('c2h') + 2.2, A('c2h') + 2.6)); S.tray.scale.setScalar(Math.max(0.001, k) * 0.85);
           const u = ez(ph(t, A('c2g') + 0.4, A('c2g') + 1.6)); headW(S.brah, -1.05); const hx = v.x + 0.5, hz = v.z + 0.55;
-          S.tray.position.set(U.lerp(VX + 0.9, hx, u), U.lerp(2.8, v.y, u) + 0.1 * Math.sin(t * 2.2) * (1 - u) + Math.sin(u * PI) * 1.0, U.lerp(-1.0, hz, u)); S.tray.rotation.y = t * 0.4 * (1 - u); } }
+          S.tray.position.set(U.lerp(VX + 1.5, hx, u), U.lerp(2.1, v.y, u) + 0.1 * Math.sin(t * 2.2) * (1 - u) + Math.sin(u * PI) * 1.0, U.lerp(-1.4, hz, u)); S.tray.rotation.y = t * 0.4 * (1 - u); } }
       // Radha
       const raOn = win(t, A('k3') - 0.5, A('c3b') + 3.6), rmOn = win(t, A('c3b') + 3.4, E('c3h'));
-      vis(S.radha, raOn); if (raOn) { S.radha.position.set(VX + 1.4, 0, 0.4); face(S.radha, VX - 1.4, 0.4, 0.45); S.radha.userData.setExpr(t < A('c3b') ? 'worried' : 'happy'); S.radha.userData.tick(t);
+      vis(S.radha, raOn); if (raOn) { S.radha.position.set(VX + 2.6, 0, 0.6); face(S.radha, VX - 2.6, 0.6, 0.45); S.radha.userData.setExpr(t < A('c3b') ? 'worried' : 'happy'); S.radha.userData.tick(t);
         if (win(t, A('c3b') + 0.6, A('c3b') + 3.2)) { S.radha.userData['arm-1'].rotation.x = -1.3; S.radha.userData.arm1.rotation.x = -1.3; }
         if (t > A('c3b') + 3.3) S.radha.scale.setScalar(S.radha.userData.s0 * (1 - ph(t, A('c3b') + 3.3, A('c3b') + 3.6)) + 0.001); else S.radha.scale.setScalar(S.radha.userData.s0); }
-      vis(S.radhaMonk, rmOn); if (rmOn) { pop(S.radhaMonk, A('c3b') + 3.4, E('c3h') + 0.5, S.radhaMonk.userData.s0, 0.5); S.radhaMonk.position.set(VX + 1.4, 0, 0.4); face(S.radhaMonk, VX - 1.4, 0.4, 0.45);
+      vis(S.radhaMonk, rmOn); if (rmOn) { pop(S.radhaMonk, A('c3b') + 3.4, E('c3h') + 0.5, S.radhaMonk.userData.s0, 0.5); S.radhaMonk.position.set(VX + 2.6, 0, 0.6); face(S.radhaMonk, VX - 2.6, 0.6, 0.45);
         S.radhaMonk.userData.setExpr(win(t, A('c3c'), A('c3c') + 1.4) ? 'worried' : win(t, A('c3d'), E('c3e')) ? 'giggle' : 'happy'); S.radhaMonk.userData.tick(t); }
       { const on = win(t, A('c3b') + 0.6, A('c3b') + 3.2); S.spoon.visible = on; if (on) { headW(S.radha, -1.0); S.spoon.position.set(v.x - 0.55, v.y, v.z + 0.15); S.spoon.scale.setScalar(eb(ph(t, A('c3b') + 0.6, A('c3b') + 0.9))); } }
       // map + chest
-      { const on = win(t, A('c3d') + 0.4, A('c3e') + 1.2); S.map.visible = on; if (on) { const k = eb(ph(t, A('c3d') + 0.4, A('c3d') + 1.0)) * (1 - ph(t, A('c3e') + 0.8, A('c3e') + 1.2)); S.map.scale.setScalar(Math.max(0.001, k) * 1.35);
-        S.map.position.set(VX, 4.6 + 0.1 * Math.sin(t * 2), 1.0); S.map.lookAt(camera.position); } }
+      { const on = win(t, A('c3d') + 1.8, A('c3e') + 1.2); S.map.visible = on; if (on) { const k = eb(ph(t, A('c3d') + 1.8, A('c3d') + 2.4)) * (1 - ph(t, A('c3e') + 0.8, A('c3e') + 1.2)); S.map.scale.setScalar(Math.max(0.001, k) * 1.15);
+        S.map.position.set(VX, 4.4 + 0.1 * Math.sin(t * 2), 1.4); S.map.lookAt(camera.position); } }
       { const on = win(t, A('c3e') - 0.2, A('c3f') + 1.0); S.chest.visible = on; if (on) { const r = eo(ph(t, A('c3e') - 0.2, A('c3e') + 0.8)); S.chest.position.y = -1.0 + r * 1.0; S.chest.userData.lid.rotation.x = -1.7 * eb(ph(t, A('c3e') + 1.2, A('c3e') + 1.8)); S.chest.scale.setScalar(1.45 * (1 - ph(t, A('c3f') + 0.6, A('c3f') + 1.0)) + 0.001); } }
       // labels & speech bubbles in the yard
       if (yard) {
@@ -283,7 +280,7 @@
         over(S.yLbl.brah, S.brah, A('c2a') + 0.4, A('c2b'), 1.05);
         over(S.yLbl.radha, S.radha, A('c3a') + 0.4, A('c3b'), 1.05);
         over(S.bub.silent, S.atula, A('c1c') + 0.3, E('c1c'), 1.2);
-        over(S.bub.zz, S.fol[1], A('c1d') + 1.4, A('c1d') + 4.0, 1.15);
+        over(S.bub.zz, S.fol[0], A('c1d') + 1.4, A('c1d') + 4.0, 1.15);
         over(S.bub.long, S.atula, A('c1d') + 2.4, E('c1d') + 0.3, 1.2);
         over(S.bub.short, S.atula, A('c1e') + 2.6, E('c1e'), 1.2);
         [S.revata, S.sari, S.ananda].forEach((m, i) => over(S.blame[i], m, A('c1f') + 0.3 + i * 0.5, E('c1f'), 1.15));
@@ -296,7 +293,7 @@
         over(S.bub.notTake, S.bud, A('c2g') + 0.1, A('c2g') + 3.6, 1.3, 0.9);
         over(S.bub.rice, S.radha, A('c3b') + 0.8, A('c3b') + 3.2, 1.2);
         over(S.bub.fix1, S.sari, A('c3c') + 0.5, A('c3c') + 2.8, 1.15); over(S.bub.fix2, S.sari, A('c3c') + 2.9, E('c3c'), 1.15);
-        over(S.bub.thanks, S.radhaMonk, A('c3d') + 0.4, A('c3d') + 3.0, 1.2);
+        over(S.bub.thanks, S.radhaMonk, A('c3d') + 0.2, A('c3d') + 1.8, 1.2);
       } else { Object.values(S.bub).concat(Object.values(S.yLbl), S.blame).forEach((l) => (l.visible = false)); }
       KC.sparkAt(S.spark, t, win(t, A('c1g'), A('c1g') + 2.0) || win(t, A('c2i') + 1.2, A('c2i') + 3.4) || win(t, A('c3e') + 1.2, E('c3e')) || win(t, A('c3f'), A('c3f') + 2.0) ? 0.9 : 0);
       S.cat.rotation.z = 0.04 * Math.sin(t * 1.3); if (night > 0.3) S.cat.position.set(1.6, 0, 2.6); else S.cat.position.set(3.6, 1.45, 1.7);
