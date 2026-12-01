@@ -6,6 +6,20 @@
   const cl = U.clamp, ez = U.easeIO, eo = U.easeOut, win = (t, a, b) => t >= a && t < b, ph = (t, a, b) => cl((t - a) / (b - a));
   const pop = (t, a) => U.easeBack(cl((t - a) / 0.35));
   const SH = 19.8, DUR = 171.5 + SH, REC_END = 153, VX = 60, BU = 153.2, BU1 = 172.9; /* SH = Buddha segment (โลกธัมมสูตร) inserted before the recap */
+  /* พุทธวจนะ inserts: design time p freezes for L real seconds (mini Buddha + quote card); everything else is written in design time t = D(real) */
+  const INS = [
+    { p: 44.5, L: 5.4, at: [-0.8, 0.9, -1.0], ref: 'ขุททกนิกาย ธรรมบท ข้อ 204', l1: 'สันโดษ เป็นทรัพย์อย่างยิ่ง', l2: 'พอใจในสิ่งที่ตนมี คือทรัพย์ที่ดีที่สุด' },
+    { p: 63.42, L: 5.4, at: [-8.8, 0.5, 0.0], ref: 'มัชฌิมนิกาย เทวธาวิตักกสูตร (MN 19)', l1: 'พระพุทธเจ้าตรัสรู้ใต้ต้นโพธิ์', l2: 'และชวนภิกษุไปภาวนาที่โคนไม้ ที่สงบ' },
+    { p: 77.9, L: 5.4, at: [-2.5, 1.0, 0.6], ref: 'ขุททกนิกาย อิติวุตตกะ ทานสูตร (Iti 26)', l1: 'ถ้ารู้ผลของการให้ เหมือนที่เรารู้', l2: 'คนจะไม่กินคนเดียว โดยไม่แบ่งใคร' },
+    { p: 92.45, L: 5.4, at: [0.6, 1.0, 0.8], ref: 'ขุททกนิกาย สุตตนิบาต มงคลสูตร', l1: 'กตัญญู เป็นมงคลอันสูงสุด', l2: 'คู่กับความถ่อมตน และพอใจในสิ่งที่มี' },
+    { p: 112.05, L: 5.4, at: [-1.0, 4.7, -2.8], ref: 'มัชฌิมนิกาย ภัทเทกรัตตสูตร (MN 131)', l1: 'อย่าตามคิดถึงอดีต อย่าพะวงอนาคต', l2: 'ให้เห็นชัด สิ่งที่อยู่ตรงหน้า' },
+    { p: 132.45, L: 5.4, at: [-1.0, 4.7, -2.8], ref: 'สังยุตตนิกาย อุปัฑฒสูตร (SN 45.2)', l1: 'มิตรดี คือพรหมจรรย์ทั้งหมด', l2: 'พระอานนท์คิดว่าแค่ครึ่ง พระพุทธเจ้าตอบว่า "ทั้งหมด"' },
+  ];
+  { let o = 0; INS.forEach((q) => { q.r0 = q.p + o; q.r1 = q.r0 + q.L; o += q.L; }); }
+  const INS_ALL = INS.reduce((a, q) => a + q.L, 0), RDUR = DUR + INS_ALL;
+  const R = (d) => d + INS.filter((q) => q.p < d).reduce((a, q) => a + q.L, 0);
+  const D = (r) => { for (const q of INS) { if (r < q.r0) return r - (q.r0 - q.p); if (r < q.r1) return q.p; } return r - INS_ALL; };
+  const insAt = (r) => INS.find((q) => r >= q.r0 && r < q.r1);
   /* story beats (seconds) */
   const B = { hook: 2.6, dream: 6.8, rank: 15.6, five: 20.2, lot: 29.2, n5: 49.2, n4: 63.6, n3: 78.2, n2: 92.8, n1: 112.2, twist: 132.6, recap: 153.2 + SH, ask: 163.2 + SH };
   /* story clock (minutes since 00:00) */
@@ -36,7 +50,7 @@
   const BARS = [['คนถูกหวย', 4.0, -1.8, GOLD], ['เพื่อนบ้าน', 3.82, 0.6, '#7aa7e8']];
 
   VE.run({
-    DUR, file: 'khwam-suk-thuk-wan', title: 'วิธีใช้ชีวิตให้มีความสุขในทุกวัน', coverAt0: true,
+    DUR: RDUR, file: 'khwam-suk-thuk-wan', title: 'วิธีใช้ชีวิตให้มีความสุขในทุกวัน', coverAt0: true,
     brand: { name: 'RuNgee รู้งี้', series: 'จัดอันดับ Top 10', color: '#2ee6c5', icon: 'globe', bg: ['#0f1630', '#1b2a55'], endLine: 'รู้งี้... ติดตามไว้', motif: { notes: ['G4', 'D5', 'G5'], gap: 0.08, timbre: 'synth' } },
     capStyle: KC.CAP, vignette: KC.VIGNETTE,
     post: KC.post(KC.focusOn((S) => S.foc, 0)),
@@ -122,6 +136,8 @@
       S.bud = add(KC.buddha(T), VX, 0.42, -0.4, 0.15);
       S.LD = [['ได้ลาภ', 0], ['เสื่อมลาภ', 0], ['ได้ยศ', 0], ['เสื่อมยศ', 0], ['สรรเสริญ', 0], ['นินทา', 0], ['สุข', 1], ['ทุกข์', 2]].map(([w, k], i) => { const l = KC.label(T, w, { px: k ? 70 : 50, h: k ? 0.78 : 0.52, color: k === 1 ? O : k === 2 ? '#4f7fc4' : BR }); l.userData.a = i / 8 * PI * 2; l.userData.k = k; scene.add(l); return l; });
       S.sim = KC.label(T, 'ภาพจำลองตามคติความเชื่อ', { px: 40, h: 0.4, bg: null, color: BR }); scene.add(S.sim);
+      S.mini = new T.Group(); S.mini.add(KC.lotus(T, 0.5)); { const mb = KC.buddha(T, { scale: 0.62 }); mb.position.y = 0.2; S.mini.add(mb); S.miniB = mb; } scene.add(S.mini);
+      S.miniGlow = new T.Sprite(new T.SpriteMaterial({ map: KC.tex(T, 64, 64, (x) => { const g2 = x.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,230,150,.9)'); g2.addColorStop(1, 'rgba(255,230,150,0)'); x.fillStyle = g2; x.fillRect(0, 0, 64, 64); }), transparent: true, depthWrite: false })); scene.add(S.miniGlow);
       S.spark = KC.sparkles(T, scene, 40, [-4.5, 5, 1.0, 6.5, -4, 4]);
       S.spark2 = KC.sparkles(T, scene, 26, [VX - 5, VX + 5, 1.0, 7, -4, 3]);
       S.foc = new T.Object3D(); scene.add(S.foc);
@@ -129,8 +145,10 @@
       S.v = new T.Vector3(); S.v2 = new T.Vector3();
       return S;
     },
-    update(t, S, { camera }) {
-      VE.camAt(CAM, t, camera, 0.1);
+    update(tR, S, { camera }) {
+      const t = D(tR), IQ = insAt(tR);
+      if (IQ) { const u = (tR - IQ.r0) / IQ.L; VE.camAt(CAM, IQ.p, camera, 0.1); const dv = new T.Vector3(); camera.getWorldDirection(dv); camera.position.addScaledVector(dv, 1.4 * Math.sin(PI * u)); }
+      else VE.camAt(CAM, t, camera, 0.1);
       const v = S.v, hp = (o, dy) => { o.updateMatrixWorld(true); o.userData.head.getWorldPosition(v); v.y += dy || 0; return v; };
       const handP = (o, k) => { o.updateMatrixWorld(true); o.userData[k].getWorldPosition(S.v2); return S.v2; };
       const show = (l, a, b, x, y, z) => { const on = win(t, a, b); l.visible = on; if (!on) return false; const k = pop(t, a) * (1 - cl((t - (b - 0.3)) / 0.3)), bs = l.userData.base; if (bs) l.scale.set(bs[0] * k, bs[1] * k, 1); else l.scale.setScalar(k); if (x != null) l.position.set(x, y + 0.08 * Math.sin(t * 2.2 + x), z); return true; };
@@ -140,7 +158,7 @@
       d.position.set(dx, walking ? 0.1 * Math.abs(Math.sin(t * 9)) : 0, dz); d.rotation.y = dry;
       const dExpr = t < B.hook ? 'happy' : t < 8.2 ? 'sleepy' : t < B.rank ? 'happy' : t < B.five ? 'worried' : t < B.lot ? 'happy' : t < 44.6 ? 'happy' : t < B.n5 ? 'worried'
         : t < B.n3 ? (win(t, 65, 72) ? 'giggle' : 'happy') : t < B.n2 ? 'happy' : t < B.n1 ? 'worried' : t < B.twist ? 'giggle' : t < 134.6 ? 'cry' : 'giggle';
-      du.setExpr(dExpr); du.tick(t, { wave: win(t, B.ask + 0.4, DUR - 1.6) });
+      du.setExpr(dExpr); du.tick(tR, { wave: win(t, B.ask + 0.4, DUR - 1.6) });
       const A1 = du.arm1, A2 = du['arm-1'];
       const holdTicket = t < 15.4 && !win(t, 2.6, 7.4);
       if (holdTicket) { A1.rotation.z = 1.25; A1.rotation.x = 0.5; }
@@ -158,7 +176,7 @@
       if (dinner) {
         const happyT = t >= B.n1, sad2 = win(t, B.n2, B.n1);
         fam.forEach((k, i) => { const c = S[k], ud = c.userData; ud.setExpr(happyT ? (win(t, B.twist, 134.6) ? 'worried' : 'giggle') : sad2 ? (i === 2 && win(t, 95, 100) ? 'happy' : 'worried') : 'happy');
-          ud.tick(t + i * 0.7, { wave: (k === 'boy' && win(t, 95, 99.5)) || (happyT && win(t, 113, 116.5) && i % 2 === 0) || (win(t, B.ask + 0.4, DUR - 1.6) && k === 'girl') });
+          ud.tick(tR + i * 0.7, { wave: (k === 'boy' && win(t, 95, 99.5)) || (happyT && win(t, 113, 116.5) && i % 2 === 0) || (win(t, B.ask + 0.4, DUR - 1.6) && k === 'girl') });
           if (win(t, 137.2, 141.6) && (k === 'boy' || k === 'girl')) { const kk = Math.sin(PI * ph(t, 137.2, 141.6)); ud.arm1.rotation.z = 0.5 + 1.6 * kk; ud['arm-1'].rotation.z = -0.5 - 1.6 * kk; }
           c.position.y = (happyT && win(t, 112.6, 114.2) && (k === 'boy' || k === 'girl')) ? 0.6 * Math.sin(PI * ph(t, 112.6 + i * 0.1, 113.6 + i * 0.1)) : 0; if (c.position.y < 0) c.position.y = 0; KC.groundBlob(c); });
         S.cat.rotation.y = -0.4 + 0.15 * Math.sin(t * 1.3);
@@ -168,7 +186,7 @@
       if (dinner) { gm.position.set(-3.1, 0, 2.1); gm.rotation.y = 0.7; }
       else { const u = ez(ph(t, 63.8, 65.0)); gm.position.set(U.lerp(6.8, 2.75, u), u > 0 && u < 1 ? 0.08 * Math.abs(Math.sin(t * 9)) : 0, 1.7); gm.rotation.y = u < 1 ? -1.2 : -0.55; }
       gu.setExpr(win(t, 66.3, 78) || t >= B.n1 ? 'giggle' : win(t, B.n2, B.n1) ? 'worried' : 'happy');
-      gu.tick(t + 0.3, { wave: win(t, 65.0, 66.0) });
+      gu.tick(tR + 0.3, { wave: win(t, 65.0, 66.0) });
       if (win(t, 66.0, 78)) { gu.arm1.rotation.z = 0.35; gu['arm-1'].rotation.z = -0.35; gu.arm1.rotation.x = gu['arm-1'].rotation.x = -1.1; }
       KC.groundBlob(gm);
       // dog: morning walk, then home
@@ -206,7 +224,7 @@
       if (S.gift.visible) { if (t < 66.2) { const a = handP(d, 'hand1').clone(), b = handP(d, 'hand-1'); S.gift.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 - 0.15, (a.z + b.z) / 2 + 0.1); }
         else { const a = handP(gm, 'hand1').clone(), b = handP(gm, 'hand-1'); const u = ez(ph(t, 66.0, 66.4)); S.gift.position.lerp(S.v2.set((a.x + b.x) / 2, (a.y + b.y) / 2 - 0.15, (a.z + b.z) / 2 + 0.1), u); }
         S.gift.rotation.y = 0.4; }
-      show(S.self, 68.6, 78.0, -1.9, 4.0, 0.2); show(S.other, 69.2, 78.0, 2.9, 4.6, 0.4); show(S.amt, 74.0, 78.0, 1.0, 5.2, 0.4);
+      show(S.self, 68.6, 77.85, -1.9, 4.0, 0.2); show(S.other, 69.2, 77.85, 2.9, 4.6, 0.4); show(S.amt, 74.0, 77.85, 1.0, 5.2, 0.4);
       // hearts: gift (66-70), notebook (80-88), family (112-120)
       S.hearts.forEach((h, i) => { let on = false, s = 0, src = null;
         if (win(t, 66.2, 71.5)) { s = (t - 66.2 - i * 0.22); src = 'gm'; }
@@ -218,7 +236,7 @@
       // notebook in hand
       S.note.visible = win(t, 78.1, 92.7);
       if (S.note.visible) { const h = handP(d, 'hand-1'); S.note.position.set(h.x + 0.15, h.y + 0.05, h.z + 0.35); S.note.rotation.set(0.9, 0.55, 0); }
-      S.res.forEach((l, i) => show(l, 88.0 + i * 0.5, 92.6, 0.5 + (i % 2) * 0.3, 4.4 - i * 0.62, 1.8));
+      S.res.forEach((l, i) => show(l, 88.0 + i * 0.5, 92.4, 0.5 + (i % 2) * 0.3, 4.4 - i * 0.62, 1.8));
       // phone
       S.phone.visible = phoneUp || win(t, 113.0, 132.6) || (t >= 136.2 && dinner);
       if (phoneUp) { const h = handP(d, 'hand1'); S.phone.position.set(h.x, h.y + 0.35, h.z + 0.12); S.phone.lookAt(win(t, 132.6, 136.2) ? camera.position : hp(d, 0).clone()); if (!win(t, 132.6, 136.2)) S.phone.rotateY(PI); }
@@ -241,23 +259,33 @@
       show(S.sm1, 143.2, 148.2, -1.7, 4.4, 0.8); show(S.sm2, 143.8, 148.2, 2.5, 4.4, 0.8); show(S.smT, 144.4, 148.2, 0.4, 5.1, 0.6);
       // Buddha segment
       const bu = win(t, BU - 0.05, BU1); S.bud.visible = bu;
-      if (bu) { const bd = S.bud.userData; bd.setExpr('happy'); bd.tick(t, {}); if (t > 167.4) { const k = ez(ph(t, 167.4, 168.2)); bd.arm1.rotation.z = U.lerp(bd.arm1.rotation.z, 1.0, k); bd.arm1.rotation.x = 0.9 * k; } if (bd.halo) bd.halo.rotation.z = t * 0.2; }
+      if (bu) { const bd = S.bud.userData; bd.setExpr('happy'); bd.tick(tR, {}); if (t > 167.4) { const k = ez(ph(t, 167.4, 168.2)); bd.arm1.rotation.z = U.lerp(bd.arm1.rotation.z, 1.0, k); bd.arm1.rotation.x = 0.9 * k; } if (bd.halo) bd.halo.rotation.z = t * 0.2; }
       const spin = t * 0.5 - 0.6 * ez(ph(t, 167.2, 172)) * (t - 167.2);
       S.LD.forEach((l, i) => { const a0 = BU + 3.4 + i * 0.18, on = win(t, a0, BU1); l.visible = on; if (!on) return; const hi = l.userData.k && win(t, 161, BU1), k = pop(t, a0) * (hi ? 1 + 0.15 * Math.sin(t * 4) : win(t, 161, BU1) ? 0.75 : 1), b = l.userData.base, a = l.userData.a + spin;
         l.scale.set(b[0] * k, b[1] * k, 1); l.position.set(VX + Math.cos(a) * 3.7, 3.6 + Math.sin(a) * 2.5, -2.6); });
       S.sim.visible = false;
-      KC.sparkAt(S.spark2, t, bu ? 0.9 : 0);
+      KC.sparkAt(S.spark2, tR, bu ? 0.9 : 0);
       // sparkles
-      KC.sparkAt(S.spark, t, t < B.hook ? 0.6 : win(t, 8.6, 15.4) ? 0.4 : win(t, B.n1, 121) ? 1 : win(t, 137.2, 153) ? 0.8 : t >= B.recap ? 0.5 : 0.08);
+      KC.sparkAt(S.spark, tR, t < B.hook ? 0.6 : win(t, 8.6, 15.4) ? 0.4 : win(t, B.n1, 121) ? 1 : win(t, 137.2, 153) ? 0.8 : t >= B.recap ? 0.5 : 0.08);
+      // พุทธวจนะ insert: mini Buddha on a lotus
+      S.mini.visible = S.miniGlow.visible = !!IQ;
+      if (IQ) { const lt = tR - IQ.r0, k = U.easeBack(cl(lt / 0.5)) * (1 - ez(cl((lt - IQ.L + 0.5) / 0.4))), a = IQ.at;
+        S.mini.position.set(a[0], a[1] + 0.15 * Math.sin(tR * 1.6), a[2]); S.mini.scale.setScalar(Math.max(0.001, k)); S.mini.rotation.y = Math.atan2(camera.position.x - a[0], camera.position.z - a[2]);
+        const mb = S.miniB.userData; mb.setExpr('happy'); mb.tick(tR, {}); if (mb.halo) mb.halo.rotation.z = tR * 0.3;
+        S.miniGlow.position.set(a[0], a[1] + 1.4, a[2] - 0.3); S.miniGlow.scale.setScalar(4.2 * k); S.miniGlow.material.opacity = 0.75 * k; }
       // focus
-      const F = win(t, BU - 0.05, BU1) ? new T.Vector3(VX, 3.0, -0.2) : out ? hp(d, 0).clone() : win(t, B.lot, 49.0) ? new T.Vector3(0.0, 2.6, -2.2) : win(t, 92.7, DUR) ? new T.Vector3(0.4, 2.6, 0.4) : hp(d, 0).clone();
+      const F = IQ ? new T.Vector3(IQ.at[0], IQ.at[1] + 1.2, IQ.at[2]) : win(t, BU - 0.05, BU1) ? new T.Vector3(VX, 3.0, -0.2) : out ? hp(d, 0).clone() : win(t, B.lot, 49.0) ? new T.Vector3(0.0, 2.6, -2.2) : win(t, 92.7, DUR) ? new T.Vector3(0.4, 2.6, 0.4) : hp(d, 0).clone();
       S.foc.position.copy(F);
       window.__dbg = { s: { dad: S.dad, mom: S.mom, gp: S.gp, gm: S.gm, boy: S.boy, girl: S.girl }, camera };
     },
     bgAt: () => P.sky,
-    hud(g, t, { W }) {
-      const m = clock(t);
-      if (t >= B.hook && t < REC_END) KC.hudRec(g, t, W, { p: (m - 360) / (1320 - 360), label: 'REC : ' + hhmm(m) + ' · วันจันทร์', blink: true });
+    hud(g, tR, { W }) {
+      const t = D(tR), IQ = insAt(tR), m = clock(t);
+      if (IQ) { const lt = tR - IQ.r0, a = cl((lt - 0.2) / 0.4) * (1 - cl((lt - IQ.L + 0.45) / 0.4)); g.save(); g.globalAlpha = a; g.font = '800 36px Kanit,sans-serif'; const s1 = 'พระไตรปิฎก', tw = g.measureText(s1).width, y = 1236;
+        g.fillStyle = '#ffc94a'; g.beginPath(); g.roundRect(W / 2 - tw / 2 - 30, y, tw + 60, 60, 30); g.fill(); g.fillStyle = '#5a4034'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s1, W / 2, y + 31);
+        g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = 'rgba(255,248,236,.95)'; g.font = '700 28px Kanit,sans-serif'; g.strokeText(IQ.ref, W / 2, y + 92); g.fillStyle = '#5a4034'; g.fillText(IQ.ref, W / 2, y + 92);
+        g.font = '400 22px Kanit,sans-serif'; g.strokeText('ภาพจำลองตามคติความเชื่อ', W / 2, y + 130); g.fillStyle = 'rgba(90,64,52,.85)'; g.fillText('ภาพจำลองตามคติความเชื่อ', W / 2, y + 130); g.restore(); }
+      if (t >= B.hook && t < REC_END) KC.hudRec(g, tR, W, { p: (m - 360) / (1320 - 360), label: 'REC : ' + hhmm(m) + ' · วันจันทร์', blink: true });
       if (win(t, BU + 0.2, BU1)) { const a = cl((t - BU - 0.2) / 0.4) * (1 - cl((t - BU1 + 0.4) / 0.4)); g.save(); g.globalAlpha = a; g.font = '800 38px Kanit,sans-serif'; const s1 = 'พระไตรปิฎก', tw = g.measureText(s1).width, x = W / 2 - tw / 2 - 30, y = 1440;
         g.fillStyle = '#ffc94a'; g.beginPath(); g.roundRect(x, y, tw + 60, 64, 32); g.fill(); g.fillStyle = '#5a4034'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s1, W / 2, y + 33);
         g.font = '600 26px Kanit,sans-serif'; g.fillStyle = 'rgba(90,64,52,.85)'; g.fillText('อังคุตตรนิกาย อัฏฐกนิบาต · โลกธัมมสูตร (AN 8.5–8.6)', W / 2, y + 100); g.font = '400 22px Kanit,sans-serif'; g.fillText('ภาพจำลองตามคติความเชื่อ', W / 2, y + 134); g.restore(); }
@@ -275,8 +303,8 @@
         g.restore();
       }
       // 10-week gratitude tracker (#3)
-      if (win(t, 82.8, 92.6)) {
-        const a = cl((t - 82.8) / 0.4) * (1 - cl((t - 92.2) / 0.4)), y = 1230; g.save(); panel(y, 150, a);
+      if (win(t, 82.8, 92.4)) {
+        const a = cl((t - 82.8) / 0.4) * (1 - cl((t - 92.0) / 0.4)), y = 1230; g.save(); panel(y, 150, a);
         const n = cl((t - 83.2) / 3.4) * 10, x0 = 100, cw = (W - 280) / 10;
         g.font = '800 28px Kanit,sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = '#5a4034'; g.fillText('จดสัปดาห์ละครั้ง · 10 สัปดาห์', x0, y + 36);
         for (let i = 0; i < 10; i++) { const bx = x0 + i * cw, on = n > i; g.fillStyle = on ? '#ff9fb2' : 'rgba(122,74,50,.12)'; g.beginPath(); g.roundRect(bx, y + 70, cw - 12, 56, 12); g.fill(); if (on) { g.fillStyle = '#fff'; g.font = '800 30px Kanit,sans-serif'; g.textAlign = 'center'; g.fillText('♥', bx + (cw - 12) / 2, y + 99); } }
@@ -284,8 +312,8 @@
       }
       // recap card
       if (t >= B.recap && t < DUR - 1.5) {
-        const a = cl((t - B.recap) / 0.5), y = 640; g.save(); panel(y, 760, a);
-        const L = [['5', 'ออกไปเจอธรรมชาติ', '120 นาที/สัปดาห์'], ['4', 'ใช้เงินกับคนอื่น', 'น้อยก็สุข'], ['3', 'จดเรื่องที่ขอบคุณ', 'สัปดาห์ละครั้ง'], ['2', 'อยู่กับสิ่งที่ทำตรงหน้า', 'วางมือถือ'], ['1', 'ความสัมพันธ์', 'คนรอบตัวที่อบอุ่น']];
+        const a = cl((t - B.recap) / 0.5), y = 630; g.save(); panel(y, 800, a);
+        const L = [['5', 'ออกไปเจอธรรมชาติ', '120 นาที/สัปดาห์ · สงบใจที่โคนไม้'], ['4', 'ใช้เงินกับคนอื่น', 'น้อยก็สุข · ทาน การแบ่งปัน'], ['3', 'จดเรื่องที่ขอบคุณ', 'สัปดาห์ละครั้ง · กตัญญูเป็นมงคล'], ['2', 'อยู่กับสิ่งที่ทำตรงหน้า', 'วางมือถือ · ไม่ตามอดีต ไม่พะวงอนาคต'], ['1', 'ความสัมพันธ์', 'คนรอบตัวที่อบอุ่น · กัลยาณมิตร']];
         g.textBaseline = 'middle';
         L.forEach(([n, s, sub], i) => { const k = cl((t - B.recap - 0.3 - i * 0.35) / 0.35); if (k <= 0) return; const ry = y + 70 + i * 122; g.globalAlpha = a * k;
           g.fillStyle = n === '1' ? '#ffc94a' : '#f08a5d'; g.beginPath(); g.roundRect(100, ry - 44, 88, 88, 22); g.fill(); g.fillStyle = '#fff'; g.font = '800 54px Kanit,sans-serif'; g.textAlign = 'center'; g.fillText('#' + n, 144, ry + 2);
@@ -293,10 +321,11 @@
         g.globalAlpha = a * cl((t - B.recap - 2.4) / 0.5); g.font = '400 21px Kanit,sans-serif'; g.fillStyle = 'rgba(90,64,52,.8)'; g.textAlign = 'center';
         g.fillText('ที่มา: Brickman 1978 · White 2019 · Dunn 2008 · Emmons & McCullough 2003', W / 2 - 70, y + 690);
         g.fillText('Killingsworth & Gilbert 2010 · Harvard Study of Adult Development · WHR 2026', W / 2 - 70, y + 724);
+        g.fillText('พระไตรปิฎก: ธรรมบท 204 · MN 19 · Iti 26 · มงคลสูตร · MN 131 · SN 45.2 · AN 8.5–8.6', W / 2 - 70, y + 758);
         g.restore();
       }
     },
-    caps: [
+    caps: INS.map((q) => ({ t0: q.r0 + 0.25, t1: q.r1 - 0.3, y: 300, lines: [[80, [q.l1, GOLD]], [56, [q.l2, BR, 600]]] })).concat([
       { t0: 0, t1: 2.6, y: 300, instant: true, lines: [[132, ['ถูกหวย 30 ล้าน', GOLD]], [124, ['จะมีความสุข', O]], [124, ['ทุกวันไหม?', O]]] },
       { t0: 2.8, t1: 6.6, y: 300, lines: [[90, ['เช้าวันจันทร์ 6 โมง', O]], [58, ['พ่อตื่นมา หน้าบึ้งตั้งแต่ลืมตา', BR, 600]]] },
       { t0: 6.8, t1: 11.0, y: 300, lines: [[84, ['งานก็เยอะ เงินก็ไม่พอ', O]], [58, ['พ่อเลยฝากความหวังไว้ที่ใบนี้', BR, 600]]] },
@@ -313,7 +342,7 @@
       { t0: 58.8, t1: 63.2, y: 300, lines: [[76, ['ซอยเป็นวันละนิด หรือรวดเดียวก็ได้', O]], [56, ['แต่ต่ำกว่า 60 นาที ผลไม่ต่างจากไม่ออกเลย', BR, 600]]] },
       { t0: 63.8, t1: 68.0, y: 300, lines: [[88, ['#4 ใช้เงินกับคนอื่น', O]], [58, ['เที่ยงนี้ พ่อซื้อขนมมาฝากยาย', BR, 600]]] },
       { t0: 68.2, t1: 73.0, y: 300, foot: 'Dunn, Aknin & Norton · Science 2008', lines: [[80, ['ปี 2008 มีการทดลองแจกเงิน', O]], [58, ['สุ่มให้ใช้กับตัวเอง หรือใช้กับคนอื่น', BR, 600]]] },
-      { t0: 73.2, t1: 78.0, y: 300, lines: [[80, ['กลุ่มที่ใช้กับคนอื่น สุขกว่า', O]], [58, ['ได้ $5 หรือ $20 ก็ผลพอกัน', BR, 600]]] },
+      { t0: 73.2, t1: 77.8, y: 300, lines: [[80, ['กลุ่มที่ใช้กับคนอื่น สุขกว่า', O]], [58, ['ได้ $5 หรือ $20 ก็ผลพอกัน', BR, 600]]] },
       { t0: 78.4, t1: 82.6, y: 300, lines: [[88, ['#3 จดเรื่องที่ขอบคุณ', O]], [58, ['บ่ายสาม พ่อพักงาน จดเรื่องดีๆ สั้นๆ', BR, 600]]] },
       { t0: 82.8, t1: 87.6, y: 300, foot: 'Emmons & McCullough · 2003', lines: [[78, ['งานวิจัยปี 2003 ให้จดสัปดาห์ละครั้ง', O]], [56, ['10 สัปดาห์ เทียบกับคนที่จดแต่เรื่องหงุดหงิด', BR, 600]]] },
       { t0: 87.8, t1: 92.4, y: 300, lines: [[80, ['กลุ่มที่จดเรื่องขอบคุณ', O]], [56, ['ออกกำลังกายมากขึ้น ป่วยน้อยลง มองอนาคตดีกว่า', BR, 600]]] },
@@ -335,13 +364,13 @@
       { t0: 167.8, t1: 172.7, y: 300, lines: [[76, ['ผู้รู้ทัน ไม่หลงไปกับสุข', O]], [58, ['และไม่จมไปกับทุกข์', BR, 600]]] },
       { t0: 153.2 + SH, t1: 163.0 + SH, y: 300, lines: [[88, ['สรุป 5 วิธี', O]], [58, ['สุขได้ทุกวัน ไม่ต้องรอรวย', BR, 600]]] },
       { t0: 163.2 + SH, t1: DUR - 1.6, y: 300, lines: [[92, ['วันนี้คุณทำได้กี่ข้อแล้ว?', O]], [62, ['คอมเมนต์ 0–5 ได้เลย', BR, 600]]] },
-    ],
-    trans: [{ t: 2.6, dur: 0.5, type: 'iris' }, { t: 49.0, dur: 0.5, type: 'iris' }, { t: 63.45, dur: 0.5, type: 'iris' }, { t: 78.05, dur: 0.5, type: 'iris' }, { t: 92.65, dur: 0.5, type: 'iris' }, { t: BU - 0.05, dur: 0.6, type: 'iris' }, { t: BU1, dur: 0.6, type: 'iris' }],
+    ].map((c) => Object.assign({}, c, { t0: R(c.t0), t1: R(c.t1) }))),
+    trans: [{ t: 2.6, dur: 0.5, type: 'iris' }, { t: 49.0, dur: 0.5, type: 'iris' }, { t: 63.45, dur: 0.5, type: 'iris' }, { t: 78.05, dur: 0.5, type: 'iris' }, { t: 92.65, dur: 0.5, type: 'iris' }, { t: BU - 0.05, dur: 0.6, type: 'iris' }, { t: BU1, dur: 0.6, type: 'iris' }].map((x) => Object.assign({}, x, { t: R(x.t) })),
     audio: [[0.15, 'chime'], [0.4, 'coins'], [2.6, 'glide'], [3.4, 'soft'], [8.8, 'coins'], [11.2, 'twinkle'], [15.8, 'tok'], [16.2, 'pop'], [20.7, 'pop'], [20.95, 'pop'], [21.2, 'pop'], [21.45, 'pop'], [21.7, 'bell'],
       [29.2, 'soft'], [33.0, 'tok'], [35.2, 'pop'], [35.5, 'pop'], [39.2, 'tok'], [44.6, 'coins'], [45.0, 'bubble'], [49.0, 'glide'], [49.4, 'bell'], [54.2, 'tok'], [59.0, 'pop'],
       [63.45, 'glide'], [63.8, 'bell'], [65.0, 'step'], [66.2, 'twinkle'], [66.4, 'bubble'], [68.6, 'pop'], [69.2, 'pop'], [74.0, 'coins'], [78.05, 'glide'], [78.4, 'bell'], [80.0, 'bubble'], [83.2, 'tok'], [88.0, 'pop'], [88.5, 'pop'], [89.0, 'pop'],
       [92.65, 'glide'], [93.0, 'bell'], [94.0, 'bubble'], [94.5, 'bubble'], [95.0, 'bubble'], [102.8, 'soft'], [107.6, 'tok'], [112.2, 'glide', { dur: 0.8 }], [112.4, 'chime'], [112.6, 'shimmer'], [113.0, 'bell'], [117.2, 'pop'], [117.8, 'pop'],
-      [122.6, 'pop'], [123.4, 'pop'], [132.8, 'tok'], [133.4, 'bubble'], [137.2, 'twinkle'], [143.2, 'pop'], [143.8, 'pop'], [148.2, 'chime'], [153.4 + SH, 'soft'], [153.8 + SH, 'pop'], [154.2 + SH, 'pop'], [154.5 + SH, 'pop'], [154.9 + SH, 'pop'], [155.3 + SH, 'chime'], [163.2 + SH, 'bell'], [BU - 0.05, 'glide', { dur: 0.8 }], [BU + 0.3, 'chime'], [BU + 3.4, 'twinkle'], [157.8, 'bell'], [161.0, 'pop'], [161.3, 'pop'], [162.8, 'soft'], [167.8, 'chime'], [BU1, 'glide', { dur: 0.8 }]],
-    bed: [CK.musicBed(0, 29.2, CK.MUSIC.CUTE), CK.musicBed(29.2, 49.0, CK.MUSIC.OOPS), CK.musicBed(49.0, 92.7, CK.MUSIC.CUTE), CK.musicBed(92.7, 112.2, CK.MUSIC.OOPS), CK.musicBed(112.2, BU, CK.MUSIC.WARM), CK.musicBed(BU, BU1, CK.MUSIC.HOPE), CK.musicBed(BU1, DUR - 1.5, CK.MUSIC.WARM)],
+      [122.6, 'pop'], [123.4, 'pop'], [132.8, 'tok'], [133.4, 'bubble'], [137.2, 'twinkle'], [143.2, 'pop'], [143.8, 'pop'], [148.2, 'chime'], [153.4 + SH, 'soft'], [153.8 + SH, 'pop'], [154.2 + SH, 'pop'], [154.5 + SH, 'pop'], [154.9 + SH, 'pop'], [155.3 + SH, 'chime'], [163.2 + SH, 'bell'], [BU - 0.05, 'glide', { dur: 0.8 }], [BU + 0.3, 'chime'], [BU + 3.4, 'twinkle'], [157.8, 'bell'], [161.0, 'pop'], [161.3, 'pop'], [162.8, 'soft'], [167.8, 'chime'], [BU1, 'glide', { dur: 0.8 }]].map((a) => [R(a[0])].concat(a.slice(1))).concat(INS.flatMap((q) => [[q.r0 + 0.05, 'chime'], [q.r0 + 0.3, 'twinkle']])),
+    bed: [CK.musicBed(R(0), R(29.2), CK.MUSIC.CUTE), CK.musicBed(R(29.2), R(49.0), CK.MUSIC.OOPS), CK.musicBed(R(49.0), R(92.7), CK.MUSIC.CUTE), CK.musicBed(R(92.7), R(112.2), CK.MUSIC.OOPS), CK.musicBed(R(112.2), R(BU), CK.MUSIC.WARM), CK.musicBed(R(BU), R(BU1), CK.MUSIC.HOPE), CK.musicBed(R(BU1), R(DUR - 1.5), CK.MUSIC.WARM)],
   });
 })();
