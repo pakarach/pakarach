@@ -1,4 +1,4 @@
-/* KC kit v1.2 (Dec 2026; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.3 (Dec 2026; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -315,4 +315,40 @@
     [[-0.3, 0.2, 0.41, 0.18], [0.22, 0.05, 0.41, 0.22], [0.0, 0.35, 0.41, 0.13], [-0.1, -0.05, 0.41, 0.12]].forEach(([x, y, z, r]) => { const p = sph(T, r, sm, x, y, z, g); p.scale.z = 0.25; p.userData.noCast = true; });
     const hl = sph(T, 0.07, KC.mat(T, '#ffffff', { roughness: 0.1, emissive: '#ffffff', emissiveIntensity: 0.4 }), -0.35, 0.4, 0.38, g); hl.scale.set(1, 1.6, 0.5);
     g.userData.stain = sm; return g; };
+  /* ---------- v1.3 (Dec 2026, "หน้าหนาวหายไปไหน"): fan, thermo, beanie, scarf, brazier, tower, blanket ---------- */
+  /* stand fan facing +z; userData.blades (rotate .z), userData.head (pan .rotation.y) */
+  KC.fan = (T, c) => { const g = new T.Group(), bc = KC.mat(T, c || '#9fd3ff'), wh = KC.mat(T, '#fff6e8');
+    cyl(T, 0.55, 0.62, 0.16, bc, 0, 0.08, 0, g, 32); cyl(T, 0.07, 0.07, 1.9, wh, 0, 1.1, 0, g, 12);
+    const hd = new T.Group(); hd.position.set(0, 2.15, 0); g.add(hd); sph(T, 0.24, bc, 0, 0, -0.18, hd).scale.set(1, 1, 1.2);
+    const bl = new T.Group(); bl.position.z = 0.12; hd.add(bl); for (let i = 0; i < 3; i++) { const p = new T.Group(); p.rotation.z = i / 3 * TAU; bl.add(p); const b = sph(T, 0.32, KC.mat(T, '#ffffff', { transparent: true, opacity: 0.85 }), 0, 0.36, 0, p); b.scale.set(0.55, 1, 0.12); }
+    sph(T, 0.09, bc, 0, 0, 0.16, hd); for (const z of [0.0, 0.24]) mesh(T, new T.TorusGeometry(0.72, 0.03, 8, 40), wh, 0, 0, z, hd);
+    for (let i = 0; i < 8; i++) { const r = cyl(T, 0.012, 0.012, 0.26, wh, 0, 0, 0.12, hd, 4); const a = i / 8 * TAU; r.position.set(Math.cos(a) * 0.72, Math.sin(a) * 0.72, 0.12); r.rotation.x = PI / 2; }
+    g.userData.blades = bl; g.userData.head = hd; return g; };
+  /* big standing thermometer (board faces +z, height ~4.6). userData.set(c) moves the red column (range -5..40 C); userData.yOf(c) = local y of a value */
+  KC.thermo = (T) => { const g = new T.Group(), y0 = 0.95, y1 = 4.15, lo = -5, hi = 40, yOf = (c) => y0 + (y1 - y0) * (Math.max(lo, Math.min(hi, c)) - lo) / (hi - lo);
+    const bt = KC.tex(T, 256, 512, (x, w, h) => { x.fillStyle = '#fff8ec'; x.fillRect(0, 0, w, h); x.fillStyle = '#7a4a32'; x.font = '800 34px Kanit,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle';
+      for (let c = lo; c <= hi; c += 5) { const yy = h - ((yOf(c) - 0.15) / 4.6) * h; x.fillRect(150, yy - 2, c % 10 === 0 ? 38 : 22, 4); if (c % 10 === 0) x.fillText(String(c), 140, yy); } x.font = '800 40px Kanit,sans-serif'; x.textAlign = 'center'; x.fillText('°C', 128, 34); });
+    KC.box(T, 1.5, 4.6, 0.22, KC.mat(T, '#ffffff', { map: bt }), 0.12, g, 0, 2.45, 0); KC.box(T, 0.4, 0.3, 0.4, KC.pal.woodD, 0.08, g, 0, 0.15, 0);
+    cyl(T, 0.15, 0.15, y1 - y0 + 0.35, new T.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.45, roughness: 0.1, depthWrite: false }), 0.32, (y0 + y1) / 2 + 0.15, 0.2, g, 18);
+    const red = KC.mat(T, '#e8463c', { roughness: 0.45 }); sph(T, 0.27, red, 0.32, y0 - 0.12, 0.2, g);
+    const col = cyl(T, 0.09, 0.09, 1, red, 0.32, 0, 0.2, g, 14);
+    g.userData.set = (c) => { const top = yOf(c), b = y0 - 0.1; col.scale.y = Math.max(0.02, top - b); col.position.y = (top + b) / 2; }; g.userData.yOf = yOf; g.userData.set(30); return g; };
+  /* knitted beanie with a pom: add to a chibi's userData.headSpace */
+  KC.beanie = (T, c, pom) => { const g = new T.Group(), m = KC.mat(T, c || '#ff8a65'); const cap = sph(T, 0.79, m, 0, 0, 0, g); cap.geometry = new T.SphereGeometry(0.79, 32, 18, 0, TAU, 0, 1.12);
+    const band = mesh(T, new T.TorusGeometry(0.71, 0.11, 12, 40), KC.mat(T, pom || '#fff6e8'), 0, 0.3, 0, g); band.rotation.x = PI / 2; sph(T, 0.2, pom || '#fff6e8', 0, 0.86, 0, g); g.rotation.x = -0.12; return g; };
+  /* scarf ring + two tails: add to a chibi group at y = userData.head.position.y - 0.62 */
+  KC.scarf = (T, c, r) => { r = r || 0.36; const g = new T.Group(), m = KC.mat(T, c || '#ff5d73'); const ring = mesh(T, new T.TorusGeometry(r, 0.12, 12, 30), m, 0, 0, 0, g); ring.rotation.x = PI / 2; ring.scale.set(1, 1, 1.25);
+    [[-0.14, 0.02], [0.12, -0.08]].forEach(([x, a]) => { const t = KC.box(T, 0.2, 0.62, 0.1, m, 0.05, g, x + 0.06, -0.34, r + 0.08); t.rotation.z = a; t.rotation.x = 0.15; }); return g; };
+  /* clay charcoal stove (ang-lo) with coals and a flame; userData.flame (scale it) */
+  KC.brazier = (T) => { const g = new T.Group(); cyl(T, 0.5, 0.36, 0.7, '#d98c52', 0, 0.35, 0, g, 28); cyl(T, 0.56, 0.5, 0.14, '#c97a44', 0, 0.74, 0, g, 28);
+    for (let i = 0; i < 7; i++) { const a = i * 2.4; sph(T, 0.12, KC.mat(T, i % 2 ? '#ff7a3d' : '#3d3333', { emissive: i % 2 ? '#ff5a1f' : '#000000', emissiveIntensity: 0.6 }), Math.cos(a) * 0.22 * (i % 3) / 2, 0.8, Math.sin(a) * 0.22 * (i % 3) / 2, g); }
+    const f = new T.Group(); f.position.y = 0.85; g.add(f); const fo = mesh(T, new T.ConeGeometry(0.28, 0.7, 18), new T.MeshBasicMaterial({ color: '#ffb347' }), 0, 0.35, 0, f); fo.userData.noCast = true; const fi = mesh(T, new T.ConeGeometry(0.15, 0.42, 14), new T.MeshBasicMaterial({ color: '#fff0a0' }), 0, 0.22, 0.05, f); fi.userData.noCast = true;
+    g.userData.flame = f; return g; };
+  /* clay city tower, footprint w x d, height h, sits on y=0; windows painted */
+  KC.tower = (T, w, h, d, c) => { const g = new T.Group(), wt = KC.tex(T, 64, 128, (x, W, H) => { x.fillStyle = c || '#e8e2f5'; x.fillRect(0, 0, W, H); x.fillStyle = '#a9d6ff'; for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) x.fillRect(10 + i * 28, 10 + j * 30, 16, 18); });
+    wt.wrapS = wt.wrapT = T.RepeatWrapping; wt.repeat.set(Math.max(1, Math.round(w)), Math.max(1, Math.round(h / 2)));
+    KC.box(T, w, h, d, KC.mat(T, '#ffffff', { map: wt }), 0.12, g, 0, h / 2, 0); KC.box(T, w * 0.5, 0.3, d * 0.5, '#cfd6df', 0.08, g, 0, h + 0.15, 0); return g; };
+  /* folded blanket slab (w x thick x d) with a stitched patch texture */
+  KC.blanket = (T, c, w, th, d) => { const tx = KC.tex(T, 128, 128, (x) => { x.fillStyle = c; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.setLineDash([6, 5]); x.strokeRect(10, 10, 108, 108); });
+    return KC.box(T, w || 2.4, th || 0.3, d || 1.6, KC.mat(T, '#ffffff', { map: tx }), Math.min(0.14, (th || 0.3) * 0.45)); };
 })();
