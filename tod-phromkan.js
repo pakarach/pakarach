@@ -6,6 +6,19 @@
   const cl = U.clamp, ez = U.easeIO, eo = U.easeOut, win = (t, a, b) => t >= a && t < b, ph = (t, a, b) => cl((t - a) / (b - a));
   /* gag time: plays forward until the space beat, rewinds fast after it, then stays at the calm pre-fart state for the facts */
   const gT = (t) => t < SP1 ? t : t < RW1 ? U.lerp(69, 6, ez(ph(t, SP1, RW1))) : 6;
+  /* voice-over: design timeline (all times below) -> real timeline grown per beat to fit each voice clip (VE.beats) */
+  const VO = window.DATA && DATA.vo;
+  const SPAN = [['cover', 0, 2.5], ['b1', 2.5, 6.7], ['b2', 6.7, 10.7], ['b3', 10.7, 14.2], ['count', 14.2, 17.0], ['pop', 17.0, 21.1], ['s5', 21.1, 25.7], ['gauge', 25.7, 30.1],
+    ['s15', 30.1, 35.1], ['cars', 35.1, 39.7], ['bird', 39.7, 44.1], ['cake', 44.1, 49.7], ['flare', 49.7, 58.1], ['news', 58.1, 63.1], ['spray', 63.1, 70.5], ['sp60', 70.5, 75.1],
+    ['ufo', 75.1, 79.7], ['name', 79.7, 84.6], ['wait', 84.6, 88.1], ['pools', 88.1, 93.5], ['air', 93.5, 99.5], ['fade', 99.5, 104.5], ['noboom', 104.5, 110.1], ['db', 110.1, 115.1],
+    ['sleep', 115.1, 120.1], ['gas', 120.1, 125.7], ['ch4', 125.7, 131.1], ['avg', 131.1, 137.5], ['ask', 137.5, 145.5], ['end', 145.5, 147]];
+  const B = VE.beats(SPAN.map(([id, a, b]) => [id, id === 'count' ? 1.9 : +(b - a).toFixed(2)]), VO);
+  const RS = SPAN.map(([id, a, b]) => [a, b, B.at(id), B.end(id)]);
+  const Rt = (d) => { for (const [a, b, r0, r1] of RS) if (d <= b) return r0 + (r1 - r0) * Math.max(0, Math.min(1, (d - a) / (b - a))); return B.DUR; };
+  const Dt = (t) => { for (const [a, b, r0, r1] of RS) if (t <= r1) return a + (b - a) * Math.max(0, Math.min(1, (t - r0) / (r1 - r0))); return 147; };
+  const mapCaps = (L) => L.map((c) => Object.assign({}, c, { t0: Rt(c.t0), t1: Rt(c.t1) }));
+  const mapAud = (L) => L.map((a) => [Rt(a[0])].concat(a.slice(1)));
+  const VOICE = VE.voice(VO, B);
   const LK = [0.4, 2.3, 0.4], C = (az, el, d, lk, t, fov) => ({ t, pos: KC.cam(az, el, d, lk), look: lk, fov: fov || 30 });
   const PL = [0, 80, 0];
   const CAM = [
@@ -28,7 +41,7 @@
   const CROWD_LP = [[-9, 8, 13], [5, 8.5, 15], [11, 8, -2], [9, 9, -13], [-2, 10, -15], [-12, 9, -8], [-3, 11, 17], [12, 7.5, 7], [-11, 8, 4]];
 
   VE.run({
-    DUR: 147, file: 'tod-phromkan', title: 'ถ้าทุกคนบนโลก ตดพร้อมกัน', coverAt0: true,
+    DUR: B.DUR, file: 'tod-phromkan', title: 'ถ้าทุกคนบนโลก ตดพร้อมกัน', coverAt0: true,
     brand: { name: 'RuNgee รู้งี้', series: 'ถ้า... จะเป็นยังไง', color: '#2ee6c5', icon: 'globe', bg: ['#0f1630', '#1b2a55'], endLine: 'รู้งี้... ติดตามไว้', motif: { notes: ['G4', 'D5', 'G5'], gap: 0.08, timbre: 'synth' } },
     capStyle: KC.CAP, vignette: KC.VIGNETTE,
     post: KC.post(KC.focusOn((S) => S.foc, 0)),
@@ -119,7 +132,8 @@
       S.v = new T.Vector3();
       return S;
     },
-    update(t, S, { camera }) {
+    update(tR, S, { camera }) {
+      const t = Dt(tR);
       const g = gT(t), fact = t >= RW1, inSpace = win(t, SP0, SP1);
       VE.camAt(CAM, t, camera, 0.1);
       if (win(t, T0, T0 + 1.2)) { const k = 1 - ph(t, T0, T0 + 1.2); camera.position.x += 0.25 * k * Math.sin(t * 60); camera.position.y += 0.18 * k * Math.cos(t * 53); }
@@ -242,8 +256,9 @@
       { const on = t >= 139.2 && t < 145.4, b = S.notme.userData.base, k = U.easeBack(cl((t - 139.2) / 0.35)); S.notme.visible = on; if (on) { hp(S.dog, 2.3); S.notme.position.copy(S.v); S.notme.scale.set(b[0] * k, b[1] * k, 1); } }
       window.__dbg = { s: { gp: S.gp, dad: S.dad, mom: S.mom, boy: S.boy, girl: S.girl }, camera };
     },
-    bgAt: (t) => win(t, SP0, SP1) ? ['#1b2350', '#0f1630'] : P.sky,
-    hud(g, t, { W }) {
+    bgAt: (tR) => win(Dt(tR), SP0, SP1) ? ['#1b2350', '#0f1630'] : P.sky,
+    hud(g, tR, { W }) {
+      const t = Dt(tR);
       const st = Math.round(cl((t - T0) / (PEAK - T0)) * 60);
       if (t < T0 && t >= 2.4) { const s = Math.ceil(T0 - t); KC.hudRec(g, t, W, { p: t / T0 * 0.1, label: 'REC : 19:59:' + String(60 - s).padStart(2, '0'), blink: true }); }
       else if (win(t, T0, SP1)) KC.hudRec(g, t, W, { p: st / 60, label: 'REC : +' + st + 's / 60s · เรื่องสมมติ', blink: true });
@@ -264,7 +279,7 @@
         g.restore();
       }
     },
-    caps: [
+    caps: mapCaps([
       { t0: 0, t1: 2.4, y: 330, instant: true, lines: [[124, ['WHAT IF...', O]], [128, ['ทุกคนบนโลก', O]], [128, ['ตดพร้อมกัน?', GR]]] },
       { t0: 2.6, t1: 6.6, y: 300, lines: [[80, ['สมมติว่า 2 ทุ่มตรงคืนนี้', O]], [56, ['คน 8,300 ล้านคน ตดพร้อมกัน!', BR, 600]]] },
       { t0: 6.8, t1: 10.6, y: 300, lines: [[84, ['บ้านนี้ เพิ่งกินข้าวเย็นเสร็จ', O]], [58, ['ส้มตำ + ถั่วต้ม เต็มพุง', BR, 600]]] },
@@ -296,9 +311,9 @@
       { t0: 125.8, t1: 131.0, y: 300, lines: [[80, ['จุดไฟติดด้วยมีเทน?', O]], [56, ['คนที่ตดมีมีเทน มีแค่ราว 1 ใน 3', BR, 600]]] },
       { t0: 131.2, t1: 137.4, y: 290, lines: [[78, ['คนเราตดเฉลี่ย', O]], [112, ['วันละ 32 ครั้ง', GR]], [50, ['ปกติมาก เป็นงานของจุลินทรีย์ในลำไส้', BR, 600]]] },
       { t0: 137.6, t1: 145.4, y: 300, lines: [[86, ['บ้านคุณ ใครตดดังสุด?', O]], [58, ['คอมเมนต์บอกหน่อย!', BR, 600]], [36, ['ที่มา: Gut 1991 · U. Maryland 2026 · UN WPP 2024', BR, 600]]] },
-    ],
-    trans: [{ t: 69.9, dur: 1.0, type: 'iris', color: '#1b2350' }, { t: 84.1, dur: 1.0, type: 'iris', color: '#1b2350' }],
-    audio: [
+    ]),
+    trans: [{ t: Rt(69.9), dur: 1.0, type: 'iris', color: '#1b2350' }, { t: Rt(84.1), dur: 1.0, type: 'iris', color: '#1b2350' }],
+    audio: mapAud([
       [0.15, 'chime'], [2.6, 'soft'], [6.8, 'pop'], [7.4, 'pop'], [10.8, 'tummy'], [12.4, 'tummy'], [13.6, 'tummy'],
       [14.25, 'beep'], [15.2, 'beep'], [16.15, 'beep'],
       [17.0, 'fart', { n: 22, vol: 0.055 }], [17.1, 'pfft'], [17.25, 'fart', { n: 10, vol: 0.04 }], [17.4, 'boing'], [17.6, 'pfft'], [17.8, 'giggle'],
@@ -316,7 +331,7 @@
       [125.8, 'bell'], [126.6, 'pop'], [127.1, 'pop'], [127.6, 'pop'],
       [131.2, 'bell'], ...Array.from({ length: 16 }, (_, i) => [131.8 + i * 0.18, 'tok']), [134.8, 'shimmer'],
       [137.6, 'chime'], [138.2, 'pfft'], [138.4, 'giggle'], [139.2, 'pop'], [140.2, 'giggle'],
-    ],
-    bed: [CK.musicBed(0.2, 13.9, CK.MUSIC.CUTE), CK.musicBed(17.6, 69.8, CK.MUSIC.CUTE), CK.musicBed(70.6, 84.0, CK.MUSIC.NIGHT), CK.musicBed(87.6, 137.4, CK.MUSIC.CUTE), CK.musicBed(137.4, 145.6, CK.MUSIC.WARM)],
+    ]),
+    bed: [VE.voiceBed(VOICE), CK.musicBed(Rt(0.2), Rt(13.9), CK.MUSIC.CUTE), CK.musicBed(Rt(17.6), Rt(69.8), CK.MUSIC.CUTE), CK.musicBed(Rt(70.6), Rt(84.0), CK.MUSIC.NIGHT), CK.musicBed(Rt(87.6), Rt(137.4), CK.MUSIC.CUTE), CK.musicBed(Rt(137.4), Rt(145.6), CK.MUSIC.WARM)],
   });
 })();
