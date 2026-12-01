@@ -520,6 +520,26 @@
   /* gold crown (~0.9 wide), for "wanting to be someone" */
   KC.crown = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ffc94a', { roughness: 0.45, emissive: '#5a3a00', emissiveIntensity: 0.15 }); cyl(T, 0.42, 0.38, 0.3, m, 0, 0.15, 0, g, 28);
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; mesh(T, new T.ConeGeometry(0.1, 0.3, 10), m, Math.cos(a) * 0.38, 0.42, Math.sin(a) * 0.38, g); sph(T, 0.055, KC.pal.candy[i % 6], Math.cos(a) * 0.4, 0.15, Math.sin(a) * 0.4, g); } return g; };
+
+  /* generic pump spray bottle (hair tonic / serum), ~1.3 tall, nozzle points +x. No brand: real product = photo card. o: { body, band, label, cap } */
+  KC.sprayBottle = (T, o) => { o = Object.assign({ body: '#ffffff', band: '#b9b3d9', label: '#3f6fd8', cap: '#ffffff' }, o || {}); const g = new T.Group();
+    const tex = KC.tex(T, 256, 256, (x, W, H) => { x.fillStyle = o.body; x.fillRect(0, 0, W, H); x.fillStyle = o.band; x.fillRect(0, H * 0.5, W, H * 0.3); x.fillStyle = o.label; x.fillRect(0, H * 0.72, W, H * 0.1); x.fillStyle = o.label; x.fillRect(W * 0.05, H * 0.2, W * 0.4, H * 0.08); });
+    const body = mesh(T, KC.rbox(T, 0.62, 0.8, 0.42, 0.16), KC.mat(T, '#ffffff', { map: tex, roughness: 0.55 }), 0, 0.4, 0, g);
+    cyl(T, 0.13, 0.17, 0.16, o.cap, 0, 0.88, 0, g, 18); cyl(T, 0.09, 0.11, 0.24, o.cap, 0, 1.08, 0, g, 16);
+    const noz = cyl(T, 0.045, 0.045, 0.42, o.cap, 0.2, 1.16, 0, g, 12); noz.rotation.z = PI / 2; sph(T, 0.06, o.cap, 0.42, 1.16, 0, g);
+    g.userData.tip = new T.Vector3(0.46, 1.16, 0); return g; };
+  /* small comb (~0.9 long along x) */
+  KC.comb = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#ff9fb2'); KC.box(T, 0.9, 0.16, 0.06, m, 0.04, g, 0, 0.1, 0); for (let i = 0; i < 11; i++) KC.box(T, 0.035, 0.2, 0.05, m, 0.015, g, -0.4 + i * 0.08, -0.06, 0); return g; };
+  /* one loose hair strand (soft curl), length ~0.6 */
+  KC.hairStrand = (T, c) => { const m = new T.Mesh(new T.TorusGeometry(0.3, 0.012, 6, 24, 2.2 + Math.random() * 1.2), KC.mat(T, c || '#3a2a20')); m.userData.noCast = true; return m; };
+  /* 2D product-photo card for the HUD (real seller photo, affiliate clips). img: HTMLImageElement; a: 0..1 (pop-in); note under the card. */
+  KC.photoCard = (g, img, cx, cy, w, a, note) => { if (!img || !img.complete || !img.naturalWidth || a <= 0) return; const h = w * img.naturalHeight / img.naturalWidth, s = 0.85 + 0.15 * Math.min(1, a) + 0.04 * Math.sin(Math.min(1, a) * PI);
+    g.save(); g.globalAlpha = Math.min(1, a); g.translate(cx, cy); g.scale(s, s); g.rotate(-0.025);
+    g.shadowColor = 'rgba(120,70,40,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = '#fff8ec'; g.beginPath(); g.roundRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36 + (note ? 44 : 0), 34); g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = '#f4b487'; g.lineWidth = 6; g.stroke();
+    g.save(); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 22); g.clip(); g.drawImage(img, -w / 2, -h / 2, w, h); g.restore();
+    if (note) { g.font = '600 26px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#9a7a66'; g.fillText(note, 0, h / 2 + 30); }
+    g.restore(); };
 })();
 
 /* ---------- v1.6 everyday-life props (Dec 2026, "วิธีใช้ชีวิตให้มีความสุขในทุกวัน") ----------
