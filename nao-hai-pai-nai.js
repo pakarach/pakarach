@@ -106,9 +106,9 @@
         KC.box(T, 13, 0.7, 0.4, '#dfe2e8', 0.1, g, 0, 0.35, -5.3); KC.box(T, 0.4, 0.7, 10.2, '#dfe2e8', 0.1, g, -6.3, 0.35, 0); KC.box(T, 0.4, 0.7, 10.2, '#dfe2e8', 0.1, g, 6.3, 0.35, 0);
         add(KC.tank(T), -4.4, 0, -3.4, 0, g); add(KC.plant(T, 0.8), 5.0, 0, -3.8, 0, g); add(KC.potSmall(T, '#7cc95c'), 4.6, 0, 3.6, 0, g).scale.setScalar(2);
         KC.mesh(T, new T.CylinderGeometry(0.04, 0.04, 3.2, 8), KC.mat(T, '#9aa3ad'), 5.2, 1.6, 1.2, g); KC.mesh(T, new T.CylinderGeometry(0.02, 0.02, 1.2, 6), KC.mat(T, '#9aa3ad'), 5.2, 2.9, 1.2, g).rotation.z = PI / 2;
-        add(KC.blanket(T, '#ffe39a', 3.2, 0.25, 2.0), 0.8, 0.12, 0.6, 0.1, g); add(KC.pillow(T, '#ffffff'), -0.45, 0.4, 0.6, PI / 2 + 0.1, g).scale.set(0.7, 0.8, 0.8);
-        S.rb = add(KC.cast(T, 'boy'), 0.25, 0.42, 0.6, 0, g); S.rb.rotation.set(-PI / 2, 0, -PI / 2 + 0.1, 'YXZ');
-        S.cover = add(KC.blanket(T, '#7aa7e8', 2.0, 0.5, 1.5), 1.25, 0.95, 0.6, 0.1, g);
+        add(KC.blanket(T, '#ffe39a', 3.4, 0.25, 2.0), 1.2, 0.12, 0.6, 0, g); add(KC.pillow(T, '#ffffff'), 0.5, 0.36, 0.6, PI / 2, g).scale.set(0.8, 0.8, 0.9);
+        S.rb = add(KC.cast(T, 'boy'), 2.35, 1.05, 0.6, 0, g); S.rb.rotation.set(-PI / 2, 0, PI / 2, 'YXZ'); S.rb.children[0].visible = false; // head toward -x on the pillow, face up
+        S.cover = add(KC.blanket(T, '#7aa7e8', 1.25, 0.5, 1.5), 2.3, 1.45, 0.6, 0, g);
         S.dogR = add(KC.dog(T), -2.4, 0, 2.6, 0.6, g); S.dogR.scale.setScalar(1.15);
         S.moons = []; for (let i = 0; i < 8; i++) S.moons.push(add(KC.moon(T, 0.42, '#bfe0ff'), -4.2 + i * 1.2, 4.0 + 0.5 * Math.sin(i / 7 * PI), -3.6, 0, g));
         add(KC.moon(T, 0.9, '#fff1b8'), 5.2, 6.0, -4.6, 0, g);
@@ -207,7 +207,7 @@
       S.mk[3].userData.arm1.rotation.set(-0.9, 0, 0.9); S.mk[3].userData['arm-1'].rotation.set(-0.9, 0, -0.9); S.mk[3].rotation.z = 0.03 * Math.sin(t * 30);
       // roof: sleeping boy, blanket gets thinner then kicked off
       S.rb.userData.setExpr('sleepy'); S.rb.userData.tick(t, { wave: false });
-      { const k = inB(t, 'r1b') ? ez(ph(t, at('r1b') + 1.8, end('r1b') - 0.6)) : t >= end('r1b') ? 1 : 0, off = cl((k - 0.7) / 0.3); S.cover.scale.set(1, Math.max(0.15, 1 - 0.85 * k), 1); S.cover.position.y = 0.95 - 0.33 * k; S.cover.position.x = 1.25 + 1.6 * off; S.cover.rotation.z = 0.3 * off; }
+      { const k = inB(t, 'r1b') ? ez(ph(t, at('r1b') + 1.8, end('r1b') - 0.6)) : t >= end('r1b') ? 1 : 0, off = cl((k - 0.7) / 0.3); S.cover.scale.set(1, Math.max(0.15, 1 - 0.85 * k), 1); S.cover.position.y = 1.45 - 0.3 * k; S.cover.position.x = 2.3 + 1.8 * off; S.cover.rotation.z = 0.3 * off; }
       // fan, flames, boat, mist
       const fanOn = t < at('pay') ? 1 : 0; S.fan.userData.blades.rotation.z = -(fanOn ? t : at('pay')) * 22; S.fan.userData.head.rotation.y = fanOn * 0.35 * Math.sin(t * 0.8);
       S.flames.forEach((f, i) => f.scale.set(1 + 0.12 * Math.sin(t * 17 + i), 1 + 0.2 * Math.sin(t * 13 + i), 1));
