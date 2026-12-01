@@ -351,4 +351,52 @@
   /* folded blanket slab (w x thick x d) with a stitched patch texture */
   KC.blanket = (T, c, w, th, d) => { const tx = KC.tex(T, 128, 128, (x) => { x.fillStyle = c; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.setLineDash([6, 5]); x.strokeRect(10, 10, 108, 108); });
     return KC.box(T, w || 2.4, th || 0.3, d || 1.6, KC.mat(T, '#ffffff', { map: tx }), Math.min(0.14, (th || 0.3) * 0.45)); };
+  /* ---------- v1.3 cont. (Dec 2026, "หน้าหนาวหายไปไหน" islands): island, water, stiltHouse, boat, rice, campfire, busStop, stall, acUnit, moon, tank ---------- */
+  /* floating diorama island: wooden base + top slab (w x d), top surface at y=0. o: { top: colour, base, h } -> group, userData.top (material) */
+  KC.island = (T, w, d, o) => { o = o || {}; const g = new T.Group(), tm = KC.mat(T, o.top || KC.pal.grass);
+    KC.box(T, w + 0.4, o.h || 0.9, d + 0.4, o.base || '#d89a64', 0.3, g, 0, -(o.h || 0.9) / 2 - 0.25, 0); KC.box(T, w, 0.3, d, tm, 0.12, g, 0, -0.15, 0); g.userData.top = tm; return g; };
+  /* shallow water slab with soft ripple lines, top at y = 0.02 */
+  KC.water = (T, w, d, c) => { const tx = KC.tex(T, 256, 128, (x, W, H) => { x.fillStyle = c || '#7cc4f2'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 4; for (let i = 0; i < 7; i++) { const y = 12 + i * 17, x0 = (i * 53) % 200; x.beginPath(); x.moveTo(x0, y); x.quadraticCurveTo(x0 + 20, y - 6, x0 + 40, y); x.stroke(); } }, [Math.max(1, w / 4), Math.max(1, d / 4)]);
+    const m = KC.box(T, w, 0.3, d, KC.mat(T, '#ffffff', { map: tx, roughness: 0.35 }), 0.1); m.position.y = -0.13; m.userData.tex = tx; return m; };
+  /* Thai wooden house on stilts, faces +z, floor at y ~1.7; o: { wall, roof, post } */
+  KC.stiltHouse = (T, o) => { o = o || {}; const g = new T.Group(), post = o.post || '#9a6440';
+    for (const x of [-1.4, 0, 1.4]) for (const z of [-1.1, 1.1]) cyl(T, 0.11, 0.13, 1.7, post, x, 0.85, z, g, 10);
+    KC.box(T, 3.6, 0.18, 3.0, o.floor || '#b97a4c', 0.06, g, 0, 1.75, 0.2); KC.box(T, 3.2, 1.6, 2.4, o.wall || '#d7a06e', 0.1, g, 0, 2.6, -0.1);
+    const tr = new T.Shape(); tr.moveTo(-2.1, 0); tr.lineTo(2.1, 0); tr.lineTo(0, 1.5); tr.lineTo(-2.1, 0);
+    const r = new T.Mesh(new T.ExtrudeGeometry(tr, EXT(2.8)), KC.mat(T, o.roof || '#c0573e')); r.position.set(0, 3.35, -1.5); g.add(r);
+    KC.box(T, 0.7, 1.1, 0.08, '#7a4a32', 0.05, g, 0.6, 2.45, 1.12); KC.box(T, 0.6, 0.5, 0.08, '#fff3e0', 0.05, g, -0.8, 2.75, 1.12);
+    for (let i = 0; i < 4; i++) KC.box(T, 0.7, 0.08, 0.16, post, 0.03, g, 1.6, 0.35 + i * 0.38, 1.7 - i * 0.12); KC.box(T, 0.06, 1.7, 0.06, post, 0.02, g, 1.27, 0.85, 1.4); KC.box(T, 0.06, 1.7, 0.06, post, 0.02, g, 1.93, 0.85, 1.4);
+    return g; };
+  /* small rowboat (long axis x); userData.seatY */
+  KC.boat = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#b97a4c'); const h = KC.box(T, 2.6, 0.45, 0.9, m, 0.2, g, 0, 0.2, 0); h.scale.set(1, 1, 1);
+    for (const s of [-1, 1]) { const tip = mesh(T, new T.ConeGeometry(0.45, 0.8, 4), m, s * 1.55, 0.25, 0, g); tip.rotation.set(0, PI / 4, -s * PI / 2); tip.scale.set(1, 1, 0.75); }
+    KC.box(T, 2.3, 0.1, 0.7, '#7a4a32', 0.04, g, 0, 0.36, 0); g.userData.seatY = 0.4; return g; };
+  /* rice field patch w x d: soil slab + rows of tufts; userData.mat (tuft material, tint it) */
+  KC.rice = (T, w, d, c) => { const g = new T.Group(), tm = KC.mat(T, c || '#d9c26a'); KC.box(T, w, 0.12, d, '#a8774e', 0.05, g, 0, 0.06, 0);
+    const geo = new T.ConeGeometry(0.05, 0.55, 5); for (let x = -w / 2 + 0.35; x < w / 2 - 0.2; x += 0.55) for (let z = -d / 2 + 0.3; z < d / 2 - 0.2; z += 0.5) for (let b = 0; b < 3; b++) { const t = new T.Mesh(geo, tm); t.position.set(x + (b - 1) * 0.06, 0.38, z + (rnd() - 0.5) * 0.06); t.rotation.z = (b - 1) * 0.35 + (rnd() - 0.5) * 0.1; t.rotation.x = (rnd() - 0.5) * 0.2; g.add(t); }
+    g.userData.mat = tm; return g; };
+  /* campfire: crossed logs + stones + flame group (userData.flame) */
+  KC.campfire = (T) => { const g = new T.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; sph(T, 0.16, '#a7a3a0', Math.cos(a) * 0.55, 0.1, Math.sin(a) * 0.55, g).scale.y = 0.7; }
+    for (let i = 0; i < 3; i++) { const l = cyl(T, 0.09, 0.09, 0.9, '#8a5a3a', 0, 0.16, 0, g, 10); l.rotation.set(PI / 2 - 0.25, i / 3 * PI, 0); }
+    const f = new T.Group(); f.position.y = 0.2; g.add(f); const fo = mesh(T, new T.ConeGeometry(0.34, 0.9, 18), new T.MeshBasicMaterial({ color: '#ff9a3c' }), 0, 0.45, 0, f); fo.userData.noCast = true; const fi = mesh(T, new T.ConeGeometry(0.18, 0.55, 14), new T.MeshBasicMaterial({ color: '#ffe066' }), 0, 0.3, 0.06, f); fi.userData.noCast = true;
+    g.userData.flame = f; return g; };
+  /* bus stop shelter (faces +z), bench, roof, sign post */
+  KC.busStop = (T) => { const g = new T.Group(); KC.box(T, 3.2, 0.12, 1.3, '#7aa7e8', 0.05, g, 0, 2.6, 0); for (const x of [-1.45, 1.45]) KC.box(T, 0.12, 2.6, 0.12, '#cfd6df', 0.04, g, x, 1.3, -0.5);
+    KC.box(T, 3.0, 1.4, 0.06, KC.mat(T, '#e8f4ff', { transparent: true, opacity: 0.55 }), 0.03, g, 0, 1.6, -0.55); KC.box(T, 2.4, 0.12, 0.5, KC.pal.woodL, 0.04, g, 0, 0.75, -0.25);
+    for (const x of [-1, 1]) KC.box(T, 0.1, 0.7, 0.1, '#cfd6df', 0.03, g, x, 0.37, -0.25);
+    cyl(T, 0.05, 0.05, 2.4, '#cfd6df', 2.0, 1.2, 0.3, g, 8); cyl(T, 0.32, 0.32, 0.06, '#e8463c', 2.0, 2.5, 0.3, g, 24).rotation.x = PI / 2; return g; };
+  /* market stall (faces +z): table, striped awning, posts; userData.top = table top y */
+  KC.stall = (T, c) => { const g = new T.Group(), aw = KC.tex(T, 128, 32, (x) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#fff6e8' : (c || '#ff8a65'); x.fillRect(i * 16, 0, 16, 32); } });
+    KC.box(T, 2.4, 0.16, 1.2, KC.pal.woodL, 0.06, g, 0, 1.0, 0); KC.box(T, 2.2, 0.9, 1.0, KC.pal.wood, 0.08, g, 0, 0.47, 0);
+    for (const x of [-1.15, 1.15]) for (const z of [-0.55, 0.55]) cyl(T, 0.05, 0.05, 2.1, '#cfd6df', x, 1.05, z, g, 8);
+    const a = KC.box(T, 2.8, 0.12, 1.7, KC.mat(T, '#ffffff', { map: aw }), 0.05, g, 0, 2.15, 0.15); a.rotation.x = 0.18; g.userData.top = 1.08; return g; };
+  /* outdoor air-conditioner unit (fan grill faces +z); userData.fan (rotate .z) */
+  KC.acUnit = (T) => { const g = new T.Group(); KC.box(T, 0.9, 0.6, 0.35, '#f2f2ee', 0.08, g, 0, 0.3, 0); mesh(T, new T.TorusGeometry(0.2, 0.025, 8, 24), KC.mat(T, '#9aa3ad'), -0.15, 0.3, 0.18, g);
+    const f = new T.Group(); f.position.set(-0.15, 0.3, 0.17); g.add(f); for (let i = 0; i < 3; i++) { const b = KC.box(T, 0.06, 0.18, 0.02, '#9aa3ad', 0.01, f, 0, 0.09, 0); const p = new T.Group(); p.rotation.z = i / 3 * TAU; p.add(b); f.add(p); } g.userData.fan = f; return g; };
+  /* clay moon (sphere) with a soft halo sprite; userData.mat to tint */
+  KC.moon = (T, r, c) => { r = r || 0.8; const g = new T.Group(), m = new T.MeshStandardMaterial({ color: c || '#fff1b8', emissive: c || '#fff1b8', emissiveIntensity: 0.55, roughness: 0.9 }); mesh(T, new T.SphereGeometry(r, 24, 18), m, 0, 0, 0, g);
+    const h = new T.Sprite(new T.SpriteMaterial({ map: dotTex(T), transparent: true, opacity: 0.45, depthWrite: false, color: c || '#fff1b8' })); h.scale.setScalar(r * 4); g.add(h); g.userData.mat = m; g.userData.halo = h; return g; };
+  /* rooftop water tank on legs */
+  KC.tank = (T) => { const g = new T.Group(); for (const [x, z] of [[-0.45, -0.45], [0.45, -0.45], [-0.45, 0.45], [0.45, 0.45]]) KC.box(T, 0.1, 1.0, 0.1, '#9aa3ad', 0.03, g, x, 0.5, z);
+    cyl(T, 0.7, 0.7, 1.3, '#7aa7e8', 0, 1.65, 0, g, 24); cyl(T, 0.72, 0.72, 0.12, '#5f8fd0', 0, 2.36, 0, g, 24); return g; };
 })();
