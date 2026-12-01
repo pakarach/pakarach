@@ -56,7 +56,7 @@
   let ST = null;
 
   VE.run({
-    DUR: B.DUR, file: 'mai-klua-tamni', title: 'ไม่กลัวโดนตำหนิ', coverAt0: true,
+    DUR: B.DUR, file: 'mai-klua-tamni', title: 'ทำยังไงเมื่อโดนด่า', coverAt0: true,
     brand: { name: 'RuNgee รู้งี้', series: 'พุทธวิธี', color: '#2ee6c5', icon: 'globe', bg: ['#0f1630', '#1b2a55'], endLine: 'รู้งี้... ติดตามไว้', motif: { notes: ['G4', 'D5', 'G5'], gap: 0.08, timbre: 'synth' } },
     capStyle: KC.CAP, vignette: KC.VIGNETTE,
     post: KC.post(KC.focusOn((S) => S.lead, 1.6)),
@@ -369,7 +369,7 @@
       }
     },
     caps: [
-      { t0: 0, t1: E('cover') - 0.1, y: 320, instant: true, lines: [[150, ['ไม่กลัว', O]], [150, ['โดนตำหนิ', O]], [58, ['โดนด่า ต้อง "รับ" ไหม?', BR, 600]]] },
+      { t0: 0, t1: E('cover') - 0.1, y: 320, instant: true, lines: [[150, ['ทำยังไง', O]], [140, ['เมื่อโดนด่า?', O]], [56, ['วิธีที่พระพุทธเจ้าใช้ จนคนด่าขอบวช', BR, 600]]] },
       ...[
         ['h1', [[84, ['โพสต์คลิปเต้นครั้งแรก', O]], [56, ['คนชม 99 คอมเมนต์ · ด่าแค่ 1', BR, 600]]]],
         ['h2', [[96, ['ตี 2 ยังไม่หลับ', O]], [56, ['คิดวนแต่คอมเมนต์เดียวนั้น', BR, 600]]]],
