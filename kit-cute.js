@@ -540,6 +540,11 @@
     g.save(); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 22); g.clip(); g.drawImage(img, -w / 2, -h / 2, w, h); g.restore();
     if (note) { g.font = '600 26px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#9a7a66'; g.fillText(note, 0, h / 2 + 30); }
     g.restore(); };
+  /* sit on a chair/bed with the legs stretched forward (+z): hides the standing legs, adds two straight legs + shoes. o: { pants, shoes, len (0.95), drop (0.12) } */
+  KC.legsForward = (T, ch, o) => { o = o || {}; const adult = ch.scale.x >= 1.2, hy = adult ? 0.4 : 0.2, L = o.len || 0.95, pm = KC.mat(T, o.pants || '#c9a77c'), sm = KC.mat(T, o.shoes || '#7a5a44');
+    ch.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false));
+    for (const s of [-1, 1]) { const lg = cyl(T, 0.13, 0.12, L, pm, s * 0.17, hy - (o.drop || 0.12) / 2, L / 2 + 0.05, ch, 14); lg.rotation.x = PI / 2 + Math.atan2(o.drop || 0.12, L);
+      const sh = sph(T, 0.16, sm, s * 0.18, hy - (o.drop || 0.12) + 0.08, L + 0.08, ch); sh.scale.set(1, 1.3, 0.65); } return ch; };
 })();
 
 /* ---------- v1.6 everyday-life props (Dec 2026, "วิธีใช้ชีวิตให้มีความสุขในทุกวัน") ----------

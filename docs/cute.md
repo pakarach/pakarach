@@ -22,7 +22,7 @@ Fixed looks, button eyes (`eye:'button'`), soft smile, blush. ids: boy, girl, da
 - Never reuse the family-health cast (CK.FAMILY) or Fufu Kindy looks; new one-off characters (history, true stories) = KC.cast base + new hair/clothes/props, still button eyes.
 
 ## Props
-Monks and Buddha (KC.monk / KC.buddha): bald, ONE plain ear per side (KC.monk removes the bald style's side tufts and back band; never add extra ear/tuft spheres), Buddha = gold skin + robe + halo. Seated: KC.seated(T, ch, {robe}); hands that read as hands: KC.thumbs(T, ch, skin).
+Monks and Buddha (KC.monk / KC.buddha): bald, ONE plain ear per side (KC.monk removes the bald style's side tufts and back band; never add extra ear/tuft spheres), Buddha = gold skin + robe + halo. Seated: KC.seated(T, ch, {robe}); hands that read as hands: KC.thumbs(T, ch, skin). Sitting on a chair/bed/dentist chair: KC.legsForward(T, ch, {pants, shoes, len, drop}) — never just hide the legs (the figure looks cut in half).
 v1.5 props: skyIsle (floating grass island on a rock), deer, leafBunch, wheel (dhamma wheel, spokes light up), heart, console, beads (rope that can snap), piggy, gift, dentChair, stone, crown.
 KC.room, desk (top y 1.71), chair, bed (top ~1.45), nightstand (top 1.1), mug, laptop, globe, book(c,w,h,d), pencil, ball, plant, potSmall, pillow, rug, tree, house, car, dog, cat. Add new props in the same style (rounded, pastel, matte) to kit-cute.js, not inside video.js.
 

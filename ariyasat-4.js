@@ -148,7 +148,7 @@
       KC.box(T, 2.2, 1.6, 0.1, '#fff8ec', 0.08, ci, -3.4, 3.6, -4.15); KC.box(T, 1.6, 0.9, 0.08, '#ffd166', 0.06, ci, -3.4, 3.7, -4.05);
       KC.box(T, 1.6, 1.0, 0.9, '#fff6e8', 0.1, ci, 3.6, 0.5, -3.2); add(KC.plant(T, 0.9), CXo + 5.2, 0, -3.4);
       S.chair = add(KC.dentChair(T), CXo, 0, -0.8, 0);
-      S.dad2 = add(KC.cast(T, 'dad'), CXo, 0.5, -0.45, 0); S.dad2.rotation.x = -0.36; S.dad2.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false));
+      S.dad2 = add(KC.cast(T, 'dad'), CXo, 0.5, -0.45, 0); S.dad2.rotation.x = -0.36; KC.legsForward(T, S.dad2, { pants: '#c9a77c', shoes: '#7a5a44', len: 1.3, drop: 0.3 });
       S.dent = add(KC.cast(T, 'mom', { top: '#ffffff', bottom: '#9fdcc0', longSleeve: true, hair: '#3b2a22' }), CXo + 2.5, 0, 0.6, -0.9);
       S.boy2 = add(KC.cast(T, 'boy'), CXo - 2.7, 0, 2.2, 0.5); S.gp2 = add(KC.cast(T, 'grandpa'), CXo - 5.0, 0, 0.8, 0.6);
       S.tooth = add(KC.tooth(T, 1), CXo + 1.8, 5.0, -2.2); S.tooth.scale.setScalar(1.5);
