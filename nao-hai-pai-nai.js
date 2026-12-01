@@ -249,7 +249,7 @@
       pop('sakon', at('isan') + FLY + 0.3, FB1 - 0.2, isW('isan', -0.6, 3.9, -2.8).clone());
       { S.therm.updateMatrixWorld(); S.v.set(-1.2, S.therm.userData.yOf(9.9), 1.1); S.therm.localToWorld(S.v); pop('ghost', at('gap') + 0.3, end('gap'), S.v.clone()); }
       pop('ghg', at('r1') + FLY + 1.0, end('r1'), isW('space', 0, -3.9, 1.0).clone());
-      pop('cold', at('r1b') + FLY + 0.2, end('r1b'), isW('roof', -2.2, 5.7, -3.6).clone()); pop('warm', at('r1b') + 2.4, end('r1b'), isW('roof', 1.4, 5.8, -3.6).clone());
+      pop('cold', at('r1b') + FLY + 0.2, end('r1b'), isW('roof', -2.0, 3.2, -3.0).clone()); pop('warm', at('r1b') + 2.4, end('r1b'), isW('roof', 0.9, 2.3, -2.4).clone());
       pop('dawn', at('r1c') + 0.4, end('r1c'), isW('roof', -1.6, 4.9, 2.4).clone());
       pop('city', at('r2c') + 0.8, end('r2c'), isW('city', -3.2, 8.0, -4.0).clone()); pop('sub', at('r2c') + 1.6, end('r2c'), isW('city', -1.0, 3.6, 7.0).clone());
       pop('thai', at('r3') + FLY, end('r3b'), isW('map', S.LX(101), 1.2, S.LZ(15.5)).clone()); pop('china', at('r3') + FLY + 0.3, end('r3b'), isW('map', S.LX(104), 1.2, S.LZ(33)).clone());
