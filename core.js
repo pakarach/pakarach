@@ -1,4 +1,4 @@
-/* VE core v1.12 (one-size TikTok+Facebook layout: DATA.reel.dy moves captions and the 3D picture down, DATA.reel.zoom shrinks the 3D picture for side margins; Reels-safe captions when DATA.reel.on: 30 px lower, 6% smaller, wider side margins; live audio scheduled ~6 s ahead so long voiced clips don't stutter; voice-over plays even when Play is pressed before it finishes decoding; MP4 waits for it; status line while loading; cover voice: DATA.vo.cover [s0,s1] plays at t=0.15 and grows the cover beat; VE.beats, VE.voice, VE.voiceBed shared by both kits; iris without the corner hairline; opaque end card; cover at t=0: captions with instant:true skip the pop-in, cfg.coverAt0 shows the series badge from frame 0; landscape-safe end frame + caption width; custom bed: {play(base,from,A)} for pre-rendered music; Render MP4 in the browser; bed vol; cfg.brandBar:false hides the top brand bar for calm/long-form videos) — shared engine for Dan's two shorts channels.
+/* VE core v1.13 (Dec 2026: opt-in cfg.capStyle cute caption outline and cfg.post DOF/AO/glow post pass; one-size TikTok+Facebook layout: DATA.reel.dy moves captions and the 3D picture down, DATA.reel.zoom shrinks the 3D picture for side margins; Reels-safe captions when DATA.reel.on: 30 px lower, 6% smaller, wider side margins; live audio scheduled ~6 s ahead so long voiced clips don't stutter; voice-over plays even when Play is pressed before it finishes decoding; MP4 waits for it; status line while loading; cover voice: DATA.vo.cover [s0,s1] plays at t=0.15 and grows the cover beat; VE.beats, VE.voice, VE.voiceBed shared by both kits; iris without the corner hairline; opaque end card; cover at t=0: captions with instant:true skip the pop-in, cfg.coverAt0 shows the series badge from frame 0; landscape-safe end frame + caption width; custom bed: {play(base,from,A)} for pre-rendered music; Render MP4 in the browser; bed vol; cfg.brandBar:false hides the top brand bar for calm/long-form videos) — shared engine for Dan's two shorts channels.
    Provides: canvas compositing, captions, brand intro/end frame, transitions,
    Web Audio (SFX library, beds, brand motif), transport UI,
    'Render MP4' (frame-by-frame WebCodecs H.264 + AAC, offline soundtrack) and 'WebM (real-time)' fallback.
@@ -289,6 +289,7 @@
 
     /* Facebook Reels-safe build (--data reel=reel.json with {"on":true}): captions 30 px lower, 6% smaller, 120 px side margins (FB overlays more UI than TikTok). */
     const REELS = !!(window.DATA && window.DATA.reel && window.DATA.reel.on); VE.reels = REELS;
+    const CS = cfg.capStyle || null;
     function drawCaps(t) {
       for (const c0 of cfg.caps || []) {
         const c = REELS ? Object.assign({}, c0, { y: c0.y + RDY }) : c0;
@@ -305,8 +306,14 @@
           let x = W / 2 - tw / 2;
           for (const s of segs) {
             g.font = s.w + ' ' + size + 'px ' + CF; const w = g.measureText(s.t).width;
-            g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * 0.16; g.strokeStyle = 'rgba(10,12,30,.85)';
+            g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+            if (CS) { /* cfg.capStyle (Dec 2026, cute clay look): {stroke, lw, outer, outerW, shadow} = thick light outline + thin outer rim + soft warm shadow */
+              g.lineWidth = size * ((CS.lw || 0.26) + (CS.outerW || 0.07)); g.strokeStyle = CS.outer || CS.stroke; g.shadowColor = CS.shadow || 'rgba(150,80,40,.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6; g.strokeText(s.t, x, y); g.shadowColor = 'transparent';
+              g.lineWidth = size * (CS.lw || 0.26); g.strokeStyle = CS.stroke || '#fff6e8'; g.strokeText(s.t, x, y);
+            } else {
+            g.lineWidth = size * 0.16; g.strokeStyle = 'rgba(10,12,30,.85)';
             g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 12; g.shadowOffsetY = 4; g.strokeText(s.t, x, y); g.shadowColor = 'transparent';
+            }
             g.fillStyle = s.c; g.fillText(s.t, x, y); x += w;
           }
           prev = size0;
@@ -344,11 +351,41 @@
       }
     }
 
+
+    /* cfg.post (Dec 2026, cute clay look): soft depth-based post. { ss: supersample (1.5), ao: {r: world radius 0.6, k: strength 0.55},
+       dof: {focus(t,state,camera)->distance, range: world units to full blur, max: px of full blur (at 1080 wide), near: blur in front too (true)},
+       glow: 0..1 soft haze } — all optional. Without cfg.post the renderer draws straight to the canvas as before. */
+    let POST = null;
+    function makePost(pc) {
+      const ss = pc.ss || 1.5, RW = Math.round(W * ss), RH = Math.round(H * ss);
+      const mk = (depth) => { const rt = new THREE.WebGLRenderTarget(RW, RH, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }); if (depth) { rt.depthTexture = new THREE.DepthTexture(RW, RH); rt.depthTexture.type = THREE.UnsignedIntType; } return rt; };
+      const rtA = mk(true), rtB = mk(false), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); qs.add(quad);
+      const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+      const LIN = 'uniform float cn, cf; float lin(float d){ float z = d * 2.0 - 1.0; return 2.0 * cn * cf / (cf + cn - z * (cf - cn)); }';
+      const ao = new THREE.ShaderMaterial({ uniforms: { tC: { value: rtA.texture }, tD: { value: rtA.depthTexture }, cn: { value: 0.1 }, cf: { value: 500 }, px: { value: new THREE.Vector2(1 / RW, 1 / RH) }, rpx: { value: 1 }, k: { value: (pc.ao && pc.ao.k) || 0 }, rw: { value: (pc.ao && pc.ao.r) || 0.6 } }, vertexShader: VS,
+        fragmentShader: 'varying vec2 vUv; uniform sampler2D tC, tD; uniform vec2 px; uniform float rpx, k, rw; ' + LIN + '\n void main(){ vec4 c = texture2D(tC, vUv); float d = texture2D(tD, vUv).x; if (k <= 0.0 || d >= 1.0) { gl_FragColor = c; return; } float cz = lin(d), occ = 0.0; float R = rpx / cz;\n for (int i = 0; i < 16; i++) { float fi = float(i); float a = fi * 2.39996; float r = R * sqrt((fi + 0.5) / 16.0); vec2 o = vec2(cos(a), sin(a)) * r * px; float sz = lin(texture2D(tD, vUv + o).x); float dz = cz - sz; occ += clamp(dz / rw, 0.0, 1.0) * (1.0 - smoothstep(rw * 2.0, rw * 4.0, dz)); }\n float a = 1.0 - k * occ / 16.0; gl_FragColor = vec4(c.rgb * a, c.a); }' });
+      const dof = new THREE.ShaderMaterial({ uniforms: { tC: { value: rtB.texture }, tD: { value: rtA.depthTexture }, cn: { value: 0.1 }, cf: { value: 500 }, px: { value: new THREE.Vector2(1 / RW, 1 / RH) }, focus: { value: 20 }, range: { value: (pc.dof && pc.dof.range) || 12 }, mx: { value: pc.dof ? (pc.dof.max || 14) * ss * RW / (W * ss) * (W / 1080) : 0 }, nearOn: { value: pc.dof && pc.dof.near === false ? 0 : 1 }, glow: { value: pc.glow || 0 } }, vertexShader: VS,
+        fragmentShader: 'varying vec2 vUv; uniform sampler2D tC, tD; uniform vec2 px; uniform float focus, range, mx, nearOn, glow; ' + LIN + '\n float coc(float z){ float dz = z - focus; if (dz < 0.0) dz *= -nearOn; return mx * clamp(dz / range, 0.0, 1.0); }\n void main(){ float cz = lin(texture2D(tD, vUv).x); float cc = coc(cz); vec4 acc = texture2D(tC, vUv); float ws = 1.0;\n if (mx > 0.0) for (int i = 1; i < 48; i++) { float fi = float(i); float a = fi * 2.39996; float r = mx * sqrt(fi / 48.0); vec2 uv2 = vUv + vec2(cos(a), sin(a)) * r * px; float sz = lin(texture2D(tD, uv2).x); float sc = coc(sz); if (sz > cz) sc = min(sc, cc * 1.5 + 0.5); float w = smoothstep(r - 1.5, r + 0.5, sc); acc += texture2D(tC, uv2) * w; ws += w; }\n vec4 col = acc / ws;\n if (glow > 0.0) { vec4 g = vec4(0.0); for (int j = 0; j < 16; j++) { float fj = float(j); float a = fj * 2.39996 + 0.7; float r = 70.0 * sqrt((fj + 0.5) / 16.0); g += texture2D(tC, vUv + vec2(cos(a), sin(a)) * r * px); } g /= 16.0; col.rgb = 1.0 - (1.0 - col.rgb) * (1.0 - glow * g.rgb); col.a = max(col.a, g.a * glow); }\n gl_FragColor = col; }' });
+      return { rtA, rtB, qs, qc, quad, ao, dof, ss };
+    }
+    function renderScene(t) {
+      if (!cfg.post) { renderer.render(scene, camera); return; }
+      if (!POST) POST = makePost(cfg.post);
+      const P2 = POST, pc = cfg.post;
+      for (const m of [P2.ao, P2.dof]) { m.uniforms.cn.value = camera.near; m.uniforms.cf.value = camera.far; }
+      const fpx = (H * P2.ss) / (2 * Math.tan(camera.fov * Math.PI / 360) * (camera.view ? camera.view.height / camera.view.fullHeight : 1));
+      P2.ao.uniforms.rpx.value = ((pc.ao && pc.ao.r) || 0.6) * fpx;
+      if (pc.dof) P2.dof.uniforms.focus.value = pc.dof.focus ? pc.dof.focus(t, state, camera) : 20;
+      renderer.setRenderTarget(P2.rtA); renderer.clear(); renderer.render(scene, camera);
+      P2.quad.material = P2.ao; renderer.setRenderTarget(P2.rtB); renderer.clear(); renderer.render(P2.qs, P2.qc);
+      P2.quad.material = P2.dof; renderer.setRenderTarget(null); renderer.clear(); renderer.render(P2.qs, P2.qc);
+    }
+
     function renderFrame(t) {
       const bgc = cfg.bgAt ? cfg.bgAt(t) : brand.bg;
       g.globalAlpha = 1; g.fillStyle = grad(bgc[0], bgc[1]); g.fillRect(0, 0, W, H);
       if (cfg.update) cfg.update(t, state, { THREE, scene, camera, W, H });
-      renderer.render(scene, camera); g.drawImage(renderer.domElement, 0, 0, W, H);
+      renderScene(t); g.drawImage(renderer.domElement, 0, 0, W, H);
       const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, cfg.vignette || 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
       if (cfg.danger) { const d = clamp(cfg.danger(t)); if (d > 0) { const beat = 1 + 0.35 * Math.max(0, Math.sin(t * 7.5)); const dv = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.7); dv.addColorStop(0, 'rgba(200,0,30,0)'); dv.addColorStop(1, 'rgba(200,0,30,' + 0.5 * d * beat + ')'); g.fillStyle = dv; g.fillRect(0, 0, W, H); } }
       if (cfg.hud) cfg.hud(g, t, { W, H, text, icon: drawIcon });

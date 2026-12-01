@@ -48,6 +48,13 @@
         if (ex === 'giggle') ctx.arc(x, y + 26, 40 * es, PI * 1.2, PI * 1.8); else ctx.arc(x, y - 16, 40 * es, PI * 0.22, PI * 0.78);
         ctx.stroke(); continue;
       }
+      if (o.eye === 'button') { /* Dec 2026: clay-figure button eyes (round dark bead, stitched cross, soft rim highlight) */
+        const r = 40 * es * (ex === 'worried' ? 1.12 : 1);
+        ctx.fillStyle = '#3b2620'; ctx.beginPath(); ctx.arc(x, y + 6, r, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(120,82,66,0.9)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y + 6, r * 0.72, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(205,160,130,0.95)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - r * 0.34, y + 6 - r * 0.34); ctx.lineTo(x + r * 0.34, y + 6 + r * 0.34); ctx.moveTo(x + r * 0.34, y + 6 - r * 0.34); ctx.lineTo(x - r * 0.34, y + 6 + r * 0.34); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.ellipse(x - r * 0.45, y + 6 - r * 0.5, r * 0.2, r * 0.14, -0.6, 0, TAU); ctx.fill();
+        if (ex === 'cry') { ctx.fillStyle = 'rgba(140,210,255,0.92)'; ctx.beginPath(); ctx.ellipse(x + s * 14, y + 76, 13, 60, 0, 0, TAU); ctx.fill(); } continue; }
       if (o.eye === 'dot') { ctx.fillStyle = '#2a1617'; ctx.beginPath(); ctx.ellipse(x, y + 8, 24 * es, 30 * es, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - 8 * es, y - 4 * es, 8 * es, 0, TAU); ctx.fill();
         if (ex === 'cry') { ctx.fillStyle = 'rgba(140,210,255,0.92)'; ctx.beginPath(); ctx.ellipse(x + s * 14, y + 70, 13, 60, 0, 0, TAU); ctx.fill(); } continue; }
       ctx.fillStyle = '#2a1617'; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fill();
@@ -187,6 +194,15 @@
       const m = new T.Mesh(lockG(T), hairM), p = surf(T, L[1], L[0], 0.735), n = p.clone().normalize();
       const up = new T.Vector3(0, -1, 0).addScaledVector(n, n.y).normalize().negate().applyAxisAngle(n, L[3] || 0), xa = new T.Vector3().crossVectors(up, n);
       m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xa, up, n)); m.position.copy(p); m.scale.set((L[4] || 1.6) * L[2], (L[5] || 1.3) * L[2], 0.8 * L[2]); HG.add(m);
+    }
+    if (o.messy && !o.hood && !o.bald) { /* Dec 2026: tousled clay hair: extra chunky locks over crown, sides and back (o.messy = count, ~22) */
+      let sd = 11; const rr = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+      for (let i = 0; i < o.messy; i++) {
+        const dphi = (rr() * 2 - 1) * PI, th = 0.28 + rr() * (Math.abs(dphi) < 1.0 ? 0.6 : 0.75), k = 0.75 + rr() * 0.4;
+        const m = new T.Mesh(lockG(T), hairM), p = surf(T, th, dphi, 0.74), n = p.clone().normalize();
+        const up = new T.Vector3(0, -1, 0).addScaledVector(n, n.y).normalize().negate().applyAxisAngle(n, (rr() - 0.5) * 1.6), xa = new T.Vector3().crossVectors(up, n);
+        m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xa, up, n)); m.position.copy(p).addScaledVector(n, 0.03); m.scale.set(1.35 * k, 1.0 * k, 0.75 * k); HG.add(m);
+      }
     }
     const tuft = [];
     if (o.ahoge) { const k = o.ahoge === 'big' ? 1 : 0.7; for (const [x, rz, sz] of [[0.04, PI - 0.45, 1], [-0.1, PI + 0.35, 0.7]]) { const a = new T.Mesh(lockG(T), hairM); a.position.set(x * k, 0.7 + 0.16 * k * sz, 0.06); a.rotation.z = rz; a.scale.set(1.3 * k * sz, 1.9 * k * sz, 0.9 * k * sz); HG.add(a); tuft.push(a); } }
