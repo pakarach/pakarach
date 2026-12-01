@@ -82,7 +82,7 @@
       add(KC.plant(T), -4.4, 0, 3.8);
       [[-0.9, '#7cc95c'], [0.5, '#9bd66f']].forEach(([dz, c]) => add(KC.potSmall(T, c), room.sill.x, room.sill.y, room.sill.z + dz));
       S.cat = add(KC.cast(T, 'cat'), 3.6, 1.45, 1.7, -0.4); S.cat.scale.setScalar(1.15);
-      S.blanket = KC.box(T, 1.9, 0.7, 1.75, '#ffd5e1', 0.3, scene, 3.1, 1.95, 0.6); S.blanket.visible = false;
+      S.blanket = KC.box(T, 2.0, 0.9, 1.8, '#ffd5e1', 0.35, scene, 3.1, 2.15, 0.62); S.blanket.visible = false;
       S.moon = KC.mesh(T, new T.SphereGeometry(0.9, 24, 18), new T.MeshBasicMaterial({ color: '#fff3c4' }), -11, 7.2, room.winZ, scene); S.moon.visible = false;
       S.girl = add(KC.cast(T, 'girl'), 0.4, 0, 1.2, 0.5);
       S.phone = add(KC.phone(T), 0, 0, 0); S.phoneLight = new T.PointLight('#bfe0ff', 0, 5); scene.add(S.phoneLight);
@@ -191,7 +191,7 @@
       { const h = S.hate; h.visible = false;
         if (t < A('h1') + 3.0) { h.position.set(0.5, 3.15 + 0.06 * Math.sin(t * 3), 1.6); popL(h, t < A('h1') ? -1 : A('h1') + 2.6, A('h2') - 0.3, t < A('h1') ? 1.25 : 1.0); if (t < A('h1')) { h.visible = true; const bs = h.userData.base; h.scale.set(bs[0] * 1.25, bs[1] * 1.25, 1); } }
         if (win(t, A('h1') + 3.0, A('h2') - 0.3)) { h.position.set(0.55, 2.95, 1.7); popL(h, A('h1') + 2.6, A('h2') - 0.3, 1.35 + 0.1 * Math.sin(t * 6)); }
-        if (win(t, A('h2'), E('h2'))) { h.position.set(3.7, 3.5 + 0.05 * Math.sin(t * 2), 1.6); popL(h, A('h2') + 0.6, E('h2'), 1.1 + 0.25 * ph(t, A('h2'), E('h2'))); }
+        if (win(t, A('h2'), E('h2'))) { h.position.set(4.0, 3.3 + 0.05 * Math.sin(t * 2), 1.4); popL(h, A('h2') + 0.6, E('h2'), 0.55 + 0.15 * ph(t, A('h2'), E('h2'))); }
         if (win(t, A('h3'), E('h3'))) { h.position.set(-0.9, 3.9, 1.0); popL(h, A('h3') + 0.2, E('h3'), 0.85); } }
       // leaf gauge object
       { const on = win(t, A('h3'), A('h4') + 1.6); S.leaf.visible = on; if (on) { const k = eb(ph(t, A('h3'), A('h3') + 0.4)); S.leaf.scale.setScalar(k * 1.1); S.leaf.position.set(1.9 + 0.15 * Math.sin(t * 5), 2.3 + 0.12 * Math.sin(t * 3.1), 1.5); S.leaf.rotation.set(0.2 * Math.sin(t * 7), 0.3, 0.5 * Math.sin(t * 9)); } }
