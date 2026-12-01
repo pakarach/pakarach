@@ -1,4 +1,4 @@
-/* KC kit v1.0 (Dec 2026) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.1 (Dec 2026; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -204,4 +204,64 @@
   };
   /* camera orbit helper: KC.cam(azimuth, elevation, distance, look) -> pos */
   KC.cam = (az, el, d, lk) => [lk[0] + d * Math.sin(az) * Math.cos(el), lk[1] + d * Math.sin(el), lk[2] + d * Math.cos(az) * Math.cos(el)];
+
+  /* ---------- v1.1 (Dec 2026, "ถ้าทุกคนบนโลกตดพร้อมกัน"): table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar ---------- */
+  /* low round table, top at y = h (default 0.85) */
+  KC.table = (T, r, h, c) => { r = r || 1.4; h = h || 0.85; const g = new T.Group(); const top = cyl(T, r, r, 0.16, c || KC.pal.woodL, 0, h - 0.08, 0, g, 40); cyl(T, r * 0.92, r * 0.92, 0.05, '#fff6e8', 0, h + 0.005, 0, g, 40);
+    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + PI / 4; cyl(T, 0.09, 0.11, h - 0.16, KC.pal.wood, Math.cos(a) * r * 0.62, (h - 0.16) / 2, Math.sin(a) * r * 0.62, g, 12); } g.userData.topY = h; top.userData.top = true; return g; };
+  /* curtain hanging from its group origin (top), pleats along z; sway: g.rotation.x / pleat bend via userData.sway(a) */
+  KC.curtain = (T, c, len, w) => { len = len || 3.2; w = w || 1.2; const g = new T.Group(), m = KC.mat(T, c || '#ffd5e1'), pl = [];
+    cyl(T, 0.05, 0.05, w + 0.4, '#c98a5a', 0, 0.05, 0, g, 10).rotation.x = PI / 2;
+    for (let i = 0; i < 5; i++) { const p = new T.Group(); p.position.set(0, 0, -w / 2 + i * w / 4); g.add(p); const q = mesh(T, new T.CylinderGeometry(0.13, 0.17, len, 14), m, 0, -len / 2, 0, p); pl.push(p); }
+    /* sway(a, t, dir): pleats billow along the wall (dir +1 toward -z, -1 toward +z) with a little flutter off the wall */
+    g.userData.sway = (a, t, dir) => pl.forEach((p, i) => { p.rotation.x = (dir || 1) * a * (0.8 + 0.4 * Math.sin(t * 5 + i * 1.3)); p.rotation.z = a * 0.2 * Math.sin(t * 4 + i); }); return g; };
+  /* tv on a low cabinet, screen faces +z; userData.draw((ctx,w,h) => ...) redraws the 512x320 screen */
+  KC.tv = (T) => { const g = new T.Group(); KC.box(T, 2.6, 0.9, 1.0, KC.pal.woodD, 0.12, g, 0, 0.45, 0); KC.box(T, 0.06, 0.4, 0.9, KC.pal.woodL, 0.03, g, 0.65, 0.5, 0.5).rotation.y = PI / 2;
+    KC.box(T, 2.3, 1.5, 0.22, '#5d6a7e', 0.12, g, 0, 1.75, -0.1); cyl(T, 0.08, 0.12, 0.2, '#5d6a7e', 0, 0.98, -0.1, g, 12);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const tx = new T.CanvasTexture(cv);
+    const scr = mesh(T, new T.PlaneGeometry(2.05, 1.28), new T.MeshBasicMaterial({ map: tx }), 0, 1.75, 0.02, g); scr.userData.noCast = true;
+    g.userData.draw = (fn) => { const x = cv.getContext('2d'); fn(x, 512, 320); tx.needsUpdate = true; }; g.userData.draw((x, w, h) => { x.fillStyle = '#28324a'; x.fillRect(0, 0, w, h); }); return g; };
+  /* 2-tier cake on a plate; userData.flames = candle flame meshes (scale them up for a flare) */
+  KC.cake = (T) => { const g = new T.Group(); cyl(T, 0.75, 0.7, 0.06, '#ffffff', 0, 0.03, 0, g, 32); cyl(T, 0.55, 0.55, 0.38, '#fff3e0', 0, 0.25, 0, g, 32); cyl(T, 0.57, 0.57, 0.08, '#ff9fb2', 0, 0.42, 0, g, 32);
+    cyl(T, 0.36, 0.36, 0.3, '#fff3e0', 0, 0.6, 0, g, 28); cyl(T, 0.38, 0.38, 0.07, '#ff9fb2', 0, 0.74, 0, g, 28); sph(T, 0.07, '#ff5d73', 0, 0.8, 0.22, g);
+    const fl = [], fm = new T.MeshBasicMaterial({ color: '#ffb347' }); [[-0.16, 0], [0, -0.14], [0.16, 0]].forEach(([x, z], i) => { cyl(T, 0.03, 0.03, 0.3, KC.pal.candy[i], x, 0.93, z, g, 8); const f = mesh(T, new T.ConeGeometry(0.05, 0.14, 10), fm, x, 1.15, z, g); f.userData.noCast = true; f.userData.y0 = 1.15; fl.push(f); });
+    g.userData.flames = fl; return g; };
+  /* soft cloud puff (transparent, casts no shadow); userData.mat.opacity to fade */
+  KC.puff = (T, c, op) => { const g = new T.Group(), m = new T.MeshStandardMaterial({ color: c || '#a8e07a', roughness: 1, transparent: true, opacity: op == null ? 0.85 : op, depthWrite: false });
+    [[0, 0, 0, 0.5], [0.42, -0.08, 0.1, 0.36], [-0.4, -0.06, -0.05, 0.38], [0.12, 0.3, -0.1, 0.34], [-0.15, -0.1, 0.36, 0.3]].forEach(([x, y, z, r]) => mesh(T, new T.SphereGeometry(r, 18, 14), m, x, y, z, g)); g.userData.mat = m; return g; };
+  /* text label sprite (rounded bubble). o: { px:64, color, bg, stroke, h: world height, tail:true }. userData.set(text) redraws. */
+  KC.label = (T, text, o) => { o = Object.assign({ px: 64, color: KC.pal.orange, bg: '#fff8ec', stroke: '#f4b487', h: 0.8, w: 800, tail: false }, o || {});
+    const cv = document.createElement('canvas'), tx = new T.CanvasTexture(cv), sp = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: true, alphaTest: 0.35 }));
+    const set = (s) => { if (sp.userData.txt === s) return; sp.userData.txt = s; const x = cv.getContext('2d'); x.font = o.w + ' ' + o.px + 'px Kanit,sans-serif'; const tw = x.measureText(s).width, pad = o.px * 0.55, th = o.px * 1.5, tl = o.tail ? o.px * 0.4 : 0;
+      cv.width = Math.ceil(tw + pad * 2 + 12); cv.height = Math.ceil(th + tl + 12); const y = cv.getContext('2d'); y.font = o.w + ' ' + o.px + 'px Kanit,sans-serif';
+      if (o.bg) { y.fillStyle = o.bg; y.strokeStyle = o.stroke; y.lineWidth = 6; y.beginPath(); y.roundRect(6, 6, cv.width - 12, th, th / 2); if (o.tail) { y.moveTo(cv.width / 2 - tl, th + 4); y.lineTo(cv.width / 2, th + tl + 4); y.lineTo(cv.width / 2 + tl, th + 4); } y.fill(); y.stroke(); }
+      else { y.lineJoin = 'round'; y.lineWidth = o.px * 0.22; y.strokeStyle = '#fff6e8'; y.textAlign = 'center'; y.textBaseline = 'middle'; y.strokeText(s, cv.width / 2, 6 + th / 2); }
+      y.fillStyle = o.color; y.textAlign = 'center'; y.textBaseline = 'middle'; y.fillText(s, cv.width / 2, 6 + th / 2 + o.px * 0.04);
+      tx.needsUpdate = true; sp.scale.set(o.h * cv.width / cv.height, o.h, 1); sp.userData.base = [o.h * cv.width / cv.height, o.h]; };
+    set(text); sp.userData.set = set; sp.renderOrder = 5; return sp; };
+  /* chick-like bird (faces +z), userData.wings = [l, r] pivots (rotation.z flap) */
+  KC.bird = (T, c) => { const g = new T.Group(), bm = KC.mat(T, c || '#ffd166'), eye = KC.mat(T, '#2b2024', { roughness: 0.3 });
+    const b = sph(T, 0.42, bm, 0, 0, 0, g); b.scale.set(1, 0.92, 1.1); sph(T, 0.3, bm, 0, 0.36, 0.26, g);
+    mesh(T, new T.ConeGeometry(0.08, 0.2, 12), KC.mat(T, '#ff8a3d'), 0, 0.32, 0.6, g).rotation.x = PI / 2;
+    const w = []; for (const s of [-1, 1]) { sph(T, 0.055, eye, s * 0.13, 0.44, 0.5, g); const p = new T.Group(); p.position.set(s * 0.36, 0.05, 0); g.add(p); const m = sph(T, 0.24, bm, s * 0.2, 0, 0, p); m.scale.set(1.2, 0.3, 0.8); w.push(p); }
+    const tl = sph(T, 0.14, bm, 0, 0.08, -0.48, g); tl.scale.set(1, 0.5, 1.3); g.userData.wings = w; return g; };
+  /* flying saucer with a small green alien (button eyes); userData.arm = alien arm pivot (rotation.x -> hand to nose) */
+  KC.ufo = (T) => { const g = new T.Group(), met = KC.mat(T, '#c9d3e6', { roughness: 0.45, metalness: 0.2 });
+    const d = cyl(T, 1.6, 1.2, 0.36, met, 0, 0, 0, g, 40); mesh(T, new T.TorusGeometry(1.55, 0.12, 10, 40), KC.mat(T, '#9fb0cc'), 0, 0, 0, g).rotation.x = PI / 2; cyl(T, 0.7, 0.9, 0.18, '#9fb0cc', 0, -0.25, 0, g, 28);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; const l = sph(T, 0.1, new T.MeshBasicMaterial({ color: KC.pal.candy[i % 6] }), Math.cos(a) * 1.55, 0, Math.sin(a) * 1.55, g); l.userData.noCast = true; }
+    const al = new T.Group(); al.position.set(0, 0.2, 0); g.add(al); const sk = KC.mat(T, '#8ee08a');
+    sph(T, 0.3, sk, 0, 0.3, 0, al).scale.set(1, 1.1, 0.9); const hd = sph(T, 0.42, sk, 0, 0.95, 0, al); hd.scale.set(1.15, 1, 1);
+    const eye = KC.mat(T, '#2b2024', { roughness: 0.3 }); for (const s of [-1, 1]) { sph(T, 0.085, eye, s * 0.17, 1.0, 0.36, al); cyl(T, 0.02, 0.02, 0.4, sk, s * 0.18, 1.45, 0, al, 6).rotation.z = -s * 0.3; sph(T, 0.07, '#ff9fb2', s * 0.24, 1.66, 0, al); }
+    const arm = new T.Group(); arm.position.set(0.3, 0.45, 0.05); al.add(arm); cyl(T, 0.06, 0.06, 0.45, sk, 0, -0.2, 0, arm, 8); sph(T, 0.09, sk, 0, -0.44, 0, arm);
+    const dome = sph(T, 0.95, new T.MeshStandardMaterial({ color: '#cfe9ff', transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false }), 0, 0.15, 0, g); dome.scale.set(1, 0.95, 1);
+    g.userData.arm = arm; g.userData.alien = al; return g; };
+  /* clay planet (land blobs on ocean), radius r */
+  KC.planet = (T, r) => { r = r || 4; return sph(T, r, KC.mat(T, '#ffffff', { map: KC.tex(T, 512, 256, (x) => { x.fillStyle = '#6fb3ff'; x.fillRect(0, 0, 512, 256); let s = 11; const q = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    for (let i = 0; i < 22; i++) { x.fillStyle = i % 5 === 0 ? '#e8d39a' : '#7cc95c'; const cx = q() * 512, cy = 40 + q() * 176; for (let k = 0; k < 4; k++) { x.beginPath(); x.ellipse(cx + (q() - 0.5) * 50, cy + (q() - 0.5) * 30, 14 + q() * 26, 10 + q() * 16, q() * 3, 0, TAU); x.fill(); } }
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, 512, 14); x.fillRect(0, 242, 512, 14); }) }), 0, 0, 0); };
+  /* tiny olympic pool tile (x 1.0, z 0.55) */
+  KC.pool = (T) => { const g = new T.Group(); KC.box(T, 1.0, 0.18, 0.56, '#fff6e8', 0.06, g, 0, 0.09, 0); const w = KC.box(T, 0.86, 0.04, 0.42, KC.mat(T, '#ffffff', { map: KC.tex(T, 128, 64, (x) => { x.fillStyle = '#5fbfff'; x.fillRect(0, 0, 128, 64); x.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 1; i < 4; i++) x.fillRect(0, i * 16 - 1, 128, 2); }), roughness: 0.3 }), 0.02, g, 0, 0.17, 0); return g; };
+  /* gas jar (glass + lid + tinted gas), centred on y=0 base */
+  KC.jar = (T, c, s) => { s = s || 1; const g = new T.Group(); mesh(T, new T.CylinderGeometry(0.2 * s, 0.2 * s, 0.5 * s, 22), new T.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false }), 0, 0.25 * s, 0, g);
+    const gas = sph(T, 0.15 * s, new T.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.8, roughness: 1, depthWrite: false }), 0, 0.24 * s, 0, g); gas.scale.y = 1.4; cyl(T, 0.215 * s, 0.215 * s, 0.08 * s, '#ff9fb2', 0, 0.54 * s, 0, g, 22); g.userData.gas = gas; return g; };
 })();
