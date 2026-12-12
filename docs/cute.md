@@ -39,3 +39,5 @@ FK.softSfx() + core pop/bubble/twinkle; music `CK.musicBed(t0, t1, CK.MUSIC.CUTE
 - Objects rising past the captions: fine, but keep the lead below y ~800 px (camera look point rises with them).
 - Moving props must not pass through a face: give drift (dx/dz) away from the lead, check frames mid-float.
 - Post is heavier: shot.js still runs in ~10 s per frame batch; if Dan's preview stutters, use `KC.post(f, { ss: 1.0 })`.
+
+v1.7 (Dec 2026, khon-chok-di.js): newspaper({w,h,msg}) + userData.draw / KC.newsDraw, banknote, clover, rainCloud (userData.tick), appleTree(s,n), peg, clipboard, umbrella, bandage(ch, side).show(v). Sets: bankSet, lottoSet (no lamp: front stays clear for peg crowds); options classSet({desks:false, teacher:false, wall, floor}), streetSet({lamp:false}) (the front-right lamp post crosses faces at the tea counter), gardenSet({frontTrees:false}) (the front blossom tree hides anyone at x > 3). Six people in the garden fit only at distance ~32.

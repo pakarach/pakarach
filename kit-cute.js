@@ -1,4 +1,4 @@
-/* KC kit v1.6 (Dec 2026; v1.6 adds ticket, coin, notebook, ring + KC.phone userData.draw; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.7 (Dec 2026; v1.7 adds newspaper, banknote, clover, rainCloud, appleTree, peg, clipboard, umbrella, bandage + bankSet, lottoSet; v1.6 adds ticket, coin, notebook, ring + KC.phone userData.draw; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -693,7 +693,7 @@
     for (let i = 0; i < 5; i++) { const s = cyl(T, 0.42, 0.45, 0.08, '#b9bfc8', 0.4 + i * 0.55, 0.04, 2.6 + i * 0.4, g, 16); s.scale.z = 0.75; }
     return { g, noCast, bell, striker, lanterns, bellPos: [BX, 0.5, BZ] }; };
 
-  KC.streetSet = (T) => { const g = new T.Group(), noCast = [];
+  KC.streetSet = (T, o) => { o = o || {}; const g = new T.Group(), noCast = []; /* o: { lamp:false (no street lamp in the front-right corner) } */
     KC.box(T, 12.4, 0.8, 11.4, '#d8c6ae', 0.3, g, 0, -0.4, 0);
     const tile = KC.tex(T, 256, 256, (x) => { x.fillStyle = '#efe2cf'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(160,120,80,.25)'; x.lineWidth = 4; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 256); x.moveTo(0, i * 64); x.lineTo(256, i * 64); x.stroke(); } }, [4, 4]);
     const fl = new T.Mesh(new T.PlaneGeometry(12, 8.2), KC.mat(T, '#ffffff', { map: tile })); fl.rotation.x = -PI / 2; fl.position.set(0, 0.005, -1.4); g.add(fl); noCast.push(fl);
@@ -710,13 +710,13 @@
     const menu = put(sign(T, 'เมนู', 1.6, 1.1, '#fff8ec', '#e8743f', 54), g, 4.4, 2.8, -4.82); [['#d9a877', 3.2], ['#c9a6ff', 3.8], ['#ffb3c6', 4.4]].forEach(([c, x]) => put(KC.bubbleTea(T, c), g, x, 1.42, -3.5));
     put(KC.tree(T, 1.15), g, -5.2, 0, 1.4); put(KC.plant(T, 0.8), g, 5.4, 0, -1.2);
     const bench = new T.Group(); KC.box(T, 2.2, 0.16, 0.7, KC.pal.woodL, 0.06, bench, 0, 0.75, 0); KC.box(T, 2.2, 0.6, 0.12, KC.pal.woodL, 0.05, bench, 0, 1.15, -0.32); for (const x of [-0.9, 0.9]) KC.box(T, 0.14, 0.75, 0.6, '#9aa6b5', 0.04, bench, x, 0.37, 0); put(bench, g, -4.6, 0, -1.2, PI / 2);
-    const lamp = new T.Group(); cyl(T, 0.07, 0.09, 4.6, '#7a8aa0', 0, 2.3, 0, lamp, 10); sph(T, 0.3, KC.mat(T, '#fff1b8', { emissive: '#ffe08a', emissiveIntensity: 0.6 }), 0, 4.7, 0, lamp); put(lamp, g, 5.4, 0, 2.2);
+    const lamp = new T.Group(); cyl(T, 0.07, 0.09, 4.6, '#7a8aa0', 0, 2.3, 0, lamp, 10); sph(T, 0.3, KC.mat(T, '#fff1b8', { emissive: '#ffe08a', emissiveIntensity: 0.6 }), 0, 4.7, 0, lamp); if (o.lamp !== false) put(lamp, g, 5.4, 0, 2.2);
     return { g, noCast, shoes, stall, shoe: [-3.9, 0, -3.0], bakery: [0, 0, -1.9], tea: [3.9, 0, -2.4] }; };
 
-  KC.classSet = (T) => { const R = KC.room(T, { wall: '#d8eedd', floor: '#e3bd8c', door: false });
+  KC.classSet = (T, o) => { o = o || {}; const R = KC.room(T, { wall: o.wall || '#d8eedd', floor: o.floor || '#e3bd8c', door: false }); /* o: { wall, floor, desks:false (no school desks), teacher:false (no teacher desk) } */
     const board = KC.chalkboard(T, 6.0, 3.0); board.position.set(-0.9, 4.7, -4.84); R.g.add(board);
-    const desks = [[-2.6, -1.4], [0.8, -1.4], [-2.6, 1.4], [0.8, 1.4]]; desks.forEach(([x, z]) => put(KC.schoolDesk(T), R.g, x, 0, z));
-    const td = new T.Group(); KC.box(T, 2.4, 0.16, 1.1, KC.pal.wood, 0.06, td, 0, 1.25, 0); KC.box(T, 2.2, 1.2, 0.9, KC.pal.woodD, 0.1, td, 0, 0.6, 0); put(td, R.g, 3.3, 0, -3.4);
+    const desks = o.desks === false ? [] : [[-2.6, -1.4], [0.8, -1.4], [-2.6, 1.4], [0.8, 1.4]]; desks.forEach(([x, z]) => put(KC.schoolDesk(T), R.g, x, 0, z));
+    const td = new T.Group(); KC.box(T, 2.4, 0.16, 1.1, KC.pal.wood, 0.06, td, 0, 1.25, 0); KC.box(T, 2.2, 1.2, 0.9, KC.pal.woodD, 0.1, td, 0, 0.6, 0); if (o.teacher !== false) put(td, R.g, 3.3, 0, -3.4);
     const ck = put(KC.alarm(T, '#7aa7e8'), R.g, -5.25, 6.6, -2.6, PI / 2); ck.scale.setScalar(1.2);
     R.board = board; R.desks = desks; return R; };
 
@@ -758,12 +758,80 @@
       KC.box(T, 2.6, 0.3, 2.0, '#ffc94a', 0.1, g, 0, 0.15, -0.6); out.throne = put(KC.throne(T), g, 0, 0.3, -0.8); out.seatY = 0.3 + 1.01; }
     return out; };
 
-  KC.gardenSet = (T) => { const g = new T.Group(), noCast = [];
+  KC.gardenSet = (T, o) => { o = o || {}; const g = new T.Group(), noCast = []; /* o: { frontTrees:false (only the two back blossom trees) } */
     put(KC.skyIsle(T, 13.5, 12), g, 0, 0, 0);
-    [[-4.6, -3.6, 1.25], [3.6, -4.2, 1.1], [-5.2, 2.0, 1.0], [5.0, 0.6, 0.95]].forEach(([x, z, s]) => put(KC.blossomTree(T, s), g, x, 0, z));
+    [[-4.6, -3.6, 1.25], [3.6, -4.2, 1.1], [-5.2, 2.0, 1.0], [5.0, 0.6, 0.95]].slice(0, o.frontTrees === false ? 2 : 4).forEach(([x, z, s]) => put(KC.blossomTree(T, s), g, x, 0, z));
     for (let i = 0; i < 9; i++) { const x = -5.6 + KC.rnd() * 11.2, z = -5 + KC.rnd() * 2.2; const b = sph(T, 0.5 + KC.rnd() * 0.3, i % 2 ? '#7cc95c' : '#8fd36a', x, 0.35, z, g); b.scale.y = 0.75; }
     for (let i = 0; i < 22; i++) { const x = -5.8 + KC.rnd() * 11.6, z = -5.2 + KC.rnd() * 10.4; if (Math.hypot(x - 0.2, z - 0.6) < 2.6) continue; sph(T, 0.1, KC.pal.candy[i % 6], x, 0.08, z, g); }
     put(KC.water(T, 3.4, 2.4, '#8fd0f2'), g, 3.2, 0, 3.4); put(KC.lotus(T, 0.45), g, 3.6, 0.0, 3.6);
     const bench = new T.Group(); KC.box(T, 2.2, 0.16, 0.7, KC.pal.woodL, 0.06, bench, 0, 0.75, 0); KC.box(T, 2.2, 0.6, 0.12, KC.pal.woodL, 0.05, bench, 0, 1.15, -0.32); for (const x of [-0.9, 0.9]) KC.box(T, 0.14, 0.75, 0.6, KC.pal.woodD, 0.04, bench, x, 0.37, 0); put(bench, g, -1.4, 0, -2.6);
     return { g, noCast }; };
+})();
+
+/* ---------- v1.7 luck props + sets (Dec 2026, "คนโชคดีทำอะไรต่างจากเรา") ----------
+   KC.newspaper(o): paper sheet facing +z, centred, o:{ w:1.1, h:0.8, msg:[line,...], msgC }; userData.draw((ctx,W,H) => ...) redraws the 768x560 page; KC.newsDraw(ctx,W,H,o) = default page.
+   KC.banknote(c): generic 100 note lying flat (0.8 x 0.4). KC.clover(c): four-leaf clover facing +z (~0.9 tall). KC.rainCloud(): grey cloud + userData.tick(t) falling drops.
+   KC.appleTree(s, n): tree with n apples (userData.apples). KC.peg(c): small pawn person (0.55 tall). KC.clipboard(). KC.umbrella(c, r). KC.bandage(ch, side): white band on a chibi forearm.
+   Sets: KC.bankSet() -> { g, noCast, counter:[x,y,z] }, KC.lottoSet() -> { g, noCast, stall:[x,y,z] } */
+(function () {
+  const PI = Math.PI, TAU = PI * 2;
+  const sph = (T, r, c, x, y, z, p) => KC.mesh(T, new T.SphereGeometry(r, 20, 14), typeof c === 'string' ? KC.mat(T, c) : c, x, y, z, p);
+  const cyl = (T, r1, r2, h, c, x, y, z, p, seg) => KC.mesh(T, new T.CylinderGeometry(r1, r2, h, seg || 20), typeof c === 'string' ? KC.mat(T, c) : c, x, y, z, p);
+  const put = (o, p, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; p.add(o); return o; };
+  const sign = (T, text, w, h, bg, fg, px) => { const tx = KC.tex(T, 512, Math.round(512 * h / w), (x, W, H) => { x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = fg; x.font = '800 ' + (px || Math.round(H * 0.62)) + 'px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, W / 2, H / 2 + 4); });
+    return KC.box(T, w, h, 0.14, KC.mat(T, '#ffffff', { map: tx }), 0.05); };
+  KC.newsDraw = (x, W, H, o) => { o = o || {}; x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H); x.fillStyle = '#5a4034'; x.font = '800 ' + Math.round(H * 0.1) + 'px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.head || 'ข่าวเช้า', W / 2, H * 0.085);
+    x.fillRect(W * 0.04, H * 0.155, W * 0.92, 5);
+    const col = (cx, y0, y1, w) => { x.fillStyle = 'rgba(90,64,52,.32)'; for (let y = y0; y < y1; y += H * 0.036) x.fillRect(cx, y, w * (0.78 + 0.22 * Math.abs(Math.sin(y * 7.3 + cx))), H * 0.013); };
+    const photo = (px, py, w, h, c) => { x.fillStyle = c; x.fillRect(px, py, w, h); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(px + w * 0.3, py + h * 0.38, h * 0.17, 0, TAU); x.fill(); x.beginPath(); x.moveTo(px, py + h); x.lineTo(px + w * 0.45, py + h * 0.5); x.lineTo(px + w * 0.7, py + h * 0.78); x.lineTo(px + w * 0.85, py + h * 0.6); x.lineTo(px + w, py + h); x.fill(); };
+    if (o.msg) { photo(W * 0.05, H * 0.19, W * 0.26, H * 0.2, '#9fd3ff'); col(W * 0.35, H * 0.2, H * 0.39, W * 0.27); col(W * 0.66, H * 0.2, H * 0.39, W * 0.29);
+      x.fillStyle = o.msgBg || '#ffe08a'; x.fillRect(W * 0.04, H * 0.43, W * 0.92, H * 0.53); x.strokeStyle = '#5a4034'; x.lineWidth = 6; x.strokeRect(W * 0.04, H * 0.43, W * 0.92, H * 0.53);
+      x.fillStyle = o.msgC || '#d8432f'; const n = o.msg.length; o.msg.forEach((s, i) => { let px = Math.round(H * (n > 2 ? 0.125 : 0.17)); x.font = '800 ' + px + 'px Kanit,sans-serif'; const tw = x.measureText(s).width; if (tw > W * 0.86) { px = Math.floor(px * W * 0.86 / tw); x.font = '800 ' + px + 'px Kanit,sans-serif'; } x.fillText(s, W / 2, H * 0.43 + H * 0.53 * (i + 0.5) / n + 4); }); }
+    else { photo(W * 0.05, H * 0.2, W * 0.4, H * 0.3, '#9fd3ff'); col(W * 0.5, H * 0.2, H * 0.5, W * 0.45); photo(W * 0.56, H * 0.56, W * 0.38, H * 0.36, '#ffc4a8'); col(W * 0.05, H * 0.56, H * 0.93, W * 0.46); } };
+  KC.newspaper = (T, o) => { o = Object.assign({ w: 1.1, h: 0.8 }, o || {}); const g = new T.Group(), cv = document.createElement('canvas'); cv.width = 768; cv.height = Math.round(768 * o.h / o.w); const tx = new T.CanvasTexture(cv);
+    KC.box(T, o.w, o.h, 0.03, '#f3ead8', 0.012, g, 0, 0, -0.012); const pl = KC.mesh(T, new T.PlaneGeometry(o.w * 0.97, o.h * 0.97), new T.MeshStandardMaterial({ map: tx, roughness: 0.9 }), 0, 0, 0.006, g);
+    KC.box(T, 0.02, o.h * 0.96, 0.012, '#d8cdb8', 0.004, g, 0, 0, 0.008).visible = !o.msg;
+    g.userData.draw = (fn) => { fn(cv.getContext('2d'), cv.width, cv.height); tx.needsUpdate = true; }; g.userData.draw((x, W, H) => KC.newsDraw(x, W, H, o)); g.userData.plane = pl; return g; };
+  KC.banknote = (T, c) => { c = c || '#f2a0a0'; const g = new T.Group(), tx = KC.tex(T, 256, 128, (x, W, H) => { x.fillStyle = c; x.fillRect(0, 0, W, H); x.strokeStyle = '#fff6e8'; x.lineWidth = 8; x.strokeRect(10, 10, W - 20, H - 20); x.fillStyle = '#fff6e8'; x.beginPath(); x.arc(W * 0.28, H / 2, 30, 0, TAU); x.fill(); x.font = '800 62px Kanit,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('100', W * 0.67, H / 2 + 4); });
+    const m = KC.mesh(T, new T.PlaneGeometry(0.78, 0.38), KC.mat(T, '#ffffff', { map: tx }), 0, 0.022, 0, g); m.rotation.x = -PI / 2; KC.box(T, 0.8, 0.02, 0.4, c, 0.008, g, 0, 0.01, 0); return g; };
+  KC.clover = (T, c) => { c = c || '#5fbf4a'; const g = new T.Group(), m = KC.mat(T, c), m2 = KC.mat(T, '#4aa63a');
+    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + PI / 4, lf = new T.Group(); lf.position.set(Math.cos(a) * 0.2, 0.5 + Math.sin(a) * 0.2, 0); lf.rotation.z = a - PI / 2; g.add(lf); for (const s of [-1, 1]) { const b = sph(T, 0.15, m, s * 0.085, 0.05, 0, lf); b.scale.set(1, 1.1, 0.38); } const tip = sph(T, 0.12, m, 0, -0.07, 0, lf); tip.scale.set(1, 1, 0.38); }
+    sph(T, 0.06, m2, 0, 0.5, 0.04, g); const st = cyl(T, 0.03, 0.035, 0.42, m2, 0.05, 0.14, 0, g, 8); st.rotation.z = 0.25; return g; };
+  KC.rainCloud = (T) => { const g = new T.Group(), m = KC.mat(T, '#9aa6bd'), dm = KC.mat(T, '#6fb3ff', { roughness: 0.3 }), drops = [];
+    [[0, 0, 0, 0.42], [0.4, -0.05, 0.05, 0.32], [-0.4, -0.04, -0.02, 0.33], [0.12, 0.24, -0.05, 0.3], [-0.16, 0.18, 0.08, 0.27]].forEach(([x, y, z, r]) => { const s = sph(T, r, m, x, y, z, g); s.scale.y = 0.85; s.userData.noCast = true; });
+    for (let i = 0; i < 5; i++) { const d = sph(T, 0.05, dm, -0.42 + i * 0.21, -0.4, (i % 2) * 0.1 - 0.05, g); d.scale.y = 1.7; d.userData.noCast = true; drops.push(d); }
+    g.userData.tick = (t) => drops.forEach((d, i) => { const k = (t * 1.3 + i * 0.37) % 1; d.position.y = -0.36 - k * 0.6; d.scale.setScalar(0.4 + 0.6 * Math.sin(k * PI)); d.scale.y *= 1.7; }); g.userData.tick(0); return g; };
+  KC.appleTree = (T, s, n) => { s = s || 1; const g = KC.tree(T, s), ap = [], m = KC.mat(T, '#e8463c', { roughness: 0.5 });
+    for (let i = 0; i < (n == null ? 7 : n); i++) { const th = 0.5 + (i % 3) * 0.45, ph = i * 2.4 + 0.4, r = 0.86 * s; const a = sph(T, 0.13 * s, m, Math.sin(th) * Math.cos(ph) * r, 1.75 * s + Math.cos(th) * r * 0.9, Math.abs(Math.sin(th) * Math.sin(ph)) * r, g); ap.push(a); }
+    g.userData.apples = ap; return g; };
+  KC.peg = (T, c) => { const g = new T.Group(), m = KC.mat(T, c || '#7aa7e8'); cyl(T, 0.09, 0.15, 0.3, m, 0, 0.15, 0, g, 14); sph(T, 0.13, '#f6cfb0', 0, 0.4, 0, g); g.userData.mat = m; return g; };
+  KC.clipboard = (T) => { const g = new T.Group(); KC.box(T, 0.5, 0.68, 0.04, KC.pal.woodL, 0.02, g); KC.box(T, 0.42, 0.56, 0.02, '#fffaf0', 0.01, g, 0, -0.03, 0.025); KC.box(T, 0.2, 0.08, 0.05, '#9aa6b5', 0.02, g, 0, 0.3, 0.03);
+    for (let i = 0; i < 4; i++) KC.box(T, 0.3, 0.02, 0.006, '#c9b8a6', 0.003, g, 0, 0.12 - i * 0.1, 0.038); return g; };
+  KC.umbrella = (T, c, r) => { r = r || 1.6; const g = new T.Group(), tx = KC.tex(T, 256, 16, (x) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#fff6e8' : (c || '#7aa7e8'); x.fillRect(i * 32, 0, 32, 16); } });
+    cyl(T, 0.05, 0.05, 3.4, '#cfd6df', 0, 1.7, 0, g, 8); cyl(T, 0.3, 0.34, 0.16, '#9aa6b5', 0, 0.08, 0, g, 14); KC.mesh(T, new T.ConeGeometry(r, 0.7, 16, 1, true), KC.mat(T, '#ffffff', { map: tx, side: T.DoubleSide }), 0, 3.3, 0, g); sph(T, 0.08, '#cfd6df', 0, 3.7, 0, g); return g; };
+  KC.bandage = (T, ch, side) => { const arm = ch.userData['arm' + (side || 1)], b = cyl(T, 0.115, 0.115, 0.2, '#ffffff', 0, -0.3, 0, arm, 14); const x = KC.box(T, 0.1, 0.03, 0.03, '#e8463c', 0.01, arm, 0, -0.3, 0.115); const y = KC.box(T, 0.03, 0.1, 0.03, '#e8463c', 0.01, arm, 0, -0.3, 0.115); const g = [b, x, y]; g.forEach((m) => (m.visible = false)); return { show: (v) => g.forEach((m) => (m.visible = v)) }; };
+
+  /* bank hall: room without window, counter with 2 glass booths along the back wall, queue posts; counter front at z ~ -2.6 */
+  KC.bankSet = (T) => { const R = KC.room(T, { wall: '#dfe8f6', floor: '#e6d5bb', window: false, base: '#c9a57c' }), g = R.g;
+    KC.box(T, 7.6, 1.5, 1.3, '#7aa7e8', 0.16, g, -1.6, 0.75, -3.6); KC.box(T, 7.8, 0.16, 1.5, '#fff6e8', 0.06, g, -1.6, 1.56, -3.6);
+    for (const x of [-3.5, 0.3]) { const gl = KC.box(T, 3.2, 1.7, 0.08, KC.mat(T, '#e8f6ff', { transparent: true, opacity: 0.4, roughness: 0.1 }), 0.03, g, x, 2.5, -3.5); for (const s of [-1, 1]) KC.box(T, 0.12, 1.8, 0.14, '#fff6e8', 0.04, g, x + s * 1.62, 2.5, -3.5); KC.box(T, 3.36, 0.12, 0.14, '#fff6e8', 0.04, g, x, 3.4, -3.5); }
+    put(sign(T, 'BANK', 4.4, 1.0, '#7aa7e8', '#ffffff'), g, -1.6, 6.2, -5.0); for (let i = 0; i < 3; i++) put(KC.coin(T), g, -2.5 + i * 0.9, 7.35, -5.02).scale.setScalar(0.9);
+    const posts = [[-3.4, 0.6], [-1.2, 0.6], [1.0, 0.6]]; posts.forEach(([x, z]) => { cyl(T, 0.07, 0.07, 1.3, '#ffc94a', x, 0.65, z, g, 10); cyl(T, 0.24, 0.26, 0.1, '#ffc94a', x, 0.05, z, g, 16); sph(T, 0.12, '#ffc94a', x, 1.36, z, g); });
+    for (let i = 0; i < 2; i++) { const r = cyl(T, 0.04, 0.04, 2.2, '#e8463c', posts[i][0] + 1.1, 1.14, 0.6, g, 8); r.rotation.z = PI / 2; }
+    put(KC.plant(T, 0.9), g, 3.9, 0, -3.6); put(KC.piggy(T), g, 1.3, 1.64, -3.5, 0.4).scale.setScalar(0.8);
+    R.counter = [-1.6, 1.64, -3.6]; return R; };
+  /* lottery pavement: tiled base, pastel back wall, stall with rows of tickets, striped umbrella, ticket board, tree (no lamp: the front stays clear for crowds) */
+  KC.lottoSet = (T) => { const g = new T.Group(), noCast = [];
+    KC.box(T, 12.4, 0.8, 11.4, '#d8c6ae', 0.3, g, 0, -0.4, 0);
+    const tile = KC.tex(T, 256, 256, (x) => { x.fillStyle = '#f1e6d6'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(160,120,80,.22)'; x.lineWidth = 4; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 256); x.moveTo(0, i * 64); x.lineTo(256, i * 64); x.stroke(); } }, [4, 4]);
+    const fl = new T.Mesh(new T.PlaneGeometry(12, 11), KC.mat(T, '#ffffff', { map: tile })); fl.rotation.x = -PI / 2; fl.position.set(0, 0.005, 0); g.add(fl); noCast.push(fl);
+    const back = KC.box(T, 12, 5.2, 0.8, '#fff0c9', 0.2, g, 0, 2.6, -5.3); noCast.push(back); KC.box(T, 12.2, 0.4, 1.0, '#ffb36b', 0.12, g, 0, 5.3, -5.3);
+    put(sign(T, 'ลอตเตอรี่', 4.6, 1.0, '#e8463c', '#fff6e8'), g, -1.8, 4.1, -4.86);
+    const stall = put(KC.stall(T, '#ff9fb2'), g, -1.8, 0, -2.9); stall.scale.setScalar(1.25);
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const tk = KC.ticket(T, { num: String(100000 + ((r * 4 + i) * 137911) % 899999), c: i % 2 ? '#ffe9b8' : '#d9ecff' }); tk.scale.setScalar(0.62); tk.rotation.x = -1.1; put(tk, g, -2.85 + i * 0.7, 1.42, -3.1 + r * 0.5); }
+    put(KC.umbrella(T, '#7aa7e8', 2.0), g, 0.6, 0, -3.6);
+    const bd = new T.Group(); KC.box(T, 2.0, 2.6, 0.12, KC.pal.woodL, 0.05, bd, 0, 1.6, 0); for (let r = 0; r < 4; r++) for (let i = 0; i < 2; i++) { const tk = KC.ticket(T, { num: String(200000 + ((r * 2 + i) * 91373) % 799999), c: (r + i) % 2 ? '#ffd5e1' : '#e3f4d4' }); tk.scale.setScalar(0.85); put(tk, bd, -0.45 + i * 0.9, 2.5 - r * 0.58, 0.09); }
+    for (const x of [-0.8, 0.8]) KC.box(T, 0.1, 0.5, 0.1, KC.pal.woodD, 0.03, bd, x, 0.2, -0.1); bd.rotation.x = -0.12; put(bd, g, 3.6, 0, -3.9, -0.25);
+    put(KC.tree(T, 1.15), g, -5.2, 0, -3.6); put(KC.plant(T, 0.8), g, 5.4, 0, -1.0);
+    return { g, noCast, stall: [-1.8, 1.42, -2.9] }; };
 })();
