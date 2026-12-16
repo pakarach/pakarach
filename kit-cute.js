@@ -1,4 +1,4 @@
-/* KC kit v1.8 (Dec 2026; v1.8 adds monkey, mara, blank, reflect, chariot, bananaTree, foam, bubble, hoe, sack, potBig, cracker + deerParkSet, forestSet, riverSet, andhaSet, porchSet; v1.7 adds newspaper, banknote, clover, rainCloud, appleTree, peg, clipboard, umbrella, bandage + bankSet, lottoSet; v1.6 adds ticket, coin, notebook, ring + KC.phone userData.draw; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
+/* KC kit v1.9 (Dec 2026; v1.9: KC.seated has real crossed legs + resting hands, monks' feet show under the robe; v1.8 adds monkey, mara, blank, reflect, chariot, bananaTree, foam, bubble, hoe, sack, potBig, cracker + deerParkSet, forestSet, riverSet, andhaSet, porchSet; v1.7 adds newspaper, banknote, clover, rainCloud, appleTree, peg, clipboard, umbrella, bandage + bankSet, lottoSet; v1.6 adds ticket, coin, notebook, ring + KC.phone userData.draw; v1.5 adds skyIsle, deer, leafBunch, seated, thumbs, wheel, heart, console, beads, piggy, gift, dentChair, stone, crown; v1.4 adds monk, buddha, lotus, sala, bodhi, phone, tray, chest, basket, rock, leaf, mapScroll; v1.3 adds fan, thermo, beanie, scarf, brazier, tower, blanket + island props; v1.2 adds sink, mirror, tub, tube, toothbrush, foam, ginger, clove, mintLeaf, amla, tooth; v1.1 adds table, curtain, tv, cake, puff, label, bird, ufo, planet, pool, jar) — "RuNgee cute clay" look (skill: rungee-cute-clay-shorts): soft clay diorama rooms, button-eye cast,
    pastel palette, soft shadows, depth of field + AO + glow (core cfg.post), cream-outlined orange captions, REC progress HUD.
    Needs kit-clay (CK.chibi) and kit-fact (FK.softSfx): build with --kit fact,clay,cute. Example: example-cute.js; cast sheet: cast-cute.js. */
 (function () {
@@ -414,6 +414,7 @@
     const drop = []; ud.headSpace.traverse((m) => { const r = m.isMesh && m.geometry.parameters && m.geometry.parameters.radius; if (r === 0.2 || r === 0.752) drop.push(m); }); drop.forEach((m) => m.parent.remove(m));
     const adult = o.scale >= 1.2, legH = adult ? 0.36 : 0.12, hS = legH + 0.06;
     mesh(T, new T.CylinderGeometry(0.4, 0.5, hS, 26), rm, 0, 0.1 + hS / 2, 0, ch);
+    ch.children.slice(1, 5).forEach((m, i) => { if (i % 2) { m.position.z = 0.4; m.position.y = 0.09; } }); // bare feet visible in front of the robe hem (not cut off)
     const body = bodyOf(ch);
     if (body) { const s = new T.Mesh(new T.TorusGeometry(0.47, 0.075, 10, 44), r2); s.quaternion.setFromEuler(new T.Euler(0, PI / 2, -0.62, 'ZYX')); body.add(s);
       const f = new T.Mesh(new T.SphereGeometry(0.47, 24, 12, PI / 2 + 0.15, 1.5, 0.35, 1.45), rm); body.add(f); }
@@ -487,7 +488,20 @@
     sph(T, 0.1, lt, 0, 0.5, -0.68, g); g.userData.headY = 1.1; return g; };
   KC.leafBunch = (T, n) => { const g = new T.Group(), L = []; n = n || 5; for (let i = 0; i < n; i++) { const p = new T.Group(), l = KC.leaf(T, ['#7cc95c', '#8fd36a', '#6cbb52'][i % 3]); l.position.y = 0.75; p.add(l); p.rotation.set(0.15 * (i % 2), 0, (i - (n - 1) / 2) * 0.32); g.add(p); L.push(l); } cyl(T, 0.025, 0.025, 0.3, '#8d5531', 0, -0.05, 0, g, 6); g.userData.leaves = L; return g; };
   /* seat any chibi/monk cross-legged: legs hidden, robe lap + cushion (figure stays at y=0); thumbs: KC.thumbs(T, ch, skin) so hands read as hands */
-  KC.seated = (T, ch, o) => { o = o || {}; ch.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false)); const lap = sph(T, 0.62, o.robe || '#e8913a', 0, 0.34, 0.14, ch); lap.scale.set(1.3, 0.45, 1.05); cyl(T, 0.95, 1.0, 0.2, o.cushion || '#f3d27a', 0, 0.1, 0.05, ch, 32); ch.userData.lap = lap; return ch; };
+  KC.seated = (T, ch, o) => { /* v1.9: real crossed legs (thighs, shins, knees, bare feet) + hands resting. o: { robe, cushion, foot (skin), hands: 'lap' | 'knee' } */
+    o = o || {}; const ud = ch.userData, adult = ch.scale.x >= 1.2, col = o.robe || '#e8913a', rm = KC.mat(T, col), V3 = T.Vector3;
+    ch.children.filter((m, i) => i >= 1 && i <= 4).forEach((m) => (m.visible = false));
+    cyl(T, 1.02, 1.08, 0.2, o.cushion || '#f3d27a', 0, 0.1, 0.16, ch, 40);
+    const skin = o.foot || (ud.hand1 ? ud.hand1.material : '#f6cfb0'), lg = new T.Group(); ch.add(lg); ud.lap = lg;
+    const tube = (a, b, r1, r2) => { const d = new V3().subVectors(b, a), m = cyl(T, r2, r1, d.length(), rm, 0, 0, 0, lg, 18); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); sph(T, r2, rm, b.x, b.y, b.z, lg); return m; };
+    const dr = sph(T, 0.56, rm, 0, 0.3, 0.22, lg); dr.scale.set(1.15, 0.42, 0.95);
+    for (const s of [-1, 1]) { const up = s > 0 ? 0.1 : 0, hip = new V3(s * 0.2, 0.36, 0.06), kn = new V3(s * 0.76, 0.36, 0.42), an = new V3(-s * 0.2, 0.33 + up, 0.8 - up * 0.9);
+      tube(hip, kn, 0.2, 0.185); tube(kn, an, 0.18, 0.13);
+      const ft = sph(T, 0.135, skin, -s * 0.4, 0.32 + up, 0.76 - up * 0.9, lg); ft.scale.set(1.6, 0.8, 0.95); ft.rotation.y = s * 0.35; for (let q = 0; q < 4; q++) sph(T, 0.042, skin, -s * 0.6, 0.35 + up, 0.6 + q * 0.065 - up * 0.9, lg); }
+    /* hands: lap = one on the other in front of the belly; knee = on the knees */
+    const rest = () => { for (const s of [-1, 1]) { const a = ud['arm' + s], h = ud['hand' + s]; if (!a || !h) continue; const L = -h.position.y, t = o.hands === 'knee' ? [s * 0.66, 0.6, 0.5] : [s * 0.1, (adult ? 0.64 : 0.6) + (s > 0 ? 0.05 : 0), adult ? 0.68 : 0.64];
+      const dx = t[0] - a.position.x, dy = t[1] - a.position.y, dz = t[2] - a.position.z, d = Math.hypot(dx, dy, dz), q = d / L; a.rotation.set(Math.atan2(-dz, -dy), 0, Math.asin(dx / d)); a.scale.y = q; h.scale.y = 1.08 / q; } };
+    if (ud.tick) { const t0 = ud.tick; ud.tick = (t, p) => { t0(t, p); if (!(p && p.wave)) rest(); }; } rest(); return ch; };
   KC.thumbs = (T, ch, skin) => { for (const s of [-1, 1]) { const h = ch.userData['hand' + s]; if (!h) continue; const th = sph(T, 0.045, skin, -s * 0.085, 0.03, 0.06, h); th.scale.set(0.9, 1.3, 0.9); for (let k = 0; k < 3; k++) sph(T, 0.035, skin, -s * 0.02 + s * 0.035 * (k - 1), -0.11, 0.03, h); } return ch; };
   KC.wheel = (T, n, c) => { n = n || 12; const g = new T.Group(), gm = KC.mat(T, c || '#ffc94a', { roughness: 0.5, emissive: '#5a3a00', emissiveIntensity: 0.15 });
     mesh(T, new T.TorusGeometry(1, 0.09, 12, 64), gm, 0, 0, 0, g); mesh(T, new T.TorusGeometry(0.24, 0.07, 10, 32), gm, 0, 0, 0, g); sph(T, 0.13, gm, 0, 0, 0, g);

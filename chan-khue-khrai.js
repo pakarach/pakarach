@@ -42,17 +42,17 @@
   const CAM = [];
   const seg = (i, keys) => { const t0 = i < 0 ? 0 : swAt(i) + 0.02, t1 = i + 1 >= SW.length ? DDUR : swAt(i + 1) - 0.02; const k = keys.map((x) => x.slice()); if (k[0][0] > t0 + 0.01) k.unshift([t0].concat(k[0].slice(1))); if (k[k.length - 1][0] < t1 - 0.01) k.push([t1].concat(k[k.length - 1].slice(1))); k.forEach(([t, az, el, d, lk]) => CAM.push(C(cl(t, t0, t1), az, el, d, lk))); };
   seg(-1, [[0, 0.42, 0.33, 23.5, [-0.4, 4.1, -0.6]], [E('cover'), 0.4, 0.33, 22.8, [-0.4, 4.1, -0.6]]]);
-  seg(0, [[A('h1'), 0.48, 0.4, 31, [0.5, 2.7, -0.4]], [E('h1') - 0.3, 0.46, 0.38, 29.5, [0.5, 2.6, 0.0]], [A('h2') + 1.4, 0.42, 0.37, 24, [0.2, 2.4, 0.6]], [E('h2') - 0.2, 0.42, 0.37, 23.5, [0.2, 2.4, 0.6]],
-    [A('h3') + 1.0, 0.46, 0.39, 29.5, [0.5, 2.7, -0.2]], [E('h3') - 0.2, 0.46, 0.39, 29, [0.5, 2.7, -0.1]], [A('h4') + 1.4, 0.42, 0.37, 26, [0.0, 2.6, 0.4]], [E('h4'), 0.42, 0.37, 26, [0.0, 2.6, 0.4]]]);
+  seg(0, [[A('h1'), 0.48, 0.4, 31, [0.5, 2.7, -0.4]], [E('h1') - 0.3, 0.46, 0.38, 29.5, [0.5, 2.6, 0.0]], [A('h2') + 1.4, 0.44, 0.38, 28.5, [0.5, 2.5, 0.1]], [E('h2') - 0.2, 0.44, 0.38, 28.5, [0.5, 2.5, 0.1]],
+    [A('h3') + 1.0, 0.46, 0.39, 29.5, [0.5, 2.7, -0.2]], [E('h3') - 0.2, 0.46, 0.39, 29, [0.5, 2.7, -0.1]], [A('h4') + 1.4, 0.44, 0.38, 28.5, [0.5, 2.7, 0.1]], [E('h4'), 0.44, 0.38, 28.5, [0.5, 2.7, 0.1]]]);
   seg(1, [[A('w1'), 0.44, 0.38, 32, [-0.4, 2.9, -0.6]], [E('w1') - 0.3, 0.36, 0.35, 27.5, [-1.4, 2.5, -0.8]], [A('w2') + 1.4, 0.34, 0.33, 24.5, [-1.6, 2.4, -1.0]], [E('w2') - 0.2, 0.34, 0.33, 24, [-1.6, 2.4, -1.0]], [E('w3') - 0.5, 0.4, 0.35, 27, [-1.2, 2.6, -0.8]]]);
-  seg(2, [[A('k1'), 0.46, 0.4, 34, [0, 2.6, -0.4]], [E('k1') - 0.2, 0.44, 0.39, 32, [0, 2.5, -0.4]], [A('k2') + 1.8, 0.44, 0.38, 31, [0.4, 2.4, -0.2]], [A('k3') + 0.8, 0.4, 0.35, 25, [1.9, 2.2, 0.4]], [E('k4') - 0.2, 0.36, 0.35, 24.5, [2.0, 2.2, 0.4]], [A('k5') + 1.2, 0.42, 0.37, 28, [1.2, 2.5, 0.0]], [E('k5') - 0.5, 0.42, 0.37, 28.5, [1.1, 2.5, 0.0]]]);
+  seg(2, [[A('k1'), 0.46, 0.4, 34, [0, 2.6, -0.4]], [E('k1') - 0.2, 0.44, 0.39, 32, [0, 2.5, -0.4]], [A('k2') + 1.8, 0.42, 0.38, 32, [-0.35, 2.3, 0.2]], [A('k3') + 0.8, 0.4, 0.37, 31.5, [-0.3, 2.2, 0.3]], [E('k4') - 0.2, 0.38, 0.37, 31, [-0.3, 2.2, 0.3]], [A('k5') + 1.2, 0.4, 0.37, 31.5, [-0.35, 2.6, 0.2]], [E('k5') - 0.5, 0.4, 0.37, 32, [-0.35, 2.6, 0.2]]]);
   seg(3, [[A('m1'), 0.36, 0.28, 31, [0.2, 3.4, 0.8]], [E('m1') - 0.2, 0.32, 0.26, 30, [0.1, 3.6, 0.8]], [A('m2') + 1.4, 0.26, 0.22, 29, [0.0, 4.0, 0.8]], [E('m3'), 0.2, 0.21, 28.5, [0.0, 4.0, 0.8]], [A('m4') + 1.4, 0.28, 0.24, 29.5, [0.1, 3.6, 0.8]], [E('m4'), 0.28, 0.24, 29, [0.1, 3.6, 0.8]], [E('m5') - 0.5, 0.32, 0.26, 30, [0.1, 3.5, 0.8]]]);
   seg(4, [[A('r1'), 0.46, 0.42, 33, [-0.4, 2.3, 0.0]], [E('r1') - 0.2, 0.44, 0.41, 31, [-0.4, 2.2, 0.2]], [A('r2') + 1.4, 0.38, 0.4, 28, [0.6, 1.5, 1.2]], [E('r3') - 0.2, 0.4, 0.4, 27.5, [0.6, 1.5, 1.2]],
-    [A('r4') + 0.9, 0.44, 0.39, 31, [0.9, 2.4, -0.9]], [E('r4') - 0.2, 0.44, 0.39, 29, [1.7, 2.4, -0.9]], [A('r5') + 1.2, 0.36, 0.36, 28, [0.0, 2.6, -0.8]], [E('r5') - 0.2, 0.36, 0.36, 27.5, [0.1, 2.6, -0.8]],
-    [A('r6') + 1.2, 0.42, 0.37, 28, [1.0, 2.4, 0.0]], [E('r6') - 0.2, 0.42, 0.37, 27.5, [1.0, 2.4, 0.0]], [A('r7') + 0.8, 0.4, 0.37, 27, [-1.1, 2.7, 0.2]], [E('r7') - 0.5, 0.42, 0.38, 28, [-0.9, 2.7, 0.2]]]);
+    [A('r4') + 0.7, 0.42, 0.4, 32.5, [0.4, 2.3, -0.9]], [E('r4') - 0.2, 0.42, 0.4, 31.5, [0.4, 2.3, -0.9]], [A('r5') + 1.0, 0.36, 0.37, 30, [-0.3, 2.5, -0.8]], [E('r5') - 0.2, 0.36, 0.37, 29, [-0.3, 2.5, -0.8]],
+    [A('r6') + 1.0, 0.4, 0.37, 30.5, [0.2, 2.3, 0.0]], [E('r6') - 0.2, 0.4, 0.37, 30, [0.2, 2.3, 0.0]], [A('r7') + 0.8, 0.4, 0.37, 27, [-1.1, 2.7, 0.2]], [E('r7') - 0.5, 0.42, 0.38, 28, [-0.9, 2.7, 0.2]]]);
   seg(5, [[A('v1'), 0.46, 0.38, 32, [-1.0, 2.9, -0.6]], [E('v1') - 0.2, 0.42, 0.36, 27, [-1.8, 2.7, -0.4]], [A('v2') + 1.8, 0.44, 0.35, 26, [-1.0, 2.6, -0.4]], [E('v2') - 0.2, 0.44, 0.35, 25.5, [-0.9, 2.6, -0.4]], [A('v3') + 1.4, 0.42, 0.38, 32.5, [0.6, 2.9, 0.2]], [E('v3'), 0.4, 0.38, 32, [0.7, 2.8, 0.2]],
     [A('v4') + 1.6, 0.4, 0.37, 30.5, [0.7, 2.5, 0.4]], [E('v4') - 0.2, 0.4, 0.37, 30.5, [0.8, 2.5, 0.4]], [A('v5') + 1.4, 0.4, 0.37, 29.5, [0.6, 2.6, 0.4]], [E('v5') - 0.2, 0.4, 0.37, 29, [0.6, 2.6, 0.4]], [E('v6') - 0.5, 0.4, 0.37, 29, [0.6, 2.7, -0.2]]]);
-  seg(6, [[A('a1'), 0.44, 0.39, 32, [0.0, 2.6, -0.2]], [E('a1') - 0.2, 0.42, 0.38, 29.5, [0.1, 2.5, 0.0]], [A('a2') + 1.6, 0.4, 0.38, 32, [0.5, 2.4, 0.2]], [E('a4') - 0.2, 0.4, 0.37, 31, [0.5, 2.4, 0.2]], [A('a5') + 1.4, 0.4, 0.36, 29, [0.6, 2.4, 0.6]], [A('a5') + 2.5, 0.2, 0.26, 13.2, [0.7, 1.8, 1.6]], [A('a5') + 4.6, 0.2, 0.26, 13.2, [0.7, 1.8, 1.6]], [E('a5') - 0.6, 0.4, 0.37, 31, [0.9, 2.5, 0.2]]]);
+  seg(6, [[A('a1'), 0.44, 0.39, 32, [0.0, 2.6, -0.2]], [E('a1') - 0.2, 0.42, 0.38, 29.5, [0.1, 2.5, 0.0]], [A('a2') + 1.2, 0.4, 0.38, 34, [0.95, 2.3, 0.2]], [E('a4') - 0.2, 0.4, 0.38, 33.5, [0.95, 2.3, 0.2]], [A('a5') + 2.2, 0.4, 0.38, 34.5, [1.15, 2.3, 0.3]], [A('a5') + 2.22, 0.24, 0.26, 13.2, [0.55, 1.8, 1.6]], [A('a5') + 4.8, 0.16, 0.25, 12.4, [0.55, 1.8, 1.6]], [A('a5') + 4.82, 0.4, 0.38, 34.5, [1.15, 2.3, 0.3]], [E('a5') - 0.6, 0.4, 0.38, 34, [0.95, 2.4, 0.2]]]);
   seg(7, [[A('p1'), 0.46, 0.39, 32, [0.2, 2.8, -0.6]], [E('p1') - 0.2, 0.42, 0.37, 28, [0.0, 2.5, 0.0]], [A('p2') + 1.6, 0.4, 0.34, 24, [0.0, 2.2, 0.6]], [E('p2'), 0.4, 0.34, 23.5, [0.0, 2.2, 0.6]], [E('p3') - 0.2, 0.38, 0.34, 23, [0.0, 2.1, 0.8]], [E('p4') - 0.5, 0.44, 0.37, 28, [0.0, 2.6, 0.0]]]);
   seg(8, [[A('t1'), 0.36, 0.35, 28, [-0.7, 2.6, -0.8]], [E('t1') - 0.2, 0.34, 0.34, 27, [-0.6, 2.6, -0.8]], [A('t2') + 1.2, 0.34, 0.34, 27, [-0.6, 2.6, -0.8]], [E('t3') - 0.5, 0.4, 0.36, 29, [-0.5, 2.7, -0.6]]]);
   seg(9, [[A('e1'), 0.46, 0.38, 30, [0.5, 3.0, 0.0]], [E('e1') - 0.2, 0.44, 0.37, 29, [0.5, 3.0, 0.1]], [A('e2') + 1.0, 0.48, 0.4, 31, [0.4, 2.9, -0.2]], [DDUR, 0.5, 0.41, 32, [0.4, 2.8, -0.2]]]);
@@ -106,12 +106,12 @@
       /* ===== TEMPLE ===== */
       const tem = KC.monasterySet(T); SETS.temple = tem;
       S.lt = add(KC.thumbs(T, KC.seated(T, KC.monk(T, { old: true, scale: 1.3, extra: { glasses: true } }), { robe: '#e8913a' }), '#efc09a'), -3.0, 0.34, -1.5, 0.78, tem.g);
-      const bx = (col) => KC.seated(T, KC.cast(T, 'boy'), { robe: '#3f5590', cushion: col });
+      const bx = (col) => KC.seated(T, KC.cast(T, 'boy'), { robe: '#3f5590', cushion: col, hands: 'knee' });
       S.boyT = add(bx('#9fdcc0'), -0.45, 0.34, -0.9, -0.4, tem.g);
       /* ===== DEER PARK ===== */
-      const deer = KC.deerParkSet(T); SETS.deer = deer;
+      const deer = KC.deerParkSet(T); SETS.deer = deer; deer.deer[1].position.set(3.5, 0, 3.5); deer.deer[0].visible = false;
       S.bseat = add(KC.thumbs(T, KC.seated(T, KC.buddha(T), { robe: '#e98a2e' }), '#f2c45a'), deer.seat[0], deer.seat[1], deer.seat[2], 0, deer.g);
-      S.five = [[-2.8, -2.2], [-4.0, -0.7], [-3.4, 1.2], [-1.5, 1.9], [2.2, -3.5]].map(([x, z]) => add(KC.seated(T, KC.monk(T, { scale: 1.2 }), { robe: '#e8913a' }), x, 0, z, Math.atan2(-x, -1.9 - z) * 0.55 + (x < 0 ? 0.35 : -0.2), deer.g));
+      S.five = [[-2.5, -3.2], [-4.0, -1.9], [-3.6, 0.5], [-1.6, 1.7], [2.3, -3.5]].map(([x, z]) => add(KC.seated(T, KC.monk(T, { scale: 1.2 }), { robe: '#e8913a' }), x, 0, z, Math.atan2(-x, -1.9 - z) * 0.55 + (x < 0 ? 0.35 : -0.2), deer.g));
       /* ===== FOREST ===== */
       const fo = KC.forestSet(T); SETS.forest = fo; S.mk = add(KC.monkey(T), 0, 4, 0.9, 0, fo.g); S.mk.scale.setScalar(1.3);
       /* ===== RIVER ===== */
@@ -133,7 +133,7 @@
       S.thr = add(KC.throne(T), 0.55, 0, 0.5, 0.3, ya.g);
       /* ===== PORCH ===== */
       const po = KC.porchSet(T); SETS.porch = po;
-      S.gpa = add(KC.seated(T, KC.cast(T, 'grandpa'), { robe: '#8a6a52', cushion: '#c9b8f0' }), -1.5, 0.06, 0.7, 0.75, po.g);
+      S.gpa = add(KC.seated(T, KC.cast(T, 'grandpa'), { robe: '#8a6a52', cushion: '#c9b8f0', hands: 'knee' }), -1.5, 0.06, 0.7, 0.75, po.g);
       S.boyP = add(bx('#ffd166'), 1.5, 0.06, 1.2, -0.45, po.g);
       add(KC.tray(T), 0.1, 0.06, 2.0, 0, po.g); S.crk = hid(KC.cracker(T)); S.crkB = hid(KC.cracker(T)); S.crk.userData.big.visible = false; S.crkB.userData.small.visible = false;
       Object.values(SETS).forEach((s) => { scene.add(s.g); s.g.visible = false; });
@@ -233,7 +233,7 @@
         const back = t > A('t1') - 1, sit = back || t >= A('w1') + 2.7; S.boyT.visible = sit;
         if (!sit) { walk('boy', [4.6, 2.3], [0.4, 0.9], A('w1') - 0.4, A('w1') + 2.6, -1.2, 'worried'); holdPaper = 'boy'; S.drawPaper('?', '?'); }
         else { face(S.boyT, back ? (t < A('t2') + 0.6 ? 'worried' : 'happy') : (t < A('w2') + 1.5 ? 'worried' : 'happy'), {}); if (b === 't3') { S.boyT.userData.setExpr('giggle'); } }
-        face(S.lt, win(t, A('w2') + 0.2, A('w2') + 2.6) || b === 't3' ? 'giggle' : 'happy', {}); if (b === 't2' || b === 'w3') arm(S.lt, 1, -1.0, 0.5 + 0.12 * Math.sin(t * 3), ez(ph(t, A(b) + 0.2, A(b) + 0.7)));
+        face(S.lt, win(t, A('w2') + 0.2, A('w2') + 2.6) || b === 't3' ? 'giggle' : 'happy', {}); if (b === 't2' || b === 'w3') arm(S.lt, 1, -2.0, 0.15 + 0.08 * Math.sin(t * 3), ez(ph(t, A(b) + 0.2, A(b) + 0.7)));
         const bh = [0.45, 3.85, 0.9], lh = [-1.9, 4.55, 0.7];
         say('ask', bh, A('w1') + 3.0, E('w1') - 0.1); say('smile', lh, A('w2') + 0.5, A('w2') + 2.6);
         if (b === 't1') ['q1', 'q3', 'q2', 'q4'].forEach((q, i) => { const c = ((i + (t - A('t1')) * 0.85) % 4), k = Math.min(popK(A('t1') + 0.4 + i * 0.2, E('t1') - 0.05), cl(Math.min(c, 4 - c) * 2.6)); const l = S.lb[q]; l.visible = k > 0.03; const bs = l.userData.base; l.scale.set(bs[0] * k, bs[1] * k, 1); l.position.set(2.35, 2.15 + c * 0.62, 1.2); });
@@ -246,14 +246,14 @@
         face(S.bseat, 'happy'); arm(S.bseat, 1, -0.9, 0.35, 0.6); S.five.forEach((m, i) => face(m, b === 'k3' && t > A('k3') + 3 ? 'giggle' : 'happy'));
         let ex = 'happy', y = 0, hx = 0, ry = 0.15; const s1 = A('k3') + 2.7, z1 = A('k4') + 1.3, z2 = A('k4') + 4.2;
         if (t < A('k3')) { ry = -0.9 + 0.9 * ez(ph(t, A('k2') + 2.4, A('k2') + 3.2)); if (t < A('k2') + 2.2) ry = -0.9; }
-        if (b === 'k3') { ex = t < A('k3') + 1.9 ? 'angry' : 'sick'; if (win(t, s1 - 0.5, s1)) hx = -0.35 * ez(ph(t, s1 - 0.5, s1)); if (win(t, s1, s1 + 0.6)) { hx = 0.4 * (1 - ph(t, s1, s1 + 0.6)); y = 0.18 * Math.sin(PI * ph(t, s1, s1 + 0.3)); } puff(0, 3.5, 1.5, 2.5, s1, 0.42); puff(1, 3.9, 1.3, 2.8, s1 + 0.08, 0.32); }
+        if (b === 'k3') { ex = t < A('k3') + 1.9 ? 'angry' : 'sick'; if (win(t, s1 - 0.5, s1)) hx = -0.35 * ez(ph(t, s1 - 0.5, s1)); if (win(t, s1, s1 + 0.6)) { hx = 0.4 * (1 - ph(t, s1, s1 + 0.6)); y = 0.18 * Math.sin(PI * ph(t, s1, s1 + 0.3)); } puff(0, 2.9, 1.5, 2.7, s1, 0.42); puff(1, 3.3, 1.3, 3.0, s1 + 0.08, 0.32); }
         if (b === 'k4') { ex = t < z1 ? 'angry' : t < A('k4') + 2.9 ? 'sleepy' : t < z2 ? 'angry' : 'worried'; if (win(t, z1, A('k4') + 2.9)) hx = 0.22 * Math.sin((t - z1) * 2); }
         if (b === 'k5') ex = 'worried';
-        put('boy', 3.2, 1.2, ry, ex, { y, headX: hx }); if (ex === 'angry') Object.assign(AC.boy, { arm1: [-0.7, 0.9, 1], arm_1: [-0.7, 0.9, 1] }); if (win(t, z2, E('k4'))) Object.assign(AC.boy, { arm1: [-1.0, -0.15, 1], arm_1: [-1.0, -0.15, 1] });
+        put('boy', 2.6, 1.4, ry, ex, { y, headX: hx }); if (ex === 'angry') Object.assign(AC.boy, { arm1: [-0.7, 0.9, 1], arm_1: [-0.7, 0.9, 1] }); if (win(t, z2, E('k4'))) Object.assign(AC.boy, { arm1: [-1.0, -0.15, 1], arm_1: [-1.0, -0.15, 1] });
         say('n5', [-3.2, 4.0, 0.0], A('k1') + 1.6, E('k1') - 0.1); say('c1', 'boy', A('k3') + 0.4, s1 - 0.3, 0, 0.1); say('c1b', 'boy', s1, E('k3') - 0.1, 0.4, 0.15);
-        say('c2', 'boy', A('k4') + 0.2, z1 - 0.05, 0, 0.1); say('c2b', 'boy', z1 + 0.1, A('k4') + 2.9, 0.3, 0.1); say('c3', 'boy', A('k4') + 3.0, z2 - 0.05, 0, 0.1); say('c3b', [4.55, 1.15, 2.2], z2 + 0.1, E('k4') - 0.1);
+        say('c2', 'boy', A('k4') + 0.2, z1 - 0.05, 0, 0.1); say('c2b', 'boy', z1 + 0.1, A('k4') + 2.9, 0.3, 0.1); say('c3', 'boy', A('k4') + 3.0, z2 - 0.05, 0, 0.1); say('c3b', [3.95, 1.15, 2.4], z2 + 0.1, E('k4') - 0.1);
         S.SETS.deer.deer.forEach((d, i) => (d.rotation.z = 0.02 * Math.sin(t * 1.4 + i)));
-        if (/k3|k4|k5/.test(b)) foc(3.2, 2.4, 1.2); else foc(0.4, 2.4, -0.8);
+        if (/k3|k4|k5/.test(b)) foc(2.6, 2.4, 1.4); else foc(0.4, 2.4, -0.8);
       }
 
       /* ================= FOREST: mind ================= */
@@ -265,7 +265,7 @@
         mk.updateMatrixWorld(true);
         const aim = (s, tx, ty, k, rest) => { const a = ud['arm' + s]; v.set(tx, ty, g0[2] + 0.02); mk.worldToLocal(v); v.sub(a.position); const ang = Math.atan2(v.x, -v.y), d = Math.hypot(v.x, v.y) / 0.92; let r = ang; if (rest != null) { let df = ang - rest; while (df > PI) df -= 2 * PI; while (df < -PI) df += 2 * PI; r = rest + df * k; } a.rotation.z = r; a.scale.y = lerp(1, Math.min(1.5, d), k); };
         const gs = i % 2 ? 1 : -1; aim(gs, g0[0], g0[1], 1); const rest = -gs * 0.7; if (f < 0.4) aim(-gs, gp[0], gp[1], 1 - ez(f / 0.4), rest); else aim(-gs, g1[0], g1[1], ez(ph(f, 0.5, 1)), rest);
-        put('bst', -2.7, 1.6, 0.4, 'happy', { arm1: [-1.3, 0.5, win(t, A('m2') + 0.4, E('m2')) ? 1 : 0] });
+        put('bst', -2.5, 1.4, 0.4, 'happy', { arm1: [-1.3, 0.5, win(t, A('m2') + 0.4, E('m2')) ? 1 : 0] });
         const up = /m2|m3/.test(b); put('boy', 2.9, 1.9, up ? -0.1 : -0.15, b === 'm1' ? 'giggle' : b === 'm5' ? 'worried' : up ? 'happy' : 'worried', { headX: up ? -0.3 : 0 }); if (b === 'm1') Object.assign(AC.boy, { arm1: [-1.25, -0.35, ez(ph(t, A('m1') + 0.5, A('m1') + 1.0))] });
         say('me', 'boy', A('m1') + 1.0, E('m1') - 0.1); const mp = [mk.position.x, mk.position.y + 1.95, 1.5];
         const under = [mk.position.x, mk.position.y - 1.75, 1.5]; say('mind', under, A('m2') + 0.8, A('m2') + 5.6); ['th1', 'th2', 'th3', 'th4'].forEach((l, k) => say(l, under, A('m3') + 0.1 + k * 1.45, A('m3') + 1.5 + k * 1.45));
@@ -275,7 +275,7 @@
 
       /* ================= RIVER: five aggregates ================= */
       if (pl === 'river') {
-        const R4 = A('r4'), boyP = [-1.7, 0.5]; put('bst', -3.7, -1.2, 0.5, 'happy', { arm1: [-1.2, 0.5, /r[1-6]/.test(b) ? 0.9 : 0] });
+        const R4 = A('r4'), boyP = [-1.4, 0.8]; put('bst', -3.3, -1.8, 0.5, 'happy', { arm1: [-1.2, 0.5, /r[1-6]/.test(b) ? 0.9 : 0] });
         let ex = 'happy'; if (b === 'r4') { const u = walk('boy', boyP, [1.7, -1.0], R4 + 1.6, R4 + 3.4, 1.2, 'giggle', { ry0: 0.9 }); AC.boy.ex = t > R4 + 3.8 ? 'worried' : 'giggle'; if (t > R4 + 3.8) AC.boy.ry = 0.6; }
         else if (b === 'r5' && t < A('r5') + 1.2) walk('boy', [1.7, -1.0], [-0.9, 0.4], A('r5') - 0.1, A('r5') + 1.1, 1.0, 'happy'); else put('boy', /r5|r6/.test(b) ? -0.9 : boyP[0], /r5|r6/.test(b) ? 0.4 : boyP[1], b === 'r7' || b === 'r1' ? 0.4 : 0.85, b === 'r7' ? 'worried' : 'happy');
         /* foam */
@@ -283,15 +283,15 @@
         /* bubble + rings */
         const bt = (t - A('r3') - 0.3), per = 1.65, bi = Math.floor(bt / per), bf = bt / per - bi, bon = b === 'r3' && bt > 0 && bi < 3; S.bub.visible = bon && bf < 0.72; S.bub.position.set([1.8, 0.8, 2.6][Math.max(0, bi) % 3], 0.35 + 0.9 * eo(cl(bf / 0.72)), 3.0); S.bub.scale.setScalar(Math.max(0.01, 0.95 * eo(cl(bf / 0.6)))); S.rings.forEach((r, i) => { const u = cl((bf - 0.7 - i * 0.06) / 0.28); r.visible = bon && u > 0 && u < 1; r.position.x = S.bub.position.x; r.scale.setScalar(0.3 + 1.1 * u); r.material.opacity = 0.8 * (1 - u); });
         /* mirage */
-        const mo = eo(ph(t, R4 + 0.2, R4 + 1.0)) * (1 - ez(ph(t, R4 + 2.5, R4 + 3.6))); S.mir.visible = mo > 0.02; S.mirM.forEach((m) => (m.opacity = m.userData.o * mo * (0.85 + 0.15 * Math.sin(t * 5)))); S.heat.forEach((h, i) => h.scale.set(1.5 + 0.2 * Math.sin(t * 3 + i * 2), 0.07, 0.6)); S.mir.position.x = 3.5 + 0.06 * Math.sin(t * 6);
+        const mo = eo(ph(t, R4 + 0.2, R4 + 1.0)) * (1 - ez(ph(t, R4 + 2.5, R4 + 3.6))); S.mir.visible = mo > 0.02; S.mirM.forEach((m) => (m.opacity = m.userData.o * mo * (0.85 + 0.15 * Math.sin(t * 5)))); S.heat.forEach((h, i) => h.scale.set(1.5 + 0.2 * Math.sin(t * 3 + i * 2), 0.07, 0.6)); S.mir.position.x = 2.8 + 0.06 * Math.sin(t * 6);
         /* banana trunk: sheaths peel off one by one */
         const R5 = A('r5'), bk = eo(ph(t, R5 + 0.1, R5 + 0.6)); S.ban.visible = win(t, R5 + 0.1, E('r5') + 0.05); S.ban.scale.setScalar(Math.max(0.01, bk)); const cut = ph(t, R5 + 1.3, R5 + 1.8); S.ban.userData.crown.position.set(1.3 * ez(cut), 2.99 - 2.2 * cut * cut, -1.0 * cut); S.ban.userData.crown.rotation.z = -1.1 * cut; S.ban.userData.crown.scale.setScalar(Math.max(0.01, 1 - ez(ph(t, R5 + 1.8, R5 + 2.3))));
-        S.ban.userData.shells.forEach((s, i) => { const u = ph(t, R5 + 2.0 + i * 0.62, R5 + 2.7 + i * 0.62), d = i % 2 ? -1 : 1; s.position.set(d * 1.3 * eo(u), 0.5 * Math.sin(PI * u) , 0.5 * u); s.rotation.z = -d * 1.1 * u; s.scale.setScalar(Math.max(0.001, 1 - ez(ph(u, 0.55, 1)))); });
+        S.ban.userData.shells.forEach((s, i) => { const u = ph(t, R5 + 2.0 + i * 0.62, R5 + 2.7 + i * 0.62), d = 1; s.position.set(d * 1.3 * eo(u), 0.5 * Math.sin(PI * u) , 0.5 * u); s.rotation.z = -d * 1.1 * u; s.scale.setScalar(Math.max(0.001, 1 - ez(ph(u, 0.55, 1)))); });
         /* magician */
-        const R6 = A('r6'), mon = b === 'r6'; S.pot.visible = mon; if (mon) { put('mag', 3.5, -0.4, -0.2, t > R6 + 3.4 ? 'giggle' : 'happy', { arm1: [-1.2, 0.8 + 0.2 * Math.sin(t * 5), win(t, R6 + 0.9, R6 + 3.6) ? 1 : 0.2], arm_1: [-1.2, 0.8 + 0.2 * Math.sin(t * 5 + 1), win(t, R6 + 0.9, R6 + 3.6) ? 1 : 0.2], s: eo(ph(t, R6, R6 + 0.4)) }); S.pot.scale.setScalar(eo(ph(t, R6, R6 + 0.4)) * 1.1 + 0.01); if (t > R6 + 3.6) AC.boy.ex = 'worried'; else AC.boy.ex = 'giggle'; }
+        const R6 = A('r6'), mon = b === 'r6'; S.pot.visible = mon; if (mon) { put('mag', 3.2, -0.4, -0.2, t > R6 + 3.4 ? 'giggle' : 'happy', { arm1: [-1.2, 0.8 + 0.2 * Math.sin(t * 5), win(t, R6 + 0.9, R6 + 3.6) ? 1 : 0.2], arm_1: [-1.2, 0.8 + 0.2 * Math.sin(t * 5 + 1), win(t, R6 + 0.9, R6 + 3.6) ? 1 : 0.2], s: eo(ph(t, R6, R6 + 0.4)) }); S.pot.scale.setScalar(eo(ph(t, R6, R6 + 0.4)) * 1.1 + 0.01); if (t > R6 + 3.6) AC.boy.ex = 'worried'; else AC.boy.ex = 'giggle'; }
         S.birds.forEach((bd, i) => { const a = R6 + 1.2 + i * 0.45, z = R6 + 3.5 + i * 0.08; bd.visible = mon && win(t, a, z); if (!bd.visible) return; const u = eo(ph(t, a, a + 0.9)), an = t * 1.8 + i * 2.1; bd.position.set(1.5 + u * 0.95 * Math.cos(an), 1.1 + u * (2.5 + 0.35 * Math.sin(t * 3 + i)), 1.2 + u * 0.5 * Math.sin(an)); bd.rotation.set(0, 0.4 + 0.4 * Math.sin(an), 0); bd.scale.setScalar(0.75 * u + 0.05); bd.userData.wings.forEach((wg, k) => (wg.rotation.z = (k ? -1 : 1) * 0.6 * Math.sin(t * 18))); });
         if (mon) S.birds.forEach((bd, i) => { const z = R6 + 3.5 + i * 0.08, an = z * 1.8 + i * 2.1; puff(i, 1.5 + 0.95 * Math.cos(an), 3.6, 1.2 + 0.5 * Math.sin(an), z, 0.8); });
-        say('s1', [2.7, 3.5, 2.0], f0 + 0.9, E('r2') - 0.1); say('s2', [2.7, 4.0, 2.0], A('r3') + 0.5, E('r3') - 0.1); say('s3', [3.2, 4.1, -2.0], R4 + 0.6, E('r4') - 0.1); say('gone', 'boy', R4 + 3.9, E('r4') - 0.15, 0.2); say('s4', [1.2, 5.0, -1.4], R5 + 0.5, E('r5') - 0.1); say('core', [1.3, 1.6, -1.0], R5 + 4.6, E('r5') - 0.1); say('s5', [1.5, 5.3, 0.4], R6 + 0.5, E('r6') - 0.1); say('empty', [1.6, 1.8, 1.3], R6 + 4.1, E('r6') - 0.1);
+        say('s1', [2.7, 3.5, 2.0], f0 + 0.9, E('r2') - 0.1); say('s2', [2.7, 4.0, 2.0], A('r3') + 0.5, E('r3') - 0.1); say('s3', [2.3, 4.1, -2.0], R4 + 0.6, E('r4') - 0.1); say('gone', 'boy', R4 + 3.9, E('r4') - 0.15, 0.2); say('s4', [1.2, 5.0, -1.4], R5 + 0.5, E('r5') - 0.1); say('core', [1.3, 1.6, -1.0], R5 + 4.6, E('r5') - 0.1); say('s5', [1.5, 5.3, 0.4], R6 + 0.5, E('r6') - 0.1); say('empty', [1.6, 1.8, 1.3], R6 + 4.1, E('r6') - 0.1);
         if (b === 'r7') [['k0', -0.2, 4.3], ['k1', 0.3, 3.5], ['k2', 0.5, 2.7], ['k3', 0.3, 1.9], ['k4', 0.0, 1.1]].forEach(([l, x, y], i) => { const z = A('r7') + 2.6 + i * 0.4; say(l, [x + 0.5, y, 1.0], A('r7') + 0.2 + i * 0.22, z); });
         if (/r2|r3/.test(b)) foc(0.8, 1.6, 2.4); else if (b === 'r4') foc(2.2, 2.0, -1.4); else if (b === 'r5') foc(0.6, 2.2, -0.9); else if (b === 'r6') foc(1.6, 2.4, 0.6); else foc(-1.7, 2.4, 0.5);
       }
@@ -317,8 +317,8 @@
 
       /* ================= YARD: by action ================= */
       if (pl === 'yard') {
-        put('bst', -3.5, -1.0, 0.45, 'happy', { arm1: [-1.0, 0.45, /a2|a3|a4|a5/.test(b) ? 0.9 : 0] });
-        const a2 = A('a2'), a5 = A('a5'); walk('v1', [-0.8, 1.3], [2.7, -2.4], a2 - 0.1, a2 + 1.1, -0.35, 'happy', { ry0: 0.75 }); walk('v2', [1.9, 1.3], [4.6, -1.5], a2 - 0.1, a2 + 1.0, -0.5, 'happy', { ry0: -0.65 });
+        put('bst', -3.3, -1.0, 0.45, 'happy', { arm1: [-1.0, 0.45, /a2|a3|a4|a5/.test(b) ? 0.9 : 0] });
+        const a2 = A('a2'), a5 = A('a5'); walk('v1', [-0.8, 1.3], [2.2, -3.8], a2 - 0.1, a2 + 1.1, -0.2, 'happy', { ry0: 0.75 }); walk('v2', [1.9, 1.3], [4.4, -2.2], a2 - 0.1, a2 + 1.0, -0.45, 'happy', { ry0: -0.65 });
         if (b === 'a1') { AC.v1.ex = AC.v2.ex = 'angry'; const k = Math.sin(t * 5); Object.assign(AC.v1, { arm1: [-1.2, 0.5 + 0.2 * k, 1] }); Object.assign(AC.v2, { arm_1: [-1.2, 0.5 - 0.2 * k, 1] }); }
         else if (b === 'a5' || b === 'a4') { AC.v1.ex = AC.v2.ex = 'giggle'; }
         const on = t >= a2 + 0.9 && t < a5 + 0.2; S.soil.visible = win(t, a2 + 1.2, A('a3')); S.soil.scale.setScalar(Math.max(0.01, U.easeBack(ph(t, a2 + 1.2, a2 + 1.6)))); S.thr.visible = win(t, A('a4') + 0.1, a5 + 0.2); S.thr.scale.setScalar(Math.max(0.01, U.easeBack(ph(t, A('a4') + 0.1, A('a4') + 0.5)) * (1 - ph(t, a5, a5 + 0.2))));
@@ -329,8 +329,9 @@
         [a2 + 0.9, A('a3'), A('a4')].forEach((a, i) => puff(i, 0.6, 1.6, 2.1, a, 1.5));
         /* chariot + linchpin */
         if (b === 'a5') { const car = S.car, u = eo(ph(t, a5 + 0.1, a5 + 1.7)), go = ez(ph(t, a5 + 5.0, a5 + 7.4)); car.visible = true; car.scale.setScalar(0.95); car.position.set(lerp(-7.5, 0.0, u) + go * 3.2, 0, 1.0); const out = ez(ph(t, a5 + 2.6, a5 + 3.1)) * (1 - ez(ph(t, a5 + 3.9, a5 + 4.3))); car.userData.parts.forEach((p, i) => { p.o.scale.setScalar(1); car.userData.set(i, 0, t); }); const pn = car.userData.pin; pn.position.y += 1.0 * out; pn.position.z += 0.25 * out; pn.rotation.z = 0.5 * out; pn.scale.setScalar(1 + 0.6 * out);
-          const wb = out * (0.14 + 0.05 * Math.sin(t * 22)); car.userData.wheels[0].rotation.x = wb; car.userData.wheels[0].position.z += 0.18 * out; car.rotation.x = 0.04 * out; car.userData.roll(-(u * 7.5 + go * 3.2) / 0.95); say('pin', [0.75, 3.05, 2.6], a5 + 2.4, a5 + 5.0); spark = out > 0.5 ? 0.4 : 0; }
+          const wb = out * (0.14 + 0.05 * Math.sin(t * 22)); car.userData.wheels[0].rotation.x = wb; car.userData.wheels[0].position.z += 0.18 * out; car.rotation.x = 0.04 * out; car.userData.roll(-(u * 7.5 + go * 3.2) / 0.95); say('pin', [0.75, 3.05, 2.6], a5 + 2.3, a5 + 4.85); spark = out > 0.5 ? 0.4 : 0; }
         say('b1', 'v2', A('a1') + 0.9, A('a1') + 3.1, 0.1, 0.1); say('b2', 'v1', A('a1') + 2.9, E('a1') - 0.2, -0.1, 0.1); say('j1', 'actor', a2 + 1.5, E('a2') - 0.1); say('j2', 'actor', A('a3') + 0.4, E('a3') - 0.1); say('j3', 'actor', A('a4') + 0.4, E('a4') - 0.1, 0, 0.55);
+        if (win(t, a5 + 2.21, a5 + 4.81)) AC.bst.v = AC.v1.v = AC.v2.v = false; /* close-up insert: nobody half cut at the frame edge */
         foc(0.2, 2.0, 1.4);
       }
 
