@@ -10,7 +10,7 @@ const [html, t0, t1, st] = process.argv.slice(2), ti = process.argv.indexOf('--t
   await p.route('**/three.min.js', (r) => r.fulfill({ path: path.join(nm, 'three/build/three.min.js'), contentType: 'application/javascript' })); await p.route('https://fonts.g*/**', (r) => r.fulfill({ body: '', contentType: 'text/css' }));
   await p.goto('file://' + path.resolve(html)); await p.waitForFunction('window.__veReady===true', null, { timeout: 30000 });
   const agg = {}, N = Math.round((+t1 - +t0) / +st); let n = 0;
-  for (let i = 0; i <= N; i++) { const t = +(+t0 + i * +st).toFixed(3); const r = await p.evaluate(([t, tol]) => { window.__renderAt(t); return KD.clash(window.__kd.scene, window.__kd.camera, { tol }); }, [t, tol]); n++;
+  for (let i = 0; i <= N; i++) { const t = +(+t0 + i * +st).toFixed(3); const r = await p.evaluate(([t, tol]) => { const rr = window.__kd.renderer; if (rr && !rr.__off) { rr.__off = 1; rr.render = () => {}; } window.__renderAt(t); return KD.clash(window.__kd.scene, window.__kd.camera, { tol }); }, [t, tol]); n++;
     for (const x of r) { const k = x.a + '  ×  ' + x.b; (agg[k] = agg[k] || []).push([t, x.d]); } }
   await b.close(); const ks = Object.keys(agg);
   for (const k of ks) { const L = agg[k], m = L.reduce((a, c) => (c[1] > a[1] ? c : a)); console.log(k + '   ' + L[0][0] + '-' + L[L.length - 1][0] + ' s (' + L.length + ' samples, worst ' + m[1] + ' at ' + m[0] + ' s)'); }

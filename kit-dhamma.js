@@ -22,7 +22,7 @@
 
   /* ================= face ================= */
   const FW = 1.8, FT = 0.9, FL = 1.4, PX = 512 / FW;
-  const drawFace = (x, o, ex, blink) => { x.clearRect(0, 0, 512, 400); x.lineCap = 'round'; x.lineJoin = 'round'; const X = (a) => 256 + a * PX, Y = (th) => (th - FT) * PX, ink = o.ink || '#3a241a';
+  const drawFace = (x, o, ex, blink) => { x.clearRect(0, 0, 512, 400); if (ex === 'none') return; x.lineCap = 'round'; x.lineJoin = 'round'; const X = (a) => 256 + a * PX, Y = (th) => (th - FT) * PX, ink = o.ink || '#3a241a';
     const shut = ex === 'calm' || ex === 'pray' || blink, sad = ex === 'worried' || ex === 'sad';
     for (const s of [-1, 1]) { const ex0 = X(s * 0.34), ey = Y(1.53);
       x.strokeStyle = o.brow || ink; x.lineWidth = o.old ? 9 : 7; x.beginPath(); const bi = sad ? -10 : ex === 'angry' ? 9 : 0; x.moveTo(ex0 - s * 34, Y(1.34) + bi); x.quadraticCurveTo(ex0 + s * 4, Y(1.34) - 13, ex0 + s * 40, Y(1.34) + 5 - bi * 0.5); x.stroke();
@@ -65,7 +65,7 @@
     for (const s of [-1, 1]) { const e = add(HS, new T.SphereGeometry(0.2, 16, 12), sk, s * 0.985, o.halo ? -0.16 : -0.08, 0.0); e.scale.set(0.42, o.halo ? 1.55 : 1.05, 0.75); e.rotation.z = s * 0.08; }
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 400; const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv);
     const fm = add(HS, jaw(new T.SphereGeometry(1.006, 56, 40, PI / 2 - FW / 2, FW, FT, FL)), M('#ffffff', { map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); fm.userData.noCast = true;
-    if (!monk) { const h = HAIR[o.hairStyle] || HAIR.short, hm = M(o.hair), R = h.thin ? 1.03 : 1.06; if (h.top) { const cap = add(HS, new T.SphereGeometry(R, 48, 20, 0, TAU, 0, h.top), hm); cap.rotation.x = -0.12; }
+    if (!monk && o.hairStyle !== 'none') { const h = HAIR[o.hairStyle] || HAIR.short, hm = M(o.hair), R = h.thin ? 1.03 : 1.06; if (h.top) { const cap = add(HS, new T.SphereGeometry(R, 48, 20, 0, TAU, 0, h.top), hm); cap.rotation.x = -0.12; }
       add(HS, shell(R, PI / 2 + h.side, TAU - 2 * h.side, h.top ? 0.3 : 1.05, h.down - (h.top ? 0.3 : 1.05)), hm); if (h.top) { const rm = []; for (let i = 0; i < 48; i++) { const a = i / 48 * TAU; rm.push(V(Math.sin(a) * Math.sin(h.top) * 1.03, Math.cos(h.top) * 1.03, Math.cos(a) * Math.sin(h.top) * 1.03)); } const rt = add(HS, new T.TubeGeometry(new T.CatmullRomCurve3(rm, true), 80, 0.05, 8, true), hm); rt.rotation.x = -0.12; }
       for (const q of [-1, 1]) { const e = []; for (let i = 0; i <= 14; i++) { const th = lerp(h.top ? h.top : 1.08, h.down, i / 14), y = Math.cos(th), k = y < 0.1 ? 1 - 0.2 * Math.pow((0.1 - y) / 1.1, 1.5) : 1; e.push(V(q * Math.sin(h.side) * Math.sin(th) * 1.03 * k, y * 1.03, Math.cos(h.side) * Math.sin(th) * 1.03)); } add(HS, new T.TubeGeometry(new T.CatmullRomCurve3(e), 24, h.thin ? 0.03 : 0.05, 8), hm); if (h.thin) for (let i = 0; i < 4; i++) { const p = e[2 + i * 3], b = add(HS, new T.SphereGeometry(0.13, 12, 10), hm, p.x * 0.97, p.y, p.z * 0.97 - 0.06); b.scale.set(0.5, 1.1, 0.9); } }
       if (h.fringe) for (let i = 0; i < h.fringe; i++) { const a = -0.72 + i / (h.fringe - 1) * 1.44, l = add(HS, new T.SphereGeometry(0.2, 12, 10), hm, Math.sin(a) * 0.9, 0.52 + 0.05 * Math.sin(i * 2.1), Math.cos(a) * 0.88); l.scale.set(0.85, 1.05, 0.5); l.rotation.set(-0.35, a, 0.35 * Math.sin(i * 1.7), 'YXZ'); }
@@ -88,6 +88,7 @@
       const f = (B.foot = new T.Group()); g.add(f); const shoe = monk || o.barefoot !== false ? sk : M(o.shoes || '#5a4636'); add(f, new T.SphereGeometry(0.078, 16, 12), shoe, 0, 0, -0.01); const ft = add(f, new T.SphereGeometry(0.085, 20, 14), shoe, 0, 0.12, -0.025); ft.scale.set(0.95, 1.75, 0.62); for (let i = 0; i < 5; i++) add(f, new T.SphereGeometry(0.029 - 0.003 * i, 10, 8), shoe, -s * (0.052 - i * 0.026) * (1), 0.262 - 0.012 * i, -0.03); }
     if (skirt) { const sg = (ud.skirt = add(g, grid(96, 40, (u, v) => { const th = u * TAU, y = lerp(-1.18, 0.16, v), k = 1 - v, w = 0.012 * k * Math.sin(th * 11 + Math.sin(th * 3)), rx = lerp(0.36, 0.365, k) + 0.035 * k * k + w, rz = lerp(0.265, 0.275, k) + 0.035 * k * k + w; return [rx * Math.sin(th), y, rz * Math.cos(th)]; }, true), botM)); }
     ud.botM = botM; ud.skirted = !!skirt; ud.drapes = {}; ud.monk = monk;
+    ud.hand1 = ud.limb.L.hand; ud['hand-1'] = ud.limb.R.hand; /* same names as the chibi: 1 = screen right when the figure faces the camera */
     /* ---- expressions, breathing ---- */
     let cur = '', bl = false; const paint = () => { drawFace(cx, o, cur, bl); tex.needsUpdate = true; }; ud.setExpr = (n) => { if (n !== cur) { cur = n; paint(); } }; ud.expr = () => cur;
     const ph = (KD._n = (KD._n || 0) + 1) * 1.71; ud.P = { seat: 'stand', arms: 'hang' };
@@ -115,6 +116,7 @@
     knees: (h, seat) => seat === 'lotus' ? { R: { p: [-0.6, 0.145, 0.33], d: [-0.62, -0.22, 0.75], n: [0, -1, -0.25] }, L: { p: [0.6, 0.145, 0.33], d: [0.62, -0.22, 0.75], n: [0, -1, -0.25] } } : seat === 'kneel' ? { R: { p: [-0.21, 0.075, 0.2], d: [0.12, -0.42, 1], n: [0, -1, -0.42] }, L: { p: [0.21, 0.075, 0.2], d: [-0.12, -0.42, 1], n: [0, -1, -0.42] } } : { R: { p: [-0.2, 0.19, 0.4], d: [0, -0.02, 1], n: [0, -1, 0] }, L: { p: [0.2, 0.19, 0.4], d: [0, -0.02, 1], n: [0, -1, 0] } },
     anjali: () => ({ R: { p: [-0.036, 0.6, 0.4], d: [0, 0.95, 0.3], n: [1, 0, 0] }, L: { p: [0.036, 0.6, 0.4], d: [0, 0.95, 0.3], n: [-1, 0, 0] } }),
     teach: (h, seat) => ({ R: { p: [-0.42, 0.68, 0.4], d: [-0.05, 1, 0.08], n: [0.15, 0, 1] }, L: seat === 'stand' ? ARMS.hang().L : ARMS.lap(h, seat).L }),
+    desk: () => ({ R: { p: [-0.24, 0.31, 0.44], d: [0.35, -0.02, 0.94], n: [0, -1, 0] }, L: { p: [0.24, 0.31, 0.44], d: [-0.35, -0.02, 0.94], n: [0, -1, 0] } }),
     bowl: () => ({ R: { p: [-0.24, 0.24, 0.42], d: [0.75, 0.1, 0.6], n: [0.35, 0.9, 0] }, L: { p: [0.24, 0.24, 0.42], d: [-0.75, 0.1, 0.6], n: [-0.35, 0.9, 0] } }) };
   KD.SEAT = SEAT; KD.ARMS = ARMS;
   const ik = (a, target, l1, l2, pole) => { const d = target.clone().sub(a), D = cl(d.length(), 0.12, (l1 + l2) * 0.998); d.normalize(); const e = a.clone().addScaledVector(d, D), c = (l1 * l1 + D * D - l2 * l2) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - c * c)), p = pole.clone().addScaledVector(d, -pole.dot(d)).normalize(); return [a.clone().addScaledVector(d, c).addScaledVector(p, h), e]; };
@@ -158,6 +160,13 @@
     const c = new T.CatmullRomCurve3(pts.map((a) => V(a[0], 0, a[1]))); return { len: c.getLength(), at: (u) => { u = cl(u, 0, 1); const a = c.getPointAt(u), t = c.getTangentAt(u); return { x: a.x, z: a.z, ry: Math.atan2(t.x, t.z) }; } }; };
   /* walk a figure along a path: stride follows the distance, so feet do not skate */
   KD.walk = (ch, path, u) => { const a = path.at(u), mv = u > 0 && u < 1; ch.position.x = a.x; ch.position.z = a.z; if (mv) ch.rotation.y = a.ry; KD.pose(ch, { seat: 'stand', arms: 'hang', step: mv ? u * path.len / (0.52 * ch.scale.x) * PI : null }); };
+  /* one arm at a time, on top of the current pose. side 1 = left arm (+x), -1 = right arm; k blends 0..1. Call KD.rest(ch) first each frame. */
+  KD.rest = (ch, P) => KD.pose(ch, Object.assign({ R: null, L: null, arms2: null, mix: 0, step: null, nod: 0, bow: 0 }, P || {}));
+  KD.armP = (ch, side, q, k) => { const ud = ch.userData, S = SEAT[ud.P.seat](ud.P), n = side > 0 ? 'L' : 'R', b = ud.P[n] || ARMS[ud.P.arms](S.hip, ud.P.seat)[n]; k = k == null ? 1 : cl(k, 0, 1); return KD.pose(ch, { [n]: { p: mixV(b.p, q.p, k), d: mixV(b.d, q.d || b.d, k), n: mixV(b.n, q.n || b.n, k) } }); };
+  /* old chibi angles (rx < 0 = forward, rz = outward) as a reachable wrist target */
+  KD.armTo = (ch, side, rx, rz, k) => { const d = [side * Math.sin(rz), -Math.cos(rz) * Math.cos(rx), -Math.cos(rz) * Math.sin(rx)], up = d[1] > 0.3; return KD.armP(ch, side, { p: [side * 0.37 + d[0] * 0.8, 0.82 + d[1] * 0.8, d[2] * 0.8], d, n: up ? [0, 0, 1] : [-side * 0.8, -0.5, 0] }, k); };
+  /* wrist to a world point (tools, props on a table) */
+  KD.reach = (ch, side, w, o, k) => { ch.updateWorldMatrix(true, false); const v = ch.worldToLocal(w.clone()).applyMatrix4(ch.userData.up.matrix.clone().invert()); return KD.armP(ch, side, Object.assign({ p: [v.x, v.y, v.z] }, o || {}), k); };
   /* put a prop in a hand; it is ignored against that hand and forearm only */
   KD.hold = (ch, side, prop, off) => { const h = ch.userData.limb[side].hand; if (prop.parent !== h) h.add(prop); prop.position.set(...(off || [0, 0.12, 0.06])); prop.userData.heldBy = ch; return prop; };
 
@@ -210,5 +219,5 @@
   /* thin progress line instead of the REC pill */
   KD.line = (g, W, p) => { const x0 = 70, x1 = W - 170, y = 1512; g.save(); g.fillStyle = 'rgba(255,240,214,.34)'; g.fillRect(x0, y, x1 - x0, 5); g.fillStyle = '#e8b860'; g.fillRect(x0, y, (x1 - x0) * cl(p, 0, 1), 5); g.restore(); };
   /* VE.run with the calm captions, vignette and brand tint; keeps scene + camera for clash.js */
-  KD.run = (cfg) => { const s0 = cfg.setup, u0 = cfg.update; cfg.capStyle = cfg.capStyle || KD.CAP; cfg.vignette = cfg.vignette || KD.VIGNETTE; cfg.brand = Object.assign({}, cfg.brand, { color: '#f0d9a8' }); cfg.setup = (e) => { window.__kd = { scene: e.scene }; return s0(e); }; cfg.update = (t, S, e) => { u0(t, S, e); window.__kd.camera = e.camera; }; return VE.run(cfg); };
+  KD.run = (cfg) => { const s0 = cfg.setup, u0 = cfg.update; cfg.capStyle = cfg.capStyle || KD.CAP; cfg.vignette = cfg.vignette || KD.VIGNETTE; cfg.brand = Object.assign({}, cfg.brand, { color: '#f0d9a8' }); cfg.setup = (e) => { window.__kd = { scene: e.scene, renderer: e.renderer }; return s0(e); }; cfg.update = (t, S, e) => { u0(t, S, e); window.__kd.camera = e.camera; }; return VE.run(cfg); };
 })();

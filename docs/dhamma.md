@@ -21,3 +21,11 @@ Build: `node build.js video.js out.html --kit fact,clay,cute,dhamma`. Start from
 3. Props: `KD.prop(obj, 'name')` for everything that is handled or moves; `KD.hold(ch, 'R'|'L', prop, offset)` to hold it. On purpose in the air: `userData.fly = true`. Light effects: `userData.fx = true`.
 4. Measure: `node clash.js out.html 0.5 <DUR> 0.5` (about 2 s per sample; run long clips in ranges). Reports body part × thing, time range, floating figures / props, a hand in the own face, a face hidden from the camera. Fix until `clean`. A one-sample hidden face while someone walks past is fine.
 Limits: leg cloth is not measured (legs under it are), transparent things are skipped, contact up to 0.05 units is allowed.
+
+## Narration (free, automatic)
+Gemini TTS on the free tier through GitHub Actions; key only in the repo secret GEMINI_API_KEY. Dan's usual voice: **Daro** (library voice en-us-daro).
+1. `voice/jobs/<name>.txt`: `#! voice: Daro`, `#! style: calm, warm Thai storyteller, unhurried and gentle, natural conversational Thai, clear pause between paragraphs`, `#! parts: 2` (about 1300 characters a part), then one paragraph per beat (cover first, no `end`), blank line between, hard words spelled as they sound. Wait for Dan's OK on the script, then commit + push to main.
+2. About 2-3 min later branch `voice` holds the parts, status.json and a listen-back check (`check.issues`). Free quota is about 10 requests a day: fix the text once, not line by line. `#! redo: 2` makes a new take.
+3. `python3 voice/join.py <name>` -> vo-<name>.json; build with `--data vo=vo-<name>.json`. Beats grow to fit the voice.
+Never use this for CP work: free-tier text may be used by Google. Example clip: chan-khue-khrai-dhamma.js.
+Old cute clip to dhamma mode: keep the story code, swap the cast, use KD.rest / KD.armP / KD.reach for arms (see that file).
