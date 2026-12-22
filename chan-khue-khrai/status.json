@@ -1,0 +1,21 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "a4f5eb99ab4363da",
+   "paragraphs": 25,
+   "ok": true,
+   "bytes": 7226480
+  },
+  {
+   "file": "part2.wav",
+   "hash": "16b5376077c9f9d0",
+   "paragraphs": 21,
+   "ok": true,
+   "bytes": 6417680
+  }
+ ]
+}
