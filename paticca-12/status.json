@@ -1,0 +1,26 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "c5349a61eeaa008c",
+   "paragraphs": 20,
+   "ok": true,
+   "bytes": 4660400,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds like a very clear, natural native Thai speaker with accurate tone and pacing, 10/10.",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "ff79abc97f1c3f2e",
+   "paragraphs": 16,
+   "ok": false,
+   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 10h46m40s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+  }
+ ]
+}
