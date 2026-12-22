@@ -25,10 +25,7 @@
     ['t1', 'iris', [['t1', 0, 0.46, 0.27, 17, [-0.4, 3.3, -0.2]], ['t1', 0.45, 0.42, 0.28, 19, [-0.6, 3.6, -0.6]], ['t1', 1, 0.36, 0.3, 23, [-0.6, 3.8, -0.9]]]],
     ['t3', 'iris', [['t3', 0, 0.2, 0.4, 31, [0.8, 3.0, 0.6]], ['t3', 1, 0.36, 0.32, 23, [2.7, 3.0, 1.5]]]],
     ['q1', 'iris', [['q1', 0, 0.14, 0.38, 34, [0.2, 3.4, 0.2]], ['q1', 0.7, 0.26, 0.28, 23, [2.2, 3.1, 1.6]], ['end', 1, 0.28, 0.26, 21, [2.4, 3.1, 1.7]]]] ];
-  const FR = (id, f) => A(id) + f * (E(id) - A(id));
-  const TK = TAKES.map(([id, tr, ks], i) => ({ t0: A(id), t1: TAKES[i + 1] ? A(TAKES[i + 1][0]) : B.DUR, tr, ks: ks.map((k) => [FR(k[0], k[1]), k[2], k[3], k[4], ...k[5]]) }));
-  const camV = (t) => { const K = (TK.find((q) => t < q.t1) || TK[TK.length - 1]).ks; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], h = b[0] - a[0], u = cl((t - a[0]) / h), m = (j, k) => { if (j === 0 || j === K.length - 1) { const p = K[Math.max(0, j - 1)], n = K[Math.min(K.length - 1, j + 1)]; return 0.6 * (n[k] - p[k]) / (n[0] - p[0]); } const s0 = (K[j][k] - K[j - 1][k]) / (K[j][0] - K[j - 1][0]), s1 = (K[j + 1][k] - K[j][k]) / (K[j + 1][0] - K[j][0]); return s0 * s1 <= 0 ? 0 : 2 * s0 * s1 / (s0 + s1); };
-    return [1, 2, 3, 4, 5, 6].map((k) => { const u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * h * m(i, k) + (-2 * u3 + 3 * u2) * b[k] + (u3 - u2) * h * m(i + 1, k); }); };
+  const TKS = KD.takes(B, TAKES), FR = TKS.fr, TK = TKS.list;
   /* scene per beat: [scene, scene time at the start, labels] */
   const SC = { cover: ['cover', 0], h1: ['cover', 0], h2: ['h3', 0], h3: ['mt', 0], h4: ['mt', 0], s2: ['tk', 0], s3: ['tk', 0], s4: ['tk', 0], s5: ['tk', 0], s6: ['tk', 0], s7: ['fall', 0], t1: ['t2', -1.9, ['t0', 't1']], t3: ['s1', 0.2], q1: ['t4', 0, ['exit']], end: ['t4', 9] };
   const shotAt = (t) => { const b = beatOf(t), q = SC[b]; return { b, id: q[0], v0: q[1], t0: A(b), sp: 1, lab: q[2] || [] }; };
@@ -90,7 +87,7 @@
     },
     update(t, S, { camera }) {
       const Q = shotAt(t), id = Q.id, pl = plOf(id), C = S.C, L = VL, d = Q.v0 + (t - Q.t0) * Q.sp, on = (a, b) => ez(cl((d - a) / (b || 0.6)));
-      Object.entries(S.G).forEach(([k, g]) => (g.visible = k === pl)); { const c = camV(t), lk = [c[3], c[4], c[5]], p = KC.cam(c[0], c[1], c[2], lk); camera.position.set(p[0] + 0.05 * Math.sin(t * 0.9), p[1] + 0.04 * Math.cos(t * 0.7), p[2]); camera.lookAt(...lk); if (camera.fov !== 30) { camera.fov = 30; camera.updateProjectionMatrix(); } }
+      Object.entries(S.G).forEach(([k, g]) => (g.visible = k === pl)); TKS.cam(camera, t);
       S.L.mood(0); const dim = pl === 'alley' ? 0.84 : pl === 'call' ? 0.86 : pl === 'stage' ? 0.94 : 1; S.L.key.intensity *= dim; S.L.hemi.intensity *= dim * (pl === 'alley' ? 1.0 : 1);
       Object.values(C).forEach((c) => { c.visible = false; c.rotation.set(0, 0, 0); c.userData.fly = false; }); Object.values(S.lb).forEach((l) => (l.visible = false)); S.red.visible = S.arrow.visible = S.head.visible = S.ph.visible = false;
       const put = (n, x, z, ry, ex, P, y) => { const c = C[n]; c.visible = true; c.position.set(x, y || 0, z); c.rotation.set(0, ry || 0, 0); KD.rest(c, Object.assign({ seat: 'stand', arms: 'hang', poleL: null, poleR: null }, P || {})); c.userData.setExpr(ex || 'neutral'); return c; };
@@ -149,7 +146,7 @@
       const pill = (x, y, s, o) => { o = Object.assign({ px: 30, bg: 'rgba(244,232,208,.92)', fg: BR, w: 600 }, o || {}); g.font = o.w + ' ' + o.px + 'px Kanit,sans-serif'; const w = g.measureText(s).width + o.px * 1.3, h = o.px * 1.7; g.fillStyle = o.bg; g.beginPath(); g.roundRect(x, y - h / 2, w, h, h / 2); g.fill(); g.fillStyle = o.fg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(s, x + o.px * 0.65, y + 2); return w; };
       g.save(); if (SRC[id] && !(id === 'h4' && t >= T30)) pill(70, 1455, SRC[id], { px: 27 });
       /* the real 30 s timer over the six tips */
-      if (TIP[id] || (id === 'h4' && t >= T30)) { const left = cl(30 - (t - T30), 0, 30), n = Math.ceil(left), pu = 1 + 0.16 * Math.exp(-((t - T30) % 1) * 7) * (t > T30 ? 1 : 0), x0 = 250, w = 640, y = 1440, hot = left < 10; g.fillStyle = 'rgba(40,24,16,.78)'; g.beginPath(); g.roundRect(60, y - 78, 870, 156, 30); g.fill(); g.save(); g.translate(155, y + 4); g.scale(pu, pu); g.font = '800 116px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = hot ? '#ff8a66' : '#ffe3a1'; g.fillText(String(n), 0, 0); g.restore(); g.fillStyle = 'rgba(255,240,214,.22)'; g.beginPath(); g.roundRect(x0, y + 8, w, 34, 17); g.fill(); g.fillStyle = hot ? '#e0573a' : '#e8b860'; g.beginPath(); g.roundRect(x0, y + 8, Math.max(34, w * left / 30), 34, 17); g.fill(); g.font = '600 38px Kanit,sans-serif'; g.textAlign = 'left'; g.fillStyle = '#f3e6cf'; g.fillText('วินาทีเอาตัวรอด', x0, y - 28); g.textAlign = 'right'; if (TIP[id]) g.fillText('ข้อ ' + TIP[id] + '/6', x0 + w, y - 28); }
+      if (TIP[id] || (id === 'h4' && t >= T30)) { const left = cl(30 - (t - T30), 0, 30); KD.timer(g, { n: String(Math.ceil(left)), p: left / 30, label: 'วินาทีเอาตัวรอด', right: TIP[id] && 'ข้อ ' + TIP[id] + '/6', hot: left < 10, pulse: t > T30 ? Math.exp(-((t - T30) % 1) * 7) : 0 }); }
       if (id === 'h3') { const a = cl((t - FR('h3', 0.52)) / 0.18) * cl((E(id) - 0.4 - t) / 0.2); if (a > 0) { const k = 1 + 0.5 * Math.pow(1 - a, 2); g.globalAlpha = a; g.save(); g.translate(W / 2 - 30, 1290); g.scale(k, k); g.font = '800 210px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 30; g.strokeStyle = 'rgba(52,34,22,.92)'; g.strokeText('30 วิ', 0, 0); g.fillStyle = '#ff9a72'; g.fillText('30 วิ', 0, 0); g.restore(); g.globalAlpha = 1; } }
       g.restore();
     },
@@ -166,7 +163,7 @@
       c('t1', 0.06, 0.4, [big('ที่น่ากลัวที่สุด', RED)]); c('t1', 0.4, 0.97, [big('มีคนโทรเตือนแล้ว'), sub('ก่อนหน้าเกือบ 4 ชั่วโมง')]);
       c('t3', 0.06, 0.5, [big('อย่ารอใครมาช่วย')]); c('t3', 0.5, 0.97, [big('เดินออกมาเลย', RED), sub('เริ่มอึดอัดเมื่อไหร่')]);
       c('q1', 0.06, 0.5, [big('ใครจะไปเคาต์ดาวน์?'), sub('ปีใหม่นี้')]); c('q1', 0.5, 1, [big('ส่งคลิปนี้ให้เขาก่อน')]); return out; })(),
-    trans: TK.filter((q) => q.tr).map((q) => ({ t: q.t0 - 0.36, dur: 0.72, type: q.tr, color: '#cdb492' })),
+    trans: TKS.trans,
     audio: (() => { const a = [[0.05, 'hit'], [0.1, 'murmur']]; TK.forEach((q, i) => i && a.push([q.t0 - 0.3, 'whoosh'])); ['h2', 's2', 's3', 's4', 's5', 's6', 's7', 't1'].forEach((id) => a.push([A(id), 'hit'])); for (let t = 0.5; t < A('s2') - 0.6; t += 0.92) a.push([t, 'heart']); for (let k = 0; k < 30; k++) { const t = T30 + k; if (t < E('s7') - 0.1) { a.push([t, 'tick']); if (k >= 20) a.push([t + 0.5, 'tick']); } } a.push([E('s7') - 0.05, 'bell'], [A('t1') + 0.2, 'ring'], [FR('t3', 0.5), 'chime'], [FR('q1', 0.5), 'shimmer']); return a; })(),
     bed: [VE.voiceBed(VOICE), CK.musicBed(0.1, A('s2'), { bpm: 120, prog: ['Am', 'Am', 'F', 'E'], pat: [0, -1, 1, -1, 2, -1, 1, -1, 0, -1, 1, -1, 2, -1, 3, -1], mv: 0.034, bv: 0.045, shk: 0.01, rel: 0.2, pad: 0.012 }), CK.musicBed(A('s2'), E('s7'), { bpm: 138, prog: ['Am', 'F', 'Dm', 'E'], pat: [0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1, 2, 3, 2, 1, 2], mv: 0.034, bv: 0.055, shk: 0.016, rel: 0.16 }), CK.musicBed(A('t1'), A('t3') + 0.1, { bpm: 84, prog: ['Am', 'F', 'Am', 'E'], pat: [0, -1, -1, 1, -1, -1, 2, -1, 0, -1, -1, 1, -1, -1, 3, -1], mv: 0.035, bv: 0.03, pad: 0.016, rel: 0.6 }), CK.musicBed(A('t3') + 0.1, E('q1'), { bpm: 132, prog: ['F', 'G', 'Am', 'C'], pat: [0, -1, 2, 1, 3, -1, 2, 1, 0, -1, 2, 3, 1, 2, 3, -1], mv: 0.038, bv: 0.05, shk: 0.014, bell: true, rel: 0.25 })],
   });
