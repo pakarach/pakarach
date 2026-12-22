@@ -1,0 +1,47 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "72e72f92a6322952",
+   "paragraphs": 17,
+   "ok": true,
+   "bytes": 5473040,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The speaker is a native Thai speaker with completely natural, clear, and engaging conversational narration, 10/10.",
+    "issues": [
+     {
+      "no": 1,
+      "script": "เด็กสองคนนี้",
+      "heard": "เด็กสองคนเนี้ย"
+     },
+     {
+      "no": 4,
+      "script": "อีกฝั่งหนึ่งของมหาสมุทรแปซิฟิก",
+      "heard": "อีกฝั่งนึงของมหาสมุทรแปซิฟิก"
+     },
+     {
+      "no": 15,
+      "script": "แล้วตอนนี้ ใครมา?",
+      "heard": "แล้วตอนนี้ล่ะ ใครมา?"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "1ecf3a95f1e96405",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 5398160,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "Extremely natural and clear central Thai narration with natural rhythm and perfectly accurate tones (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
