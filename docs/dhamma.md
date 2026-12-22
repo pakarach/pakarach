@@ -31,3 +31,6 @@ Gemini TTS on the free tier through GitHub Actions; key only in the repo secret 
 3. `python3 voice/join.py <name>` -> vo-<name>.json; build with `--data vo=vo-<name>.json`. Beats grow to fit the voice.
 Never use this for CP work: free-tier text may be used by Google. Example clip: chan-khue-khrai-dhamma.js.
 Old cute clip to dhamma mode: keep the story code, swap the cast, use KD.rest / KD.armP / KD.reach for arms (see that file).
+
+## Crowds (Dec 2026, crowd-crush.js)
+`KD.bake(ch, 0.05)` turns a posed figure into one light mesh + face; `KD.crowd(parent, baked, [{x,z,ry}])` places many (50 people = ~100 draw calls); `KD.crowdAt(list, shiftFn, leads, gap)` sways them and makes room for the lead. Keep the front row clear: the lead stands in the first row or nobody sees him. New arms: guard (boxer), tight (pinned at the sides); `KD.lieLeft(ch, x, y, z)` = curled on the left side. Sets: KC.alleySet, KC.meterSet, KC.stageSet.
