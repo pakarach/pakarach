@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "24e995849570d63a",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 3485840,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai speech is completely natural, clear, and fluent, spoken with a native accent (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
