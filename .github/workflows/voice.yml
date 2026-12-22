@@ -1,0 +1,30 @@
+name: voice
+on:
+  push:
+    branches: [main]
+    paths: ["voice/jobs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  gen:
+    if: github.actor == github.repository_owner || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: voice branch
+        run: |
+          git fetch origin voice:voice 2>/dev/null && git worktree add out voice || (git worktree add --detach out && cd out && git checkout --orphan voice && git rm -rfq .)
+      - name: generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 voice/gen.py out
+      - name: push audio
+        if: always()
+        run: |
+          cd out
+          git config user.name "voice-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "voice ${{ github.sha }}" || echo nothing
+          git push origin HEAD:voice
