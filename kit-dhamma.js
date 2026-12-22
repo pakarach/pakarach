@@ -135,6 +135,10 @@
   ARMS.guard = () => ({ R: { p: [-0.19, 0.8, 0.47], d: [0.16, 0.97, 0.02], n: [0.75, 0, -0.65] }, L: { p: [0.19, 0.8, 0.47], d: [-0.16, 0.97, 0.02], n: [-0.75, 0, -0.65] } });
   ARMS.tight = () => ({ R: { p: [-0.42, -0.04, 0.1], d: [0.02, -1, 0.12], n: [1, 0, 0.15] }, L: { p: [0.42, -0.04, 0.1], d: [-0.02, -1, 0.12], n: [-1, 0, 0.15] } });
   SEAT.fetal = () => ({ hip: 0.9, R: { kn: [-0.17, 1.12, 0.62], an: [-0.15, 0.52, 0.44], to: [0, -0.5, 0.86] }, L: { kn: [0.17, 1.02, 0.66], an: [0.15, 0.44, 0.5], to: [0, -0.5, 0.86] } });
+  /* hug = sitting on the floor with the knees up, arms round the shins; phone = both hands in front of the chest with a phone between them (put the phone in userData.up) */
+  SEAT.hug = () => ({ hip: 0.2, R: { kn: [-0.15, 0.72, 0.58], an: [-0.14, 0.085, 0.84], to: [-0.08, 0, 1] }, L: { kn: [0.15, 0.72, 0.58], an: [0.14, 0.085, 0.84], to: [0.08, 0, 1] } });
+  ARMS.hug = () => ({ R: { p: [-0.2, 0.26, 0.74], d: [0.98, -0.1, 0.12], n: [0.1, 0, -1] }, L: { p: [0.2, 0.2, 0.75], d: [-0.98, -0.1, 0.12], n: [-0.1, 0, -1] } });
+  ARMS.phone = () => ({ R: { p: [-0.15, 0.4, 0.47], d: [0.1, 0.9, 0.35], n: [1, 0, 0.1] }, L: { p: [0.15, 0.4, 0.47], d: [-0.1, 0.9, 0.35], n: [-1, 0, 0.1] } });
   /* getting up on screen: P.rise 0 = crouched on the floor, 1 = standing (no jump between seats) */
   SEAT.rise = (P) => { const k = P.rise || 0; return { hip: lerp(0.5, 1.5, k), z: lerp(-0.12, 0, k), R: { an: [-0.16, 0.085, 0], to: [-0.12, 0, 1] }, L: { an: [0.16, 0.085, 0.04], to: [0.12, 0, 1] } }; };
   KD.lieLeft = (ch, x, y, z, ry) => { KD.pose(ch, { seat: 'fetal', arms: 'guard', bow: 0.38 }); ch.rotation.set(0, ry || 0, -PI / 2); ch.position.set(x, y + 0.5 * ch.scale.x, z); return ch; };
@@ -171,7 +175,7 @@
 
   /* ================= planning: no clipping before anything moves ================= */
   /* footprint radius of a figure for its seat */
-  KD.foot = (ch) => ch.scale.x * ({ stand: 0.6, lotus: 1.06, side: 1.05, kneel: 0.8, chair: 0.85 }[ch.userData.P.seat] || 0.8);
+  KD.foot = (ch) => ch.scale.x * ({ stand: 0.6, lotus: 1.06, side: 1.05, kneel: 0.8, chair: 0.85, hug: 0.95 }[ch.userData.P.seat] || 0.8);
   /* KD.place([{x,z,r,fix}], gap): pushes overlapping circles apart (fixed ones stay); returns the same list */
   KD.place = (L, gap) => { gap = gap == null ? 0.12 : gap; for (let n = 0; n < 200; n++) { let mv = 0; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; let dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1e-3; const q = a.r + b.r + gap - d; if (q <= 1e-3 || (a.fix && b.fix)) continue; dx /= d; dz /= d; const wa = a.fix ? 0 : b.fix ? 1 : 0.5; a.x -= dx * q * wa; a.z -= dz * q * wa; b.x += dx * q * (1 - wa); b.z += dz * q * (1 - wa); mv = 1; } if (!mv) break; } return L; };
   /* KD.path([x,z],[x,z], blockers [{x,z,r}], myR): smooth curve round every blocker; .at(u) -> { x, z, ry }, .len */
