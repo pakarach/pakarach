@@ -1254,6 +1254,8 @@
     [[-4.6, -2.0, 0.95], [-3.2, -2.2, 0.7], [1.6, -2.1, 0.7]].forEach(([x, z, s]) => put(KC.plant(T, s), g, x, 0, z)); for (const [x, c] of [[-0.95, '#4f7488'], [-0.6, '#4f7488'], [0.05, '#a5613a'], [0.38, '#a5613a']]) { const s = put(KC.sneaker(T, c), g, x, 0.27, -3.15, PI); s.scale.setScalar(0.62); }
     for (let i = 0; i < 3; i++) for (let k = 0; k < 3 - i; k++) { const l = cyl(T, 0.24, 0.24, 1.7, i % 2 ? '#9a7050' : '#8a6248', -6.3 + k * 0.5 + i * 0.25, 0.24 + i * 0.42, 0.2, g, 14); l.rotation.x = PI / 2; } [[-6.9, -3.0, 1.35], [7.0, -3.4, 1.4]].forEach(([x, z, s]) => put(KC.tree(T, s), g, x, 0, z)); [[-7.0, 3.6], [7.1, 3.9], [-5.8, 2.6]].forEach(([x, z]) => put(KC.tuft(T, 0.8, ['#7d9a50', '#9dbb68']), g, x, 0, z));
     const b = new T.Group(); KC.box(T, 2.5, 0.16, 0.95, '#9a7050', 0.05, b, 0, 0.68, 0); for (const x of [-1.05, 1.05]) KC.box(T, 0.18, 0.62, 0.8, '#7b563e', 0.05, b, x, 0.31, 0); put(b, g, 4.9, -0.1, -0.9, -0.2); return { g, noCast, bench: [4.9, 0.66, -0.9, -0.2] }; };
+})();
+
 /* ---------- v1.14 (Dec 2026, paticca-12.js): dominoes, tangled thread, reed sheaves + sets sixHouseSet, kuruSet, theatreSet, schoolSet ----------
    KC.domino(T, { n, name, c, s }): stands on y = 0, number on the +z face, tips toward -z (away from the number, so the number stays readable after the fall): userData.tip(rad)
    KC.dominoRow(T, { items:[{n,name}], from:[x,z], dir:[dx,dz], s }): row.userData.play(t, [start time per item], dur) -> number of fallen ones. Each slab stops on the next one (2D solver, no overlap);
