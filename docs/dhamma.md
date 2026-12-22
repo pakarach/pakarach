@@ -1,6 +1,8 @@
-# Dhamma mode (kit-dhamma KD v1.0, Dec 2026)
-Dan's choice (23 Dec 2026): the cute look is too cute for dhamma clips. Same clay dioramas, calmer tone, adult proportions. What-if / everyday clips keep the cute look.
-Build: `node build.js video.js out.html --kit fact,clay,cute,dhamma`. Start from `example-dhamma.js`.
+# Calm look (kit-dhamma KD, Dec 2026) — the standard look of the clay clips
+Dan's choice (23 Dec 2026): this look for every clay clip, dhamma or not ("looks real"); the cute look is retired. docs/cute.md now only documents the shared sets and props (KC.*), not the look or the cast.
+Build: `node build.js video.js out.html --kit fact,clay,cute,dhamma --data vo=vo-<name>.json`. Start from `example-dhamma.js` (short) or `chan-khue-khrai-dhamma.js` (full clip with narration).
+Fixed cast: `KD.cast(T, id)` with phum, girl, pal, dad, mom, teacher, grandpa, grandma, luangta.
+Clips that are not dhamma: mood 0 (lighter) all the way through, darker or warmer only when the story turns; music may be livelier (HOPE, WARM), still no pops or boings.
 
 ## Tone
 - `KD.run(cfg)` instead of `VE.run(cfg)`: gold captions with a thin dark outline, warm vignette, cream brand. Caption colours KD.pal.gold (600) + KD.pal.cream (400).

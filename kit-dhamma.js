@@ -99,6 +99,19 @@
   /* the Buddha: a person in a robe (not a gold statue), bald, larger, eyes lowered, halo ring behind the head */
   KD.buddha = (T_, o) => KD.monk(T, Object.assign({ skin: KD.pal.buddha, halo: true, scale: 1.3, expr: 'calm', brow: '#7a5636' }, o || {}));
 
+  /* fixed cast, same looks in every clip: KD.cast(T, id, extra). phum = the boy lead (ภูมิ), luangta = หลวงตา */
+  KD.CAST = {
+    phum: { child: true, scale: 0.8, hairStyle: 'boy', hair: '#5a3a26', top: '#b9cbd0', bottom: '#56607a', nm: 'ภูมิ' },
+    girl: { child: true, scale: 0.78, hairStyle: 'long', hair: '#3b2a22', lashes: true, top: '#e6cfc0', bottom: '#56607a', nm: 'เพื่อนหญิง' },
+    pal: { child: true, scale: 0.8, hairStyle: 'short', hair: '#2f2a26', glasses: true, top: '#d9c48e', bottom: '#5f6480', nm: 'เพื่อนชาย' },
+    dad: { hairStyle: 'short', top: '#8fa39a', bottom: '#5d5446', nm: 'พ่อ' },
+    mom: { hairStyle: 'bun', lashes: true, top: '#f0e4cc', bottom: '#8a6a52', skirt: true, sleeve: 'long', nm: 'แม่' },
+    teacher: { hairStyle: 'bun', hair: '#3b2a22', lashes: true, top: '#c98f86', bottom: '#5f5a72', skirt: true, sleeve: 'long', nm: 'ครู' },
+    grandpa: { hairStyle: 'old', hair: '#cfc8bd', brow: '#cfc8bd', old: true, glasses: true, top: '#e6dcc6', bottom: '#7a6650', nm: 'ปู่' },
+    grandma: { hairStyle: 'bun', hair: '#d6d0c6', brow: '#bdb5a8', old: true, top: '#d8c3b0', bottom: '#7c5f58', skirt: true, sleeve: 'long', nm: 'ย่า' },
+    luangta: { robe: KD.pal.robe, robe2: KD.pal.robe2, brow: '#b9aea0', old: true, glasses: true, scale: 1.08, nm: 'หลวงตา' } };
+  KD.cast = (T_, id, x) => { const o = Object.assign({}, KD.CAST[id], x || {}), c = KD.person(T, o); c.userData.nm = o.nm; return c; };
+
   /* ================= poses ================= hips/knees/ankles are chosen so knees, feet and seat rest on y = 0; IK keeps the bone lengths exact */
   const SEAT = {
     stand: (P) => { const st = P.step || 0, a = 0.26 * Math.sin(st), l1 = 0.09 * Math.max(0, Math.cos(st)), l2 = 0.09 * Math.max(0, -Math.cos(st)), w = P.step == null ? 0 : 1; return { hip: 1.5 - 0.035 * w, R: { an: [-0.15, 0.085 + l1 * w, a * w - 0.02], to: [-0.12, 0, 1] }, L: { an: [0.15, 0.085 + l2 * w, -a * w - 0.02], to: [0.12, 0, 1] }, pole: [0, 0, 1] }; },
