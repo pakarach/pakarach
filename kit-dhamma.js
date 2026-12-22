@@ -135,6 +135,8 @@
   ARMS.guard = () => ({ R: { p: [-0.19, 0.8, 0.47], d: [0.16, 0.97, 0.02], n: [0.75, 0, -0.65] }, L: { p: [0.19, 0.8, 0.47], d: [-0.16, 0.97, 0.02], n: [-0.75, 0, -0.65] } });
   ARMS.tight = () => ({ R: { p: [-0.42, -0.04, 0.1], d: [0.02, -1, 0.12], n: [1, 0, 0.15] }, L: { p: [0.42, -0.04, 0.1], d: [-0.02, -1, 0.12], n: [-1, 0, 0.15] } });
   SEAT.fetal = () => ({ hip: 0.9, R: { kn: [-0.17, 1.12, 0.62], an: [-0.15, 0.52, 0.44], to: [0, -0.5, 0.86] }, L: { kn: [0.17, 1.02, 0.66], an: [0.15, 0.44, 0.5], to: [0, -0.5, 0.86] } });
+  /* getting up on screen: P.rise 0 = crouched on the floor, 1 = standing (no jump between seats) */
+  SEAT.rise = (P) => { const k = P.rise || 0; return { hip: lerp(0.5, 1.5, k), z: lerp(-0.12, 0, k), R: { an: [-0.16, 0.085, 0], to: [-0.12, 0, 1] }, L: { an: [0.16, 0.085, 0.04], to: [0.12, 0, 1] } }; };
   KD.lieLeft = (ch, x, y, z, ry) => { KD.pose(ch, { seat: 'fetal', arms: 'guard', bow: 0.38 }); ch.rotation.set(0, ry || 0, -PI / 2); ch.position.set(x, y + 0.5 * ch.scale.x, z); return ch; };
   KD.SEAT = SEAT; KD.ARMS = ARMS;
   const ik = (a, target, l1, l2, pole) => { const d = target.clone().sub(a), D = cl(d.length(), 0.12, (l1 + l2) * 0.998); d.normalize(); const e = a.clone().addScaledVector(d, D), c = (l1 * l1 + D * D - l2 * l2) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - c * c)), p = pole.clone().addScaledVector(d, -pole.dot(d)).normalize(); return [a.clone().addScaledVector(d, c).addScaledVector(p, h), e]; };
