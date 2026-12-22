@@ -3,10 +3,11 @@
   "private": true,
   "description": "Shared engine for Dan's shorts channels (RuNgee fact channel, family-health page, carousel, photo ads)",
   "dependencies": {
-    "three": "0.128.0",
-    "@fontsource/kanit": "^5.0.0",
     "@fontsource/ibm-plex-sans-thai": "^5.0.0",
-    "world-atlas": "^2.0.2",
-    "topojson-client": "^3.1.0"
+    "@fontsource/kanit": "^5.0.0",
+    "playwright-core": "^1.66.1",
+    "three": "0.128.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }
