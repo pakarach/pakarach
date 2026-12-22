@@ -45,6 +45,17 @@ def audio_of(r):
             for v in o: walk(v)
     walk(r); return base64.b64decode(found[-1]) if found else None
 
+def listen(wav, paras):
+    """hear the result back: what was really said, paragraph by paragraph (separate free quota)"""
+    ask = 'This is Thai narration of the script below. Listen carefully and list ONLY paragraphs where the audio differs from the script or a word is pronounced wrongly (wrong tone, foreign accent that changes the word, skipped or added words). The script uses phonetic spelling on purpose. Answer JSON: {"accent": "one sentence on how natural the Thai sounds, 1-10", "issues": [{"no": n, "script": "...", "heard": "..."}]}\n\n' + '\n'.join(f'{i + 1}. {p}' for i, p in enumerate(paras))
+    for m in ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'):
+        code, r = call(f'models/{m}:generateContent', {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': base64.b64encode(wav).decode()}}, {'text': ask}]}], 'generationConfig': {'responseMimeType': 'application/json'}})
+        if code == 200:
+            try: return {'model': m, **json.loads(''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts']))}
+            except Exception as e: err = str(e)
+        else: err = f'{code} {str(r)[:200]}'
+    return {'error': err}
+
 def run(job):
     head, body = {}, []
     for ln in job.read_text(encoding='utf8').splitlines():
@@ -60,13 +71,15 @@ def run(job):
         if acc >= tot * (len(parts) + 1) / n and len(parts) < n - 1: parts.append(cur); cur = []
     parts.append(cur)
     want = [hashlib.sha1(json.dumps([p, name, head.get('style'), model, head.get('redo')], ensure_ascii=False).encode()).hexdigest()[:16] for p in parts]
-    if [x.get('hash') for x in old.get('parts', [])] == want and all(x.get('ok') for x in old['parts']): print(job.stem, 'cached'); return True
+    if [x.get('hash') for x in old.get('parts', [])] == want and all(x.get('ok') and x.get('check') for x in old['parts']): print(job.stem, 'cached'); return True
     vid, hits = find_voice(name); (OUT / 'voices.json').write_text(json.dumps({'asked': name, 'picked': vid, 'matches': hits}, ensure_ascii=False, indent=1))
     st = {'voice': name, 'voice_id': vid, 'model': model, 'parts': []}; ok = True
     if not vid: st['error'] = f'voice {name} not found'; (d / 'status.json').write_text(json.dumps(st, ensure_ascii=False, indent=1)); print(st, hits[:2]); return False
     for i, p in enumerate(parts):
         f = d / f'part{i + 1}.wav'; prev = next((x for x in old.get('parts', []) if x.get('hash') == want[i] and x.get('ok') and x['file'] == f.name), None)
-        if prev and f.exists(): st['parts'].append(prev); continue
+        if prev and f.exists():
+            if not prev.get('check'): prev['check'] = listen(f.read_bytes(), p)
+            st['parts'].append(prev); continue
         content = {'type': 'text', 'text': '\n<long pause>\n'.join(p)}
         if head.get('style'): content['annotations'] = [{'type': 'speech_metadata', 'style': head['style']}]
         req = {'model': model, 'input': [{'type': 'user_input', 'content': [content]}], 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': vid}]}}
@@ -77,7 +90,7 @@ def run(job):
             res['error'] = f"{code} {json.dumps(r, ensure_ascii=False)[:700]}"; print(res['error'])
             if code not in (429, 500, 503) or 'per day' in res['error'].lower() or 'PerDay' in res['error']: break
             time.sleep(35)
-        if res['ok']: res.pop('error', None)
+        if res['ok']: res.pop('error', None); res['check'] = listen(f.read_bytes(), p)
         ok = ok and res['ok']; st['parts'].append(res); time.sleep(21 if i < len(parts) - 1 else 0)
     (d / 'status.json').write_text(json.dumps(st, ensure_ascii=False, indent=1)); print(job.stem, json.dumps(st, ensure_ascii=False)[:600]); return ok
 
