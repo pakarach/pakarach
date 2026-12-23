@@ -1322,3 +1322,11 @@
     const P = [0.15, -2.75]; cyl(T, 0.95, 1.02, 0.2, '#e9d9b8', P[0], 0.1, P[1], g, 40); const r = put(new T.Group(), g, 4.6, 0, -2.4, -0.35); for (const x of [-0.95, 0.95]) cyl(T, 0.045, 0.045, 2.3, '#8a5a3c', x, 1.15, 0, r, 10); const b = cyl(T, 0.045, 0.045, 2.0, '#8a5a3c', 0, 2.3, 0, r, 10); b.rotation.z = PI / 2; ['#a9b48f', '#d8c08a', '#b98a86', '#8ea4b0'].forEach((c, i) => put(KC.tee(T, c, 0.85), r, -0.6 + i * 0.4, 2.36, 0, 1.25));
     [[-6.4, -3.4, 1.05], [6.5, -4.3, 1.1]].forEach(([x, z, s]) => put(KC.tree(T, s), g, x, 0, z)); return { g, noCast, stand: S, pod: P, show: (i) => { A.visible = i === 0; B.visible = i === 1; } }; };
 })();
+
+/* ---------- v1.16 (Dec 2026, paticca-12.js): bodhiSet: the Bodhi tree at Uruvela by the river Neranjara, a low seat at .seat = [x, y, z], .moon (hide it at dawn) ---------- */
+(function () {
+  const put = (o, g, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; g.add(o); return o; };
+  KC.bodhiSet = (T) => { const g = new T.Group(), noCast = []; put(KC.skyIsle(T, 15, 13, { grass: '#9cab72' }), g, 0, 0, 0); const tr = put(KC.bodhi(T, 2.0), g, 0, 0, -4.6); tr.traverse((m) => m.isMesh && noCast.push(m)); KC.box(T, 3.4, 0.42, 2.7, '#cdbb92', 0.18, g, 0, 0.21, -1.9); KC.box(T, 2.9, 0.16, 2.2, '#b9a55f', 0.08, g, 0, 0.48, -1.9);
+    const w = KC.box(T, 2.3, 0.08, 12.2, KC.mat(T, '#86a9b8', { roughness: 0.3 }), 0.04, g, 6.0, 0.02, 0); noCast.push(w); for (const z of [-4.4, -1.2, 2.1, 4.8]) { const b = KC.box(T, 0.9, 0.02, 0.09, '#d5e4e6', 0.008, g, 5.8 + 0.25 * Math.sin(z), 0.075, z); b.userData.fx = true; noCast.push(b); }
+    [[-6.3, -3.4, 1.1], [-6.6, 1.0, 0.85]].forEach(([x, z, s]) => put(KC.tree(T, s), g, x, 0, z)); [[-5.4, 3.9], [4.4, 4.6], [4.5, -2.6], [-4.2, -2.4]].forEach(([x, z]) => put(KC.tuft(T, 0.7, ['#8fa050', '#a3b260']), g, x, 0, z)); put(KC.rock(T, 0.35), g, 4.5, 0, 1.0); const moon = put(KC.moon(T, 0.8), g, 4.3, 7.6, -8); return { g, noCast, moon, seat: [0, 0.56, -1.9] }; };
+})();
