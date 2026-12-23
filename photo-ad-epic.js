@@ -4,13 +4,14 @@
    node build.js photo-ad-epic.js out.html --kit fact --data ad=ad.json
    Scene types: hook {img,lines[2],sub} | feat {img,title,sub?,big?{n,suffix,label},fx?:'swirl'|'gauge',gauge?{n,unit},grid?[4],extra?,rows?[],note?}
                 proof {img,title,stars,badge,note} | price {img,label,price,note,cta}
+   Options: spec.level (0-1, softer drums/booms), hook cover:true (frame 0 already shows everything, use as the cover), grid also works in a hook.
    Every scene: d, cw (card width), cy (card centre y), kb [zoomFrom, zoomTo, focusX, focusY]. */
 (function () {
   const U = VE.u, cl = U.clamp, eo = U.easeOut, eb = U.easeBack, eio = U.easeIO, lerp = U.lerp;
   const seg = (t, a, b) => cl((t - a) / (b - a));
   const D = DATA.ad;
   const TH = Object.assign({ bg: ['#04060c', '#0d1830'], cyan: '#5fd4ff', gold: '#ffc23d', white: '#ffffff' }, D.theme || {});
-  const BPM = D.bpm || 120, BEAT = 60 / BPM;
+  const BPM = D.bpm || 120, BEAT = 60 / BPM, LV = D.level || 1; // level < 1 = softer drums and booms
   const IM = {}; for (const k in D.imgs) { const i = new Image(); i.src = D.imgs[k].src; IM[k] = { img: i, w: D.imgs[k].w, h: D.imgs[k].h }; }
   const SC = D.scenes; let acc = 0; SC.forEach((s) => { s.t0 = acc; acc += s.d; s.t1 = acc; if (s.reflect == null) s.reflect = !(s.big || s.grid || s.rows || s.extra || s.badge || s.type === 'price'); });
   const END = acc, DUR = +(END + 1.5).toFixed(2);
@@ -22,15 +23,15 @@
     for (let b = 0; b * bar < dur - 0.05; b++) {
       const t = t0 + b * bar, ch = CH[b % 4], r = ROOT[b % 4], late = b >= 2;
       ch.forEach((n) => { A.tone(t, hz(n), bar, { type: 'sine', vol: 0.03, att: 0.4, rel: 0.5 }); A.tone(t, hz(n + 12), bar, { type: 'triangle', vol: 0.008, att: 0.6, rel: 0.4 }); });
-      for (let k = 0; k < 8; k++) { const tk = t + k * BEAT / 2; A.tone(tk, hz(r + 12), BEAT * 0.42, { type: 'sawtooth', vol: 0.035, rel: 0.05 }); A.tone(tk, hz(r), BEAT * 0.45, { type: 'triangle', vol: 0.14, rel: 0.05 }); }
-      [0, 1.5, 2.5].forEach((bt) => A.tone(t + bt * BEAT, 70, 0.3, { f2: 38, vol: 0.42, rel: 0.2 }));
+      for (let k = 0; k < 8; k++) { const tk = t + k * BEAT / 2; A.tone(tk, hz(r + 12), BEAT * 0.42, { type: 'sawtooth', vol: 0.035, rel: 0.05 }); A.tone(tk, hz(r), BEAT * 0.45, { type: 'triangle', vol: 0.14 * LV, rel: 0.05 }); }
+      [0, 1.5, 2.5].forEach((bt) => A.tone(t + bt * BEAT, 70, 0.3, { f2: 38, vol: 0.42 * LV, rel: 0.2 }));
       [1, 3].forEach((bt) => { A.noise(t + bt * BEAT, 0.22, { type: 'bandpass', f: 1300, q: 0.7, vol: 0.16 }); A.tone(t + bt * BEAT, 190, 0.12, { f2: 120, vol: 0.12 }); });
       for (let k = 0; k < 16; k++) A.noise(t + k * BEAT / 4, 0.025, { type: 'highpass', f: 8500, vol: k % 4 === 2 ? 0.035 : 0.014 });
       if (late) for (let k = 0; k < 16; k++) { const n = ch[k % 3] + 24; A.tone(t + k * BEAT / 4, hz(n), BEAT * 0.2, { type: 'square', vol: 0.011, rel: 0.05 }); }
     }
   });
-  VE.registerSfx('boom', (t) => { const A = VE.audio; A.tone(t, 62, 1.1, { f2: 28, vol: 0.55, rel: 0.9 }); A.noise(t, 0.7, { type: 'lowpass', f: 900, f2: 120, vol: 0.22 }); A.noise(t, 0.08, { type: 'highpass', f: 3000, vol: 0.1 }); });
-  VE.registerSfx('braam', (t) => { const A = VE.audio, hz = VE.midiHz; [33, 40, 45].forEach((n) => A.tone(t, hz(n), 1.8, { type: 'sawtooth', vol: 0.07, att: 0.06, rel: 1.2 })); A.tone(t, 55, 1.6, { f2: 32, vol: 0.4, rel: 1.2 }); });
+  VE.registerSfx('boom', (t) => { const A = VE.audio; A.tone(t, 62, 1.1, { f2: 28, vol: 0.55 * LV, rel: 0.9 }); A.noise(t, 0.7, { type: 'lowpass', f: 900, f2: 120, vol: 0.22 * LV }); A.noise(t, 0.08, { type: 'highpass', f: 3000, vol: 0.1 }); });
+  VE.registerSfx('braam', (t) => { const A = VE.audio, hz = VE.midiHz; [33, 40, 45].forEach((n) => A.tone(t, hz(n), 1.8, { type: 'sawtooth', vol: 0.07 * LV, att: 0.06, rel: 1.2 })); A.tone(t, 55, 1.6, { f2: 32, vol: 0.4 * LV, rel: 1.2 }); });
   VE.registerSfx('cash', (t) => { const A = VE.audio; A.noise(t, 0.12, { type: 'highpass', f: 3000, vol: 0.12 }); [2093, 2637, 3136].forEach((f, i) => A.tone(t + 0.08 + i * 0.07, f, 0.4, { vol: 0.08, rel: 0.4 })); });
 
   /* ---------- helpers ---------- */
@@ -120,20 +121,20 @@
 
   /* ---------- scene renderer ---------- */
   function drawScene(g, s, t, first, last) {
-    const T0 = s.t0, enter = seg(t, T0 + (s.type === 'hook' ? 0.9 : 0), T0 + (s.type === 'hook' ? 1.5 : 0.45)), exit = last ? 0 : seg(t, s.t1 - 0.25, s.t1);
+    const T0 = s.t0 - (s.cover ? 2.2 : 0), enter = seg(t, T0 + (s.type === 'hook' ? 0.9 : 0), T0 + (s.type === 'hook' ? 1.5 : 0.45)), exit = last ? 0 : seg(t, s.t1 - 0.25, s.t1);
     const out = 1 - exit;
     const c = s.img ? card(g, s, t, enter, exit) : null;
     if (s.type === 'hook') {
       glowText(g, s.lines[0], 540, 290, 78, '#fff', null, 700, eo(seg(t, T0 + 0.15, T0 + 0.5)) * out);
       goldText(g, s.lines[1], 540, 420, 128, seg(t, T0 + 0.55, T0 + 0.75) * out, lerp(1.6, 1, eo(seg(t, T0 + 0.55, T0 + 0.85))));
-      glowText(g, s.sub, 540, 548, 50, '#cfefff', null, 600, seg(t, T0 + 1.5, T0 + 1.8) * out);
+      if (s.sub) glowText(g, s.sub, 540, 548, 50, '#cfefff', null, 600, seg(t, T0 + 1.5, T0 + 1.8) * out);
     }
     if (s.type === 'feat' || s.type === 'proof') wipeTitle(g, s.title, 270, 82, T0 + 0.1, t, out);
     if (s.sub && s.type !== 'hook') glowText(g, s.sub, 540, 372, 46, '#cfefff', null, 500, seg(t, T0 + 0.45, T0 + 0.75) * out, 960);
     if (s.big && c) {
-      const k = eo(seg(t, T0 + 0.5, T0 + 1.3)), a = seg(t, T0 + 0.5, T0 + 0.7) * out, y = c.bottom + 175;
+      const k = eo(seg(t, T0 + 0.5, T0 + 1.3)), a = seg(t, T0 + 0.5, T0 + 0.7) * out, y = c.bottom + 195;
       glowText(g, s.big.label, 540, y - 92, 36, '#cfefff', null, 500, a);
-      goldText(g, Math.round(s.big.n * k) + s.big.suffix, 540, y, 150, a, 1 + 0.12 * (1 - eo(seg(t, T0 + 1.3, T0 + 1.6))) * (t > T0 + 1.3 ? 1 : 0));
+      goldText(g, Math.round(s.big.n * k).toLocaleString('en-US') + s.big.suffix, 540, y, 150, a, 1 + 0.12 * (1 - eo(seg(t, T0 + 1.3, T0 + 1.6))) * (t > T0 + 1.3 ? 1 : 0));
     }
     if (s.fx === 'swirl') swirl(g, c, t, seg(t, T0 + 0.3, T0 + 0.8) * out);
     if (s.fx === 'gauge' && c) gauge(g, c.cx + c.w / 2 - 90, c.bottom - 40, 120, eio(seg(t, T0 + 0.5, T0 + 1.8)), s.gauge.n, s.gauge.unit, eb(seg(t, T0 + 0.4, T0 + 0.7)) * out);
@@ -170,7 +171,7 @@
         g.save(); g.globalAlpha = cl(ca); g.font = '800 60px Kanit,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1a1205'; g.fillText(s.cta, 540, 1444); g.restore();
         const bob = 18 * Math.abs(Math.sin(t * 6)); g.save(); g.globalAlpha = cl(ca); g.translate(170, 1560 + bob); g.rotate(0.5); g.fillStyle = TH.gold; g.shadowColor = TH.gold; g.shadowBlur = 20; g.beginPath(); g.moveTo(0, 70); g.lineTo(-45, 0); g.lineTo(-16, 0); g.lineTo(-16, -60); g.lineTo(16, -60); g.lineTo(16, 0); g.lineTo(45, 0); g.closePath(); g.fill(); g.restore();
       }
-    } else if (s.note && c) note(g, s.note, Math.min(1480, c.bottom + (s.grid ? 440 : s.rows ? 70 + s.rows.length * 112 + 40 : s.extra || s.badge ? 225 : 120)), seg(t, T0 + 0.6, T0 + 0.9) * out);
+    } else if (s.note && c) note(g, s.note, Math.min(1480, c.bottom + (s.grid ? 440 : s.rows ? 70 + s.rows.length * 112 + 40 : s.extra || s.badge ? 225 : s.big ? 325 : 120)), seg(t, T0 + 0.6, T0 + 0.9) * out);
     // flash cut on every scene change
     const f = 1 - seg(t, T0, T0 + 0.22); if (!first && f > 0) { g.save(); g.globalAlpha = f * 0.75; g.fillStyle = '#eaf8ff'; g.fillRect(0, 0, 1080, 1920); g.restore(); }
   }
@@ -180,7 +181,7 @@
   SC.forEach((s, i) => {
     if (i) AUD.push([s.t0 - 0.3, 'whoosh', { dur: 0.35 }], [s.t0, 'boom']);
     if (s.big) AUD.push([s.t0 + 0.5, 'riser', { dur: 0.8 }], [s.t0 + 1.3, 'pop']);
-    if (s.grid) s.grid.forEach((x, j) => AUD.push([s.t0 + 0.6 + j * 0.15, 'tick']));
+    if (s.grid && !s.cover) s.grid.forEach((x, j) => AUD.push([s.t0 + 0.6 + j * 0.15, 'tick']));
     if (s.rows) s.rows.forEach((x, j) => AUD.push([s.t0 + 0.5 + j * 0.35, 'tick']));
     if (s.extra) AUD.push([s.t0 + (s.grid ? 1.4 : 0.7), 'shimmer']);
     if (s.type === 'proof') AUD.push([s.t0 + 1.0, 'shimmer']);
@@ -194,7 +195,7 @@
     setup() { return {}; }, update() {},
     bgAt: () => TH.bg,
     hud(g, t) {
-      const intro = eo(seg(t, 0, 0.9));
+      const intro = SC[0].cover ? 1 : eo(seg(t, 0, 0.9));
       rays(g, 540, -120, t, 0.9 * intro, 'rgba(120,200,255,A)', 11);
       const sp = g.createRadialGradient(540, 900, 50, 540, 900, 900); sp.addColorStop(0, 'rgba(60,110,190,' + (0.35 * intro).toFixed(3) + ')'); sp.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sp; g.fillRect(0, 0, 1080, 1920);
       g.save(); g.globalCompositeOperation = 'lighter';
