@@ -30,3 +30,6 @@ How it was found: 2:55 documentary pace = "too slow to hold people"; 57 s with a
 
 ## Test
 Frames every ~2 s (not one per beat) so a jump shows, clash.js until `clean`, nothing important behind the timer bar (y 1362-1518).
+
+## Longer news clip in the same formula (Dec 2026)
+`ai-hack-wave.js` (2:35, 9 takes, 8 transitions, 7 sets, running device = 4 doors locked). Sets and robots: v1.17 block in kit-cute.js. Voice tail: check that the trimmed part is silent; this voice needed TAIL = -0.04, because the model clip's 0.28 cut off last syllables.
