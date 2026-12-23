@@ -1,6 +1,7 @@
 #! voice: Daro
 #! style: calm, warm Thai storyteller, unhurried and gentle, natural conversational Thai, clear pause between paragraphs
 #! parts: 2
+#! note: retry 1
 
 พุดทะวิที ทุกข์ เกิดยังไง?
 
