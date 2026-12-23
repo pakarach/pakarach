@@ -7,8 +7,19 @@
    "file": "part1.wav",
    "hash": "1562fa8e71abe8f3",
    "paragraphs": 7,
-   "ok": false,
-   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 4h34m39s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+   "ok": true,
+   "bytes": 1746320,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The speaker sounds natural with native Thai pronunciation and accurate tonal delivery, score 10/10.",
+    "issues": [
+     {
+      "no": 7,
+      "script": "ของกิน มือถือ ยอดไลก์ ก็ล้มแบบเดียวกัน",
+      "heard": "ของกิน มือถือ ยอดไลก์ ก็วนแบบเดียวกัน"
+     }
+    ]
+   }
   }
  ]
 }
