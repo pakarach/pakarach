@@ -1,0 +1,31 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "90780e114b24f98e",
+   "paragraphs": 12,
+   "ok": true,
+   "bytes": 3687920,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The narration is exceptionally clear, natural, and well-paced, sounding like a professional news or documentary narrator.",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "1fb0706aa7576ad1",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 3767120,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai speech sounds very natural, clear, and well-paced, scoring a 10 out of 10.",
+    "issues": []
+   }
+  }
+ ]
+}
