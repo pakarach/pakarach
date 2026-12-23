@@ -1,6 +1,7 @@
 #! voice: Daro
 #! style: calm, warm Thai storyteller, unhurried and gentle, natural conversational Thai, clear pause between paragraphs
 #! parts: 1
+#! note: retry 1
 
 ลองอีกเรื่อง ง่ายกว่านั้น เดินผ่านร้านเสื้อ
 
