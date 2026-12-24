@@ -141,6 +141,10 @@
   ARMS.phone = () => ({ R: { p: [-0.15, 0.4, 0.47], d: [0.1, 0.9, 0.35], n: [1, 0, 0.1] }, L: { p: [0.15, 0.4, 0.47], d: [-0.1, 0.9, 0.35], n: [-1, 0, 0.1] } });
   /* getting up on screen: P.rise 0 = crouched on the floor, 1 = standing (no jump between seats) */
   SEAT.rise = (P) => { const k = P.rise || 0; return { hip: lerp(0.5, 1.5, k), z: lerp(-0.12, 0, k), R: { an: [-0.16, 0.085, 0], to: [-0.12, 0, 1] }, L: { an: [0.16, 0.085, 0.04], to: [0.12, 0, 1] } }; };
+  /* archer = left arm holds a bow out to the figure's left (+x), right hand draws at the chest: use KC.bow at KD.ARCHER.grip (upper-body space); hop = standing on the left leg, right foot lifted after a stubbed toe */
+  ARMS.archer = () => ({ R: { p: [0.2, 0.8, 0.42], d: [1, 0.05, 0.05], n: [0, 0, -1] }, L: { p: [1.16, 0.72, 0.42], d: [0.12, 1, 0], n: [1, 0, 0] } }); KD.ARCHER = { grip: [1.24, 0.83, 0.42] };
+  SEAT.squat = (P) => { const k = P.rise == null ? 0 : P.rise, w = 1 - k; return { hip: lerp(0.58, 1.5, k), z: lerp(-0.1, 0, k), R: { an: [-0.15 - 0.17 * w, 0.085, 0], to: [-0.12 - 0.3 * w, 0, 1], pole: [-1.5 * w, 0, 1] }, L: { an: [0.15 + 0.17 * w, 0.085, 0], to: [0.12 + 0.3 * w, 0, 1], pole: [1.5 * w, 0, 1] } }; }; /* knees apart, P.rise 0 = down, 1 = standing: room to put a thing on the floor */
+  SEAT.hop = () => ({ hip: 1.47, R: { an: [-0.15, 0.62, 0.34], to: [-0.1, -0.25, 1] }, L: { an: [0.1, 0.085, 0.0], to: [0.12, 0, 1] }, pole: [0, 0, 1] });
   KD.lieLeft = (ch, x, y, z, ry) => { KD.pose(ch, { seat: 'fetal', arms: 'guard', bow: 0.38 }); ch.rotation.set(0, ry || 0, -PI / 2); ch.position.set(x, y + 0.5 * ch.scale.x, z); return ch; };
   KD.SEAT = SEAT; KD.ARMS = ARMS;
   const ik = (a, target, l1, l2, pole) => { const d = target.clone().sub(a), D = cl(d.length(), 0.12, (l1 + l2) * 0.998); d.normalize(); const e = a.clone().addScaledVector(d, D), c = (l1 * l1 + D * D - l2 * l2) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - c * c)), p = pole.clone().addScaledVector(d, -pole.dot(d)).normalize(); return [a.clone().addScaledVector(d, c).addScaledVector(p, h), e]; };
@@ -151,7 +155,7 @@
     for (const k of ['R', 'L']) { const s = k === 'R' ? -1 : 1, B = ud.limb[k], q = S[k], hip = V(s * 0.17, hy, hz); let kn, an;
       if (q.kn) { /* exact lengths: slide the knee, then the ankle, along the wanted directions, never below the floor */
         kn = hip.clone().add(vA(q.kn).sub(hip).normalize().multiplyScalar(LEN.th)); an = kn.clone().add(vA(q.an).sub(kn).normalize().multiplyScalar(LEN.sh)); kn.y = Math.max(kn.y, 0.13); an.y = Math.max(an.y, 0.075); }
-      else [kn, an] = ik(hip, vA(q.an), LEN.th, LEN.sh, vA(S.pole || [0, 0, 1]));
+      else [kn, an] = ik(hip, vA(q.an), LEN.th, LEN.sh, vA(q.pole || S.pole || [0, 0, 1]));
       aim(B.th, hip, kn); aim(B.sh, kn, an); const to = vA(q.to), so = q.sole ? vA(q.sole).negate() : V(0, 1, 0); frame(B.foot, an, to, so); J[k + 'hip'] = hip; J[k + 'kn'] = kn; J[k + 'an'] = an; J[k + 'toe'] = an.clone().addScaledVector(to.normalize(), 0.25); }
     const A1 = ARMS[P.arms](hy, P.seat), A2 = P.arms2 ? ARMS[P.arms2](hy, P.seat) : null, mx = A2 ? cl(P.mix || 0, 0, 1) : 0;
     for (const k of ['R', 'L']) { const s = k === 'R' ? -1 : 1, B = ud.limb[k]; let q = A1[k]; if (A2) q = { p: mixV(q.p, A2[k].p, mx), d: mixV(q.d, A2[k].d, mx), n: mixV(q.n, A2[k].n, mx) }; if (P[k]) q = Object.assign({}, q, P[k]); /* custom wrist target, hip-relative */

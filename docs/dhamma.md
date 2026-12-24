@@ -37,3 +37,6 @@ Old cute clip to dhamma mode: keep the story code, swap the cast, use KD.rest / 
 
 ## Wild animals (Dec 2026, choe-sat-rai.js)
 `KC.beast(T, 'tiger'|'lion'|'bear')`, `KC.croc(T)`: call `userData.pose({ step, amp, run, crouch, pitch, paw, mouth, nod, turn, tail })` every frame, `KC.stride(dist, amp)` for the phase (options at the top of the v1.12 block in kit-cute.js). `KC.backMask(T, ch)`, `KC.dust`. Lying face down with the neck covered: NAPE + rotation.x = PI/2 (see `a.prone`). Sets: wildSet, jungleSet, mangroveSet, savannaSet, bearSet, yamaSet, crocSet. A person facing an animal: ry about -0.8, not more, or the face is lost.
+
+## Arrows and squatting (Dec 2026, luk-son-2-dok.js)
+`KC.arrow` / `KC.bow` (kit-cute v1.18): `userData.stick(true)` starts the shaft on the surface it hit, so nothing goes through a body; put the arrow in `ch.userData.up`, point it with `.aim(dir)`. Archer: `arms: 'archer'` + bow at `KD.ARCHER.grip`, draw with `bow.userData.set(0..1)`. Seats `hop` (stubbed toe, right foot up) and `squat` (`rise` 1 -> 0, knees apart: putting a thing on the floor). A limb may have its own `pole` in a SEAT. Sets: KC.arrowFieldSet, KC.cragSet (night, Maddakucchi).
