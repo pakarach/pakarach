@@ -1,5 +1,6 @@
 [
   {"id":"chan-khue-khrai-dhamma","title":"ฉันคือใคร","render":"done","mp4":"","tiktok":"posted","facebook":"","youtube":""},
   {"id":"elnino-2570","title":"เอลนีโญ ลานีญา กับปี 2570","kit":"fact,clay,cute,dhamma","data":["vo=vo-elnino-2570.json","world=world.geo.json"],"render":"done","mp4":"elnino-2570.mp4","tiktok":"","facebook":"","youtube":""},
-  {"id":"ai-hack-wave","title":"แฮกเกอร์ทำ ชั้นวางโล่ง","kit":"fact,clay,cute,dhamma","data":["vo=vo-ai-hack-wave.json","world=world.geo.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""}
+  {"id":"ai-hack-wave","title":"แฮกเกอร์ทำ ชั้นวางโล่ง","kit":"fact,clay,cute,dhamma","data":["vo=vo-ai-hack-wave.json","world=world.geo.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
+  {"id":"thale-hai","title":"ทะเลหาย ห้ามเดินลงไปดู (สังเกตสึนามิ)","slot":"know-a","date":"2026-12-24","kit":"fact,clay,cute,dhamma","data":["vo=vo-thale-hai.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""}
 ]
