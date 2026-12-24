@@ -40,3 +40,7 @@ Old cute clip to dhamma mode: keep the story code, swap the cast, use KD.rest / 
 
 ## Arrows and squatting (Dec 2026, luk-son-2-dok.js)
 `KC.arrow` / `KC.bow` (kit-cute v1.18): `userData.stick(true)` starts the shaft on the surface it hit, so nothing goes through a body; put the arrow in `ch.userData.up`, point it with `.aim(dir)`. Archer: `arms: 'archer'` + bow at `KD.ARCHER.grip`, draw with `bow.userData.set(0..1)`. Seats `hop` (stubbed toe, right foot up) and `squat` (`rise` 1 -> 0, knees apart: putting a thing on the floor). A limb may have its own `pole` in a SEAT. Sets: KC.arrowFieldSet, KC.cragSet (night, Maddakucchi).
+
+## Small animals, ropes and a post (Dec 2026, sat-6-tua.js, kit-cute v1.19)
+`KC.canid(T, 'dog'|'jackal')`, `KC.macaque`, `KC.songbird`, `KC.serpent`, plus `KC.belt(T, KC.croc(T))`: call `userData.pose({...})` every frame (options at the top of the v1.19 block: pull / sit / lie blend, coil, fly, sleep). Tie a rope to `userData.tie`: `KC.cord(T)` then `.userData.set(a, b, sag)` in world space; `KC.knot`, `KC.tetherPost`. Wrap them in `KD.prop(x, name)` and clash.js measures them too. Set: `KC.sixWaysSet` (anthill, pond, village, charnel ground, forest).
+A seated adult: `seatY` 0.615, chair scaled 0.62, table top at y 1.2; higher and the feet float. `KC.loft` was inside out until v1.19 (dark, hollow-looking bodies); fixed, so tiger / lion / bear / croc look better on a rebuild.
