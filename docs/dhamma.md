@@ -50,3 +50,7 @@ A seated adult: `seatY` 0.615, chair scaled 0.62, table top at y 1.2; higher and
 One man in two places of one set: swap him by the camera's look x (`TKS.val(t)[3]`) while both places are out of the frame.
 A silent beat inside a voiced clip (here 4 real seconds with the eyes shut): put `null` in the segment list at that beat; end it with a clear sound, and let the next voice line start ~0.5 s later.
 `python3 voice/tighten.py vo.json normalised.wav 0.26` shortens long pauses inside paragraphs without a new take and prints the pauses (caption timing).
+
+## Tear-off calendar, date line, plane (Dec 2026, samoa-kham-wan.js, kit-cute v1.21)
+`KC.tearCal(T, { w, h, pages: [...] })`: `userData.tear(i, k, [dx, dy, dz], [rx, ry, rz])`; send pages up and out of the frame (dy ~8), or they vanish while still visible. A loose page held by a figure: `KC.dayPage`, wrist 0.15 behind the paper, fingers up, arm on the far side (pages are not measured by clash.js, so look at the frames).
+Sets: `KC.datelineSet` (three islands, a glowing line that hops over the middle one, shop signs), `KC.clockSquareSet` (night square, clock tower with a bell), `KC.tradePortSet` (Pacific harbour, 1892). `KC.airplane`: open cockpit for a KD adult. `KC.fireworks`, `KC.strawHat`.
