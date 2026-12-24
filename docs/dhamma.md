@@ -44,3 +44,9 @@ Old cute clip to dhamma mode: keep the story code, swap the cast, use KD.rest / 
 ## Small animals, ropes and a post (Dec 2026, sat-6-tua.js, kit-cute v1.19)
 `KC.canid(T, 'dog'|'jackal')`, `KC.macaque`, `KC.songbird`, `KC.serpent`, plus `KC.belt(T, KC.croc(T))`: call `userData.pose({...})` every frame (options at the top of the v1.19 block: pull / sit / lie blend, coil, fly, sleep). Tie a rope to `userData.tie`: `KC.cord(T)` then `.userData.set(a, b, sag)` in world space; `KC.knot`, `KC.tetherPost`. Wrap them in `KD.prop(x, name)` and clash.js measures them too. Set: `KC.sixWaysSet` (anthill, pond, village, charnel ground, forest).
 A seated adult: `seatY` 0.615, chair scaled 0.62, table top at y 1.2; higher and the feet float. `KC.loft` was inside out until v1.19 (dark, hollow-looking bodies); fixed, so tiger / lion / bear / croc look better on a rebuild.
+
+## Driving, a balance, a viewer test (Dec 2026, lap-nai.js, kit-cute v1.20)
+`KC.sedan(T)`: put the adult in `userData.cab` at `.driver`, `{ seat: 'chair', seatY: 0.615, arms: 'drive' }`; `.steer / .roll / .lamps / .glass / .recline`. New expressions: sleepy, yawn, asleep. Sets: `KC.nightRoadSet` (roll(dist)), `KC.restStopSet`, `KC.laneLabSet`; `KC.scales`, `KC.beer`, `KC.paperCup`.
+One man in two places of one set: swap him by the camera's look x (`TKS.val(t)[3]`) while both places are out of the frame.
+A silent beat inside a voiced clip (here 4 real seconds with the eyes shut): put `null` in the segment list at that beat; end it with a clear sound, and let the next voice line start ~0.5 s later.
+`python3 voice/tighten.py vo.json normalised.wav 0.26` shortens long pauses inside paragraphs without a new take and prints the pauses (caption timing).
