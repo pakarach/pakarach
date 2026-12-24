@@ -1,0 +1,29 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "405e347620d8939a",
+   "paragraphs": 16,
+   "ok": true,
+   "bytes": 4159760,
+   "check": {
+    "error": "503 {'error': '{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\n    \"status\": \"UNAVAI"
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "30dbd7106b651baa",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 4239440,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The speaker sounds perfectly natural with native Thai pronunciation, intonation, and rhythm, earning a 10/10.",
+    "issues": []
+   }
+  }
+ ]
+}
