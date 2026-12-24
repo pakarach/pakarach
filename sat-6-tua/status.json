@@ -1,0 +1,37 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "f59485b5c3aee1a9",
+   "paragraphs": 16,
+   "ok": true,
+   "bytes": 4643120,
+   "check": {
+    "model": "gemini-3.5-flash-lite",
+    "accent": "The Thai sounds extremely natural, like a native speaker, 10/10.",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "8c9ea561b98ce29b",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 4796720,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural, calm, and fluent by a native Thai speaker with excellent pacing and tone (10/10).",
+    "issues": [
+     {
+      "no": 9,
+      "script": "กลับมาที่พ่อ มือถือสว่างอีกแล้ว ตา กำลังจะไปอีกแล้ว",
+      "heard": "กลับมาที่พ่อ มือถือสว่างอีกและ ตา กำลังจะไปอีกและ"
+     }
+    ]
+   }
+  }
+ ]
+}
