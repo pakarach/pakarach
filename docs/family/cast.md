@@ -1,3 +1,5 @@
+> 25 Dec 2026: the cast was rebranded. New clips use kit-family.js (`FAM.make`), see docs/family/daily.md; the CK.family look below is the old one. Same people, ages, signatures and privacy rule. Dad now wears dull blue; the parents have a pain patch on the temple.
+
 # Main cast (fixed, every video) — kit-clay v2 `CK.family(T, who, extra)`
 Inspired by Dan's own family, drawn from the page's cartoon. Never change hair, colours or signature items; only expressions, poses, props and situational extras (pajamas, raincoat, mask, sick flush) with the signature item still visible.
 - พ่อ `dad`: short black hair, round black glasses, grey tee, dark pants.

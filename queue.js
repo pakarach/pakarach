@@ -15,7 +15,7 @@ const load = () => JSON.parse(fs.readFileSync('queue.json', 'utf8'));
 const R = { hold: 'รอ Dan ดู', wait: 'รอเรนเดอร์', done: 'เรนเดอร์แล้ว', failed: 'เรนเดอร์ไม่ผ่าน' }, P = (v) => (v === 'posted' ? 'ลงแล้ว' : v || '-');
 function save(q) {
   fs.writeFileSync('queue.json', '[\n' + q.map((c) => '  ' + JSON.stringify(c)).join(',\n') + '\n]\n');
-  fs.writeFileSync('QUEUE.md', '# คิวคลิป RuNgee\nไฟล์นี้สร้างจาก queue.json ด้วย `node queue.js` (ห้ามแก้ตารางเอง)\n\n| คลิป | id | เรนเดอร์ | ไฟล์ MP4 | TikTok | Facebook | YouTube |\n|---|---|---|---|---|---|---|\n' +
+  fs.writeFileSync('QUEUE.md', '# คิวคลิป RuNgee และพ่อแม่หัวจะปวด\nไฟล์นี้สร้างจาก queue.json ด้วย `node queue.js` (ห้ามแก้ตารางเอง)\n\n| คลิป | id | เรนเดอร์ | ไฟล์ MP4 | TikTok | Facebook | YouTube |\n|---|---|---|---|---|---|---|\n' +
     q.map((c) => '| ' + [c.title, c.id, R[c.render] || c.render, c.mp4 || '-', P(c.tiktok), P(c.facebook), P(c.youtube)].join(' | ') + ' |').join('\n') + '\n');
 }
 function pull() { if (GIT) run('git', ['pull', '--rebase', '--autostash', '-q']); }
