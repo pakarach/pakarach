@@ -1,0 +1,19 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "cd52e07b8461f560",
+   "paragraphs": 9,
+   "ok": true,
+   "bytes": 1575920,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai narration sounds very natural, standard, and expressive, like a professional commercial voiceover (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
