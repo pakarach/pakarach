@@ -5,28 +5,18 @@
  "parts": [
   {
    "file": "part1.wav",
-   "hash": "869347d989896e57",
+   "hash": "8df47d71cacae26d",
    "paragraphs": 10,
    "ok": true,
-   "bytes": 2387600,
+   "bytes": 2399600,
    "check": {
-    "model": "gemini-3.8-flash",
-    "accent": "The Thai narration sounds completely natural, emotive, and native, rating 10/10.",
+    "model": "gemini-3.6-flash",
+    "accent": "The voiceover sounds very natural, expressive, and perfectly native (10/10).",
     "issues": [
      {
-      "no": 2,
-      "script": "มา-มะ อุ้มตุ๊กตาหมีมายืนข้างโซฟา",
-      "heard": "มาม้า อุ้มตุ๊กตาหมีมายืนข้างโซฟา"
-     },
-     {
-      "no": 4,
-      "script": "วันที่สาม มา-มะไม่ได้ชวนแล้ว",
-      "heard": "วันที่สาม มาม้าไม่ได้ชวนแล้ว"
-     },
-     {
-      "no": 8,
-      "script": "แต่วันนี้ มา-มะยังตัวแค่นี้",
-      "heard": "แต่วันเนี้ย มาม้ายังตัวแค่นี้"
+      "no": 1,
+      "script": "วันนี้",
+      "heard": "วันเนี้ย"
      }
     ]
    }
