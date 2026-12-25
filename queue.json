@@ -8,5 +8,5 @@
   {"id":"sat-6-tua","title":"สัตว์ 6 ตัว ผูกเชือกติดกัน ตัวไหนชนะ?","slot":"dhamma","date":"2026-12-25","kit":"fact,clay,cute,dhamma","data":["vo=vo-sat-6-tua.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
   {"id":"lap-nai","title":"หลับตาแค่ 4 วิ รถไปไกลแค่ไหน (หลับใน)","slot":"know-a","date":"2026-12-25","kit":"fact,clay,cute,dhamma","data":["vo=vo-lap-nai.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
   {"id":"samoa-kham-wan","title":"หลับพฤหัส ตื่นวันเสาร์: ประเทศที่ข้ามวันศุกร์ (ซามัว)","slot":"know-b","date":"2026-12-25","kit":"fact,clay,cute,dhamma","data":["vo=vo-samoa-kham-wan.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
-  {"id":"paep-nueng-luk","title":"[พ่อแม่] แป๊บนึงลูก","slot":"fam-b","date":"2026-12-25","kit":"clay,family","data":["vo=vo-paep-nueng-luk.json","reel=docs/family/safe.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""}
+  {"id":"paep-nueng-luk","title":"[พ่อแม่] แป๊บนึงลูก","slot":"fam-b","date":"2026-12-25","kit":"clay,family","data":["vo=vo-paep-nueng-luk.json","reel=docs/family/safe.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":"","type":"touch","format":"เวลาผ่านไป"}
 ]
