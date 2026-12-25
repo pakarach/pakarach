@@ -1,7 +1,7 @@
-/* kit-family v1 (25 Dec 2026): the rebranded cast of พ่อแม่หัวจะปวด, sculpted clay chibi (Dan's pick: glossy bead eyes, temple patch on the parents, short arms).
+/* kit-family v1.1 (26 Dec 2026: act.open, act.reach; v1 25 Dec): the rebranded cast of พ่อแม่หัวจะปวด, sculpted clay chibi (Dan's pick: glossy bead eyes, temple patch on the parents, short arms).
    Needs FAM.init(renderer) in setup (sRGB + soft shadows) and FAM.mat for every prop: CK materials and CK.room look washed out next to it.
    FAM.make(who, {eye, patch, hair, props}) who = dad|mom|mama|nana|wawa. userData: setExpr('normal'|'happy'|'sad'|'pain'), tick(t, null, act), up (torso group: parent held props here), hy, sy, sx, A, leg, h.
-   act = { arm: {1:[x,y,z], '-1':[x,y,z]} hand targets in torso space, x is outward; head:[rx,ry,rz]; legs:'stand'|'sit'|'walk'; talk:true; down:true = eyes lowered to a phone, book or work }. Seeking is deterministic when dt is null.
+   act = { arm: {1:[x,y,z], '-1':[x,y,z]} hand targets in torso space, x is outward; head:[rx,ry,rz]; legs:'stand'|'sit'|'walk'; talk:true; down:true = eyes lowered to a phone, book or work; open:true = mouth held open; reach:1.8 = a parent's arm may stretch further (default 1.45) }. Seeking is deterministic when dt is null.
    FAM.seat(g, seatY) = y of the group so that a sitting character rests on seatY. */
 (function () {
   const T = THREE, PI = Math.PI, FAM = (window.FAM = {});
@@ -117,7 +117,7 @@
       up.add(u, f); arms[k] = { u, f, cur: null };
     }
     const Y = V(0, 1, 0);
-    const reach = (k, tx, ty, tz, px, py, pz) => { const S = V(k * sx, sy, 0), D = V(k * tx, ty, tz).sub(S), st = clamp(D.length() / ((A * 1.94 + s.ar * 0.55) * 0.97), 1, 1.45), L1 = A * st, L2 = (A * 0.94 + s.ar * 0.55) * st; let d = clamp(D.length(), Math.abs(L1 - L2) + 0.02, (L1 + L2) * 0.995); D.normalize(); const c = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), pole = V(k * px, py, pz); pole.addScaledVector(D, -pole.dot(D)).normalize(); const E = S.clone().addScaledVector(D, c * L1).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - c * c)) * L1), W = S.clone().addScaledVector(D, d), a = arms[k]; a.u.scale.y = a.f.scale.y = st; a.f.children[a.f.children.length - 1].scale.y = 1 / st; a.u.position.copy(S); a.u.quaternion.setFromUnitVectors(Y, E.clone().sub(S).normalize()); a.f.position.copy(E); a.f.quaternion.setFromUnitVectors(Y, W.sub(E).normalize()); };
+    let maxSt = 1.45; const reach = (k, tx, ty, tz, px, py, pz) => { const S = V(k * sx, sy, 0), D = V(k * tx, ty, tz).sub(S), st = clamp(D.length() / ((A * 1.94 + s.ar * 0.55) * 0.97), 1, maxSt), L1 = A * st, L2 = (A * 0.94 + s.ar * 0.55) * st; let d = clamp(D.length(), Math.abs(L1 - L2) + 0.02, (L1 + L2) * 0.995); D.normalize(); const c = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), pole = V(k * px, py, pz); pole.addScaledVector(D, -pole.dot(D)).normalize(); const E = S.clone().addScaledVector(D, c * L1).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - c * c)) * L1), W = S.clone().addScaledVector(D, d), a = arms[k]; a.u.scale.y = a.f.scale.y = st; a.f.children[a.f.children.length - 1].scale.y = 1 / st; a.u.position.copy(S); a.u.quaternion.setFromUnitVectors(Y, E.clone().sub(S).normalize()); a.f.position.copy(E); a.f.quaternion.setFromUnitVectors(Y, W.sub(E).normalize()); };
 
     /* head */
     cheek = s.cheek; wide = 1.07; tall = 0.92; const hy = H * 1.02 + s.hr * 0.93, head = new T.Group(), HD = new T.Group(); head.position.y = hy; HD.scale.setScalar(s.hr); head.add(HD); up.add(head);
@@ -204,13 +204,13 @@
     const ph = { dad: 0, mom: 1.3, mama: 2.1, nana: 3.4, wawa: 4.2 }[who], cur = {};
     ud.up = up; ud.hy = hy; ud.sy = sy; ud.sx = sx; ud.A = A; ud.leg = s.leg; ud.head = head;
     ud.tick = (t, dt, act) => {
-      act = act || {};
+      act = act || {}; maxSt = act.reach || 1.45;
       const b = Math.sin(t * 1.9 + ph), bl = ((t + ph * 1.7) % 3.8) < 0.13, closed = ex === 'happy' && !(eye === 'big' && !adult) || (ex === 'pain' && adult) || bl || !!act.down;
       open.forEach((o) => (o.visible = !closed)); shut.forEach((o) => (o.visible = closed));
       body.scale.x = 1 + 0.008 * b; head.position.y = hy + 0.008 * b;
       head.rotation.z = 0.035 * Math.sin(t * 0.8 + ph) + (ex === 'sad' ? 0.06 : 0); head.rotation.x = ex === 'sad' ? 0.12 : ex === 'pain' && adult ? 0.08 : 0; head.rotation.y = 0.05 * Math.sin(t * 0.5 + ph);
       if (act.head) { head.rotation.x = act.head[0] + 0.015 * b; head.rotation.y = act.head[1]; head.rotation.z = (act.head[2] || 0) + 0.02 * Math.sin(t * 0.8 + ph); }
-      if (mouths) { const o = !!act.talk && Math.sin(t * 17) + 0.5 * Math.sin(t * 11.3) > -0.1; mouths[0].visible = !o; mouths[1].visible = o; }
+      if (mouths) { const o = !!act.open || !!act.talk && Math.sin(t * 17) + 0.5 * Math.sin(t * 11.3) > -0.1; mouths[0].visible = !o; mouths[1].visible = o; }
       for (const k of [-1, 1]) { legG[k].rotation.x = act.legs === 'sit' ? -PI / 2 + 0.08 : act.legs === 'walk' ? 0.42 * k * Math.sin(t * 9) : 0; legG[k].position.z = act.legs === 'sit' ? 0.08 : 0; }
       sway.forEach((o) => (o.rotation.z = 0.05 * Math.sin(t * 2.3 + ph)));
       const L = 2 * A, restX = Math.max(sx + 0.1, s.hip * 1.06 + s.ar * 1.25), rest = [restX, sy - L * 0.9, 0.1, 1, 0, -0.6], top = hy;
