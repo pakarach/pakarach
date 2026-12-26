@@ -1,0 +1,19 @@
+#! voice: Laomedeia
+#! style: playful Thai mother telling other parents a surprising sum she just worked out, light and quick, natural conversational Thai, teasing curious question at the start, a stubborn little child voice for the words จะใส่เอง, growing disbelief as the numbers get bigger, dry deadpan joke about her holidays, overjoyed when the shoes are finally on, then a tiny sheepish child voice for แม่ ปวดฉี่, warm and cheeky on the last line, clear pause between paragraphs
+#! parts: 1
+
+ยืนรอลูก ใส่รองเท้าเอง... รวมกันแล้ว กี่วันคะ
+
+แม่ช่วยไหมลูก... ไม่เอา จะใส่เอง!
+
+เอาแค่วันละสิบนาทีนะ... ปีนึง ก็สามพันหกร้อยห้าสิบนาที
+
+เท่ากับยืนอยู่หน้าประตู สองวันครึ่ง... ทั้งวันทั้งคืน
+
+สองขวบถึงห้าขวบ... เจ็ดวันครึ่งค่ะ ลาพักร้อนของแม่ ยังไม่ได้เยอะขนาดนี้เลย
+
+แล้วในที่สุด... ลูกก็ใส่เสร็จ!
+
+แม่... ปวดฉี่
+
+บ้านคุณ รอวันละกี่นาทีคะ... คูณสามร้อยหกสิบห้า แล้วมาอวดกันหน่อย
