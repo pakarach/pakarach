@@ -1,0 +1,17 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "ced38de0e2383e5a",
+   "paragraphs": 12,
+   "ok": true,
+   "bytes": 2578160,
+   "check": {
+    "error": "503 {'error': '{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\n    \"status\": \"UNAVAI"
+   }
+  }
+ ]
+}
