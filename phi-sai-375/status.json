@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "57af4e7fb5ad247d",
+   "paragraphs": 9,
+   "ok": true,
+   "bytes": 4287440,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The speaker sounds like a native Thai speaker with an expressive, suspenseful storytelling delivery suitable for a ghost story; 10/10.",
+    "issues": []
+   }
+  }
+ ]
+}
