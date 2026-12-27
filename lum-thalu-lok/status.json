@@ -1,0 +1,25 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "edb09bbc48f36246",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4163120,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "Extremely natural native Thai speaker with clear narration and engaging pacing, 10/10.",
+    "issues": [
+     {
+      "no": 14,
+      "script": "กล้าโดดไหม",
+      "heard": "กล้าโดดแมะ"
+     }
+    ]
+   }
+  }
+ ]
+}
