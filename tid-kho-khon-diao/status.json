@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "32e55d11e96c626b",
+   "paragraphs": 13,
+   "ok": true,
+   "bytes": 4422320,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The Thai narration sounds completely native, clear, and very natural with appropriate pacing and dramatic tone (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
