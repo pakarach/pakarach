@@ -74,3 +74,7 @@ KC.mite follows any path (belly on the path, `rev` = tail first); KC.pitPath / K
 ## Choking alone, one-room flat, block of windows (Dec 2026, tid-kho-khon-diao.js, kit-cute v1.26)
 Arms `choke` (hands at the throat) + expression `choke`; `KD.fist(ch, 'R'|'L', on)`. `KC.dineChair` has real proportions (seatY 0.645, top rail y 1.74): bend over it with seat `rise` + `bow`, hands on the rail through `KD.reach` (see beat t4).
 Sets: `KC.soloSet` (flat at night, `.city(t)` = fireworks behind the glass), `KC.flatsSet` (12 windows, `.dim(k)` leaves the 3 people who live alone), `KC.bottleSet` (squeeze a corked bottle), `KC.towerSet` (two high strikers for comparing two numbers, 0-120).
+
+## Falling, a hole through the Earth (Dec 2026, lum-thalu-lok.js, kit-cute v1.27)
+`KC.cutEarth(T, DATA.world, { pole: [lat, lon] })`: clay Earth with a wedge cut out and a tunnel under any place; `.at(lat, lon, h)` for labels, `.axis` = real rotation axis. `KC.shaftSet`: street slice + one shaft through every layer; keep the figure near y 0 and scroll the world with `.go(d)`. `KC.oceanHoleSet`, `KC.flatArrow`, `KC.signPost`, `KC.bubble2` (clear helmet).
+A falling figure: `air()` in lum-thalu-lok.js (seat run + arms up, turned round the body centre); bring it to z +0.8 while it turns sideways, or it goes through the walls. A real clock against clip time: `mono([[clipTime, realSeconds], ...])` + a table.
