@@ -70,3 +70,7 @@ KC.mite follows any path (belly on the path, `rev` = tail first); KC.pitPath / K
 ## Elephant to touch, blind figures (Dec 2026, ta-bod-khlam-chang.js, kit-cute v1.25)
 `KC.elephant(T)` (back y 4.4, faces +z): `userData.pose({ t, ear, turn, nod, trunk: [x,y,z], tail: [x,y,z] })` every frame, trunk tip and tail tuft in the elephant's own space; `userData.at` = points for hands (head, ear, foot): `el.localToWorld` then `KD.reach`. An arm that must go round something: `poleL` / `poleR` in the pose (reset to null). `KD.person({ blind: true })` keeps the eyes shut in every expression, also when angry or talking.
 `KC.winnow` (กระด้ง), `KC.broom`, `KC.pillar`, `KC.hose` (tube whose centre line moves). Set: `KC.elephantCourtSet` (sandy court, palace hall, dais y 0.7). Four people + elephant need camera distance 32-35.
+
+## Choking alone, one-room flat, block of windows (Dec 2026, tid-kho-khon-diao.js, kit-cute v1.26)
+Arms `choke` (hands at the throat) + expression `choke`; `KD.fist(ch, 'R'|'L', on)`. `KC.dineChair` has real proportions (seatY 0.645, top rail y 1.74): bend over it with seat `rise` + `bow`, hands on the rail through `KD.reach` (see beat t4).
+Sets: `KC.soloSet` (flat at night, `.city(t)` = fireworks behind the glass), `KC.flatsSet` (12 windows, `.dim(k)` leaves the 3 people who live alone), `KC.bottleSet` (squeeze a corked bottle), `KC.towerSet` (two high strikers for comparing two numbers, 0-120).
