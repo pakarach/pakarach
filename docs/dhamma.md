@@ -54,3 +54,7 @@ A silent beat inside a voiced clip (here 4 real seconds with the eyes shut): put
 ## Tear-off calendar, date line, plane (Dec 2026, samoa-kham-wan.js, kit-cute v1.21)
 `KC.tearCal(T, { w, h, pages: [...] })`: `userData.tear(i, k, [dx, dy, dz], [rx, ry, rz])`; send pages up and out of the frame (dy ~8), or they vanish while still visible. A loose page held by a figure: `KC.dayPage`, wrist 0.15 behind the paper, fingers up, arm on the far side (pages are not measured by clash.js, so look at the frames).
 Sets: `KC.datelineSet` (three islands, a glowing line that hops over the middle one, shop signs), `KC.clockSquareSet` (night square, clock tower with a bell), `KC.tradePortSet` (Pacific harbour, 1892). `KC.airplane`: open cockpit for a KD adult. `KC.fireworks`, `KC.strawHat`.
+
+## Raft, two river banks, dining room (Dec 2026, baek-phae.js, kit-cute v1.22)
+`KC.raft(T, { len, wid })`: `userData.build(0..1)` ties it piece by piece; carried on the head it hangs in `ch.userData.up` at y `userData.H`. See `carry`, `lift` (ground to overhead) and `prone` (lying on it, paddling; face to the camera = turn -0.95) in baek-phae.js.
+Sets: `KC.twoBankSet` (dangerous / safe bank, `.water` = surface height, `.flow(t)`), `KC.laneSet` (old village lane), `KC.diningSet` (table top y 1.2; adults seatY 0.645 on `.seats`, child 0.69). A skirt on a chair looks torn at the waist: seat that figure with `skirt: false`.
