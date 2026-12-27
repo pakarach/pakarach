@@ -1,0 +1,42 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "0769880804c3f96b",
+   "paragraphs": 16,
+   "ok": true,
+   "bytes": 4149200,
+   "check": {
+    "model": "gemini-3.5-flash-lite",
+    "accent": "8.5/10. The narrator speaks clearly with a natural cadence and good pacing, though the style is somewhat didactic, resembling a storytelling or podcast format.",
+    "issues": [
+     {
+      "no": 4,
+      "script": "ในอะละคัดทูปะมะสูด",
+      "heard": "ในอะละคัดทูปรมาสูด"
+     },
+     {
+      "no": 11,
+      "script": "พระสาวกว่า",
+      "heard": "พระสาวกถามว่า"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "43dc7b9b838cbfb5",
+   "paragraphs": 13,
+   "ok": true,
+   "bytes": 3749840,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "10 - The Thai speech sounds natural, clear, and perfectly articulated with appropriate emotional pacing.",
+    "issues": []
+   }
+  }
+ ]
+}
