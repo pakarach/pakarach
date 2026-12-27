@@ -66,3 +66,7 @@ Sets: `KC.gasBathSet`, `KC.guestRoomSet` (the same door from the bedroom), `KC.h
 
 ## Face mites, skin cut open, giant face, baby (Dec 2026, rai-bon-na.js, kit-cute v1.24)
 KC.mite follows any path (belly on the path, `rev` = tail first); KC.pitPath / KC.linePath / KC.faceOn(ch).path give the paths. KC.skinSet: look at y -1.6 for the cut, 0.5 for the surface. Giant face = KD.person at scale 4.2, y -9.72, with KC.bedTop behind it; camera dist 17-20, look y 3.1. Mites carry userData.fx (clash.js skips them): check them in frames. KC.swaddle sits in a seated person's userData.up. Low armchair: seat top 0.67 with seatY 0.63, higher seats lift the feet.
+
+## Elephant to touch, blind figures (Dec 2026, ta-bod-khlam-chang.js, kit-cute v1.25)
+`KC.elephant(T)` (back y 4.4, faces +z): `userData.pose({ t, ear, turn, nod, trunk: [x,y,z], tail: [x,y,z] })` every frame, trunk tip and tail tuft in the elephant's own space; `userData.at` = points for hands (head, ear, foot): `el.localToWorld` then `KD.reach`. An arm that must go round something: `poleL` / `poleR` in the pose (reset to null). `KD.person({ blind: true })` keeps the eyes shut in every expression, also when angry or talking.
+`KC.winnow` (กระด้ง), `KC.broom`, `KC.pillar`, `KC.hose` (tube whose centre line moves). Set: `KC.elephantCourtSet` (sandy court, palace hall, dais y 0.7). Four people + elephant need camera distance 32-35.

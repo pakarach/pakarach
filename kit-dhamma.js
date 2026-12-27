@@ -23,7 +23,7 @@
   /* ================= face ================= */
   const FW = 1.8, FT = 0.9, FL = 1.4, PX = 512 / FW;
   const drawFace = (x, o, ex, blink) => { x.clearRect(0, 0, 512, 400); if (ex === 'none') return; x.lineCap = 'round'; x.lineJoin = 'round'; const X = (a) => 256 + a * PX, Y = (th) => (th - FT) * PX, ink = o.ink || '#3a241a';
-    const shut = ex === 'calm' || ex === 'pray' || ex === 'asleep' || ex === 'yawn' || blink, sad = ex === 'worried' || ex === 'sad';
+    const shut = o.blind /* blind: eyes stay shut in every expression */ || ex === 'calm' || ex === 'pray' || ex === 'asleep' || ex === 'yawn' || blink, sad = ex === 'worried' || ex === 'sad';
     for (const s of [-1, 1]) { const ex0 = X(s * 0.34), ey = Y(1.53);
       x.strokeStyle = o.brow || ink; x.lineWidth = o.old ? 9 : 7; x.beginPath(); const bi = sad ? -10 : ex === 'angry' ? 9 : 0; x.moveTo(ex0 - s * 34, Y(1.34) + bi); x.quadraticCurveTo(ex0 + s * 4, Y(1.34) - 13, ex0 + s * 40, Y(1.34) + 5 - bi * 0.5); x.stroke();
       x.strokeStyle = ink; x.fillStyle = ink;
