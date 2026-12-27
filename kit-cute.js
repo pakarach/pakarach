@@ -1839,6 +1839,8 @@
 
   KC.fanWallSet = (T) => { const g = new T.Group(), noCast = []; KC.box(T, 8.8, 0.7, 5.0, '#9a7250', 0.24, g, 0, -0.36, 0.6); noCast.push(KC.box(T, 8.3, 0.1, 4.5, '#c7a67a', 0.04, g, 0, 0.0, 0.6)); const w = new T.Mesh(new T.BoxGeometry(8.2, 6.4, 0.4), M(T, '#ffffff', { map: tileTex(T, '#a9b8ae', 'rgba(238,232,214,.75)', 5, 4) })); w.position.set(0, 3.2, -1.7); g.add(w); noCast.push(w); KC.box(T, 8.5, 0.18, 0.62, '#7a5a42', 0.06, g, 0, 6.45, -1.7);
     const P = [[-2.7, 4.75], [-0.9, 4.75], [0.9, 4.75], [2.7, 4.75], [-1.8, 2.6], [0, 2.6], [1.8, 2.6]], fans = P.map(([x, y]) => put(KC.exFan(T, 0.6), g, x, y, -1.5)); return { g, noCast, fans, at: P }; };
+})();
+
 /* ---------- v1.24 (Dec 2026, rai-bon-na.js): follicle mite, skin cut open, giant face, baby in a blanket ----------
    KC.mite(T, { k, c }): Demodex, length KC.MITE * k. userData.at(path, s, t, { rev, step, sway, lift }): the body follows path(s) -> { p:[x,y,z], n:[x,y,z] } (belly on the path, n = away from the skin); s = the head, rev = the tail leads.
      KC.pitPath(x, z, hx, hz): out of a pore (s < 0 = inside, belly on the wall) over the rim and on along (hx, hz). KC.linePath(x, y, z, ang): flat ground, ang 0 = +z.
