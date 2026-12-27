@@ -1,0 +1,42 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "a5674278d4e22d97",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 4390160,
+   "check": {
+    "model": "gemini-3.5-flash-lite",
+    "accent": "9",
+    "issues": [
+     {
+      "no": 4,
+      "script": "เรื่องนี้ พระพุทธเจ้าเล่าไว้เอง ที่วัดพระเชดตะวัน อยู่ในพระไตรปิฎก",
+      "heard": "เรื่องนี้ พระพุทธเจ้าเล่าไว้เอง ที่วัดพระเชตตะวัน อยู่ในพระไตรปิฎก"
+     },
+     {
+      "no": 12,
+      "script": "ตอนนั้น ในเมืองสาวัดถี มีนักบวชหลายสำนัก กำลังทะเลาะกันหนักมาก",
+      "heard": "ตอนนั้น ในเมืองสาวัตถี มีนักบวชหลายสำนัก กำลังทะเลาะกันหนักมาก"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "0ca24bf905a075db",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4094960,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The speaker speaks extremely natural, clear, and native Thai with perfect pitch, tone, and pacing (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
