@@ -58,3 +58,8 @@ Sets: `KC.datelineSet` (three islands, a glowing line that hops over the middle 
 ## Raft, two river banks, dining room (Dec 2026, baek-phae.js, kit-cute v1.22)
 `KC.raft(T, { len, wid })`: `userData.build(0..1)` ties it piece by piece; carried on the head it hangs in `ch.userData.up` at y `userData.H`. See `carry`, `lift` (ground to overhead) and `prone` (lying on it, paddling; face to the camera = turn -0.95) in baek-phae.js.
 Sets: `KC.twoBankSet` (dangerous / safe bank, `.water` = surface height, `.flow(t)`), `KC.laneSet` (old village lane), `KC.diningSet` (table top y 1.2; adults seatY 0.645 on `.seats`, child 0.69). A skirt on a chair looks torn at the waist: seat that figure with `skirt: false`.
+
+
+## Invisible gas, bathroom, resort (Dec 2026, nam-un-gas.js, kit-cute v1.23)
+`KC.gasDots(T, { n, src, fan, gap, box, keep, body })`: an invisible gas as counted dots (1 dot = a real amount), `userData.set(t, count, { fan, gap, out })`; `keep` clears a tunnel in front of a face, `body` clears a standing person. `KC.gasMeter` (`.show('500', colour)`), `KC.gasHeater`, `KC.gasTank`, `KC.exFan`. Bathing without nudity: head and shoulders behind the low wall of `KC.gasBathSet`, `top: KD.pal.skin, sleeve: 'none', skirt: true` = a towel round the waist.
+Sets: `KC.gasBathSet`, `KC.guestRoomSet` (the same door from the bedroom), `KC.hillResortSet` (11 lamps), `KC.fanWallSet`. Labels in front of dots: pull them 30 % towards the camera.
