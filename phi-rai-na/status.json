@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "3f4c333cf9a1176b",
+   "paragraphs": 17,
+   "ok": true,
+   "bytes": 4424720,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural with excellent native pronunciation, pacing, and dramatic atmosphere for storytelling (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
