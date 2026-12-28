@@ -24,5 +24,6 @@
   {"id":"chom-sut-yot","title":"[พ่อแม่] สวย กับ สวยสุดยอด ชมลูกแบบไหน?","slot":"fam-a","date":"2026-12-28","kit":"clay,family","data":["vo=vo-chom-sut-yot.json","reel=docs/family/safe.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":"","type":"ask","format":"เส้นอยู่ตรงไหน"},
   {"id":"kha-nom-ro","title":"[พ่อแม่] ลูกรอไม่ได้ เพราะใจร้อน จริงไหม?","slot":"fam-b","date":"2026-12-29","kit":"clay,family","data":["vo=vo-kha-nom-ro.json","reel=docs/family/safe.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":"","type":"info","format":"งานวิจัยบอกว่า"},
   {"id":"kluea-kon-diao","title":"เกลือก้อนเดียวกัน ทำไมแก้วนี้เค็ม? (โลณกสูตร)","slot":"dhamma","date":"2026-12-29","kit":"fact,clay,cute,dhamma","data":["vo=vo-kluea-kon-diao.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
-  {"id":"mao-lap","title":"เพื่อนเมาหลับ อย่าปล่อยให้นอนหงาย","slot":"know-a","date":"2026-12-29","kit":"fact,clay,cute,dhamma","data":["vo=vo-mao-lap.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""}
+  {"id":"mao-lap","title":"เพื่อนเมาหลับ อย่าปล่อยให้นอนหงาย","slot":"know-a","date":"2026-12-29","kit":"fact,clay,cute,dhamma","data":["vo=vo-mao-lap.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""},
+  {"id":"nam-lai-dueat","title":"น้ำลายเดือดบนลิ้น: หลุดในสุญญากาศ มีสติกี่วิ (NASA 2509)","slot":"know-b","date":"2026-12-29","kit":"fact,clay,cute,dhamma","data":["vo=vo-nam-lai-dueat.json"],"render":"hold","mp4":"","tiktok":"","facebook":"","youtube":""}
 ]
