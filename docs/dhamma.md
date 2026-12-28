@@ -78,3 +78,7 @@ Sets: `KC.soloSet` (flat at night, `.city(t)` = fireworks behind the glass), `KC
 ## Falling, a hole through the Earth (Dec 2026, lum-thalu-lok.js, kit-cute v1.27)
 `KC.cutEarth(T, DATA.world, { pole: [lat, lon] })`: clay Earth with a wedge cut out and a tunnel under any place; `.at(lat, lon, h)` for labels, `.axis` = real rotation axis. `KC.shaftSet`: street slice + one shaft through every layer; keep the figure near y 0 and scroll the world with `.go(d)`. `KC.oceanHoleSet`, `KC.flatArrow`, `KC.signPost`, `KC.bubble2` (clear helmet).
 A falling figure: `air()` in lum-thalu-lok.js (seat run + arms up, turned round the body centre); bring it to z +0.8 while it turns sideways, or it goes through the walls. A real clock against clip time: `mono([[clipTime, realSeconds], ...])` + a table.
+
+## Salt, water and jars (Dec 2026, kluea-kon-diao.js, kit-cute v1.28)
+`KC.saltGlass(T, { r, h, n, lump })`: big clear glass, `userData.set({ w, lv, melt, y, t })`; the grains are always the same number, only `w` (width) and `lv` (water) change. `KC.saltCloud` = the same grains in a river, `KC.saltLump`, `KC.khan` (brass bowl), `KC.glassBits`. Glass and water are not measured by clash.js: keep people > r * w + 0.5 from its centre.
+`KC.jarRack(T, 4 colours)`: 4 jars tip into a trough that falls at the rack's origin; jar colours = HUD chip colours. Set: `KC.shoreSet` (sand bank, broad river, far bank). Nothing may fall in front of the Buddha: start low, beside him.
