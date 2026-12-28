@@ -1,0 +1,25 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "5f18bbe29e6aa1e5",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 3671120,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The Thai narration sounds completely native, clear, engaging, and highly natural (10/10).",
+    "issues": [
+     {
+      "no": 8,
+      "script": "แล้วต้องถามลูกทุกครั้งไหม",
+      "heard": "เราต้องถามลูกทุกครั้งมั้ย"
+     }
+    ]
+   }
+  }
+ ]
+}
