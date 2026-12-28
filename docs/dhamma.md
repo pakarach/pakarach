@@ -82,3 +82,7 @@ A falling figure: `air()` in lum-thalu-lok.js (seat run + arms up, turned round 
 ## Salt, water and jars (Dec 2026, kluea-kon-diao.js, kit-cute v1.28)
 `KC.saltGlass(T, { r, h, n, lump })`: big clear glass, `userData.set({ w, lv, melt, y, t })`; the grains are always the same number, only `w` (width) and `lv` (water) change. `KC.saltCloud` = the same grains in a river, `KC.saltLump`, `KC.khan` (brass bowl), `KC.glassBits`. Glass and water are not measured by clash.js: keep people > r * w + 0.5 from its centre.
 `KC.jarRack(T, 4 colours)`: 4 jars tip into a trough that falls at the rack's origin; jar colours = HUD chip colours. Set: `KC.shoreSet` (sand bank, broad river, far bank). Nothing may fall in front of the Buddha: start low, beside him.
+
+## Lying down, recovery position, bedroom, hospital (Dec 2026, mao-lap.js, kit-cute v1.29)
+`KD.lie(ch, x, y, z, k, { sit, P })`: lies along x, head to +x; k 0 = on the back, 1 = recovery position on the left side facing the camera, any value between = rolling. `sit` raises the upper body (hospital bed). Rescuer: seat `squat` with bow 0.42 at z -1.3, `KD.reach` to points of the lying body (`userData.J`). Visible breathing: scale `userData.up` in z after `tick`.
+Sets: `KC.mattressSet` (door to a hall, night window), `KC.stomachSet` (needs `renderer.localClippingEnabled = true`), `KC.wardSet`; `KC.levelTube`, `KC.bodyQuilt`, `KC.bucket`.
