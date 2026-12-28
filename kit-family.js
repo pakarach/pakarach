@@ -1,6 +1,6 @@
 /* kit-family v1.1 (26 Dec 2026: act.open, act.reach; v1 25 Dec): the rebranded cast of พ่อแม่หัวจะปวด, sculpted clay chibi (Dan's pick: glossy bead eyes, temple patch on the parents, short arms).
    Needs FAM.init(renderer) in setup (sRGB + soft shadows) and FAM.mat for every prop: CK materials and CK.room look washed out next to it.
-   FAM.make(who, {eye, patch, hair, props}) who = dad|mom|mama|nana|wawa. userData: setExpr('normal'|'happy'|'sad'|'pain'), tick(t, null, act), up (torso group: parent held props here), hy, sy, sx, A, leg, h.
+   FAM.make(who, {eye, patch, hair, props, spec}) who = dad|mom|mama|nana|wawa; spec = {top, stripe, trim, bottom, ...} recolours a supporting character (patch:false for them). userData: setExpr('normal'|'happy'|'sad'|'pain'), tick(t, null, act), up (torso group: parent held props here), hy, sy, sx, A, leg, h.
    act = { arm: {1:[x,y,z], '-1':[x,y,z]} hand targets in torso space, x is outward; head:[rx,ry,rz]; legs:'stand'|'sit'|'walk'; talk:true; down:true = eyes lowered to a phone, book or work; open:true = mouth held open; reach:1.8 = a parent's arm may stretch further (default 1.45) }. Seeking is deterministic when dt is null.
    FAM.seat(g, seatY) = y of the group so that a sitting character rests on seatY. */
 (function () {
@@ -71,7 +71,7 @@
 
   FAM.make = function (who, opt) {
     opt = Object.assign({ eye: 'bead', patch: true }, opt || {});
-    const s = SPEC[who], g = new T.Group(), ud = g.userData, skin = mat(SKIN, 0.62), skinD = mat('#eba98a', 0.62), adult = who === 'dad' || who === 'mom';
+    const s = Object.assign({}, SPEC[who], opt.spec), g = new T.Group(), ud = g.userData, skin = mat(SKIN, 0.62), skinD = mat('#eba98a', 0.62), adult = who === 'dad' || who === 'mom';
     const topM = mat(s.top, 0.86), trimM = mat(s.trim, 0.86), botM = mat(s.bottom, 0.86), hairM = mat(opt.hair || s.hair, 0.5), shoeM = mat(s.shoe, 0.6), white = mat('#fffaf2', 0.6), ink = mat('#2a1c1c', 0.22);
     /* legs */
     const lr = s.hip * 0.46, lx = s.hip * 0.5, ft = 0.075;
