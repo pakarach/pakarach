@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "8e64a5c748354839",
+   "paragraphs": 10,
+   "ok": true,
+   "bytes": 2398160,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "10/10 - The Thai narration sounds completely natural, clear, and authentically paced with a dramatic tone suitable for horror storytelling.",
+    "issues": []
+   }
+  }
+ ]
+}
