@@ -1,0 +1,25 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "72167dadec20b5a1",
+   "paragraphs": 16,
+   "ok": true,
+   "bytes": 4242320,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely native, natural, engaging, and clearly articulated; 10/10.",
+    "issues": [
+     {
+      "no": 15,
+      "script": "และรู้ไหม ตอนนี้คุณก็ใส่ชุดอวกาศอยู่...",
+      "heard": "แล้วรู้ไหม ตอนนี้คุณก็ใส่ชุดอวกาศอยู่..."
+     }
+    ]
+   }
+  }
+ ]
+}
