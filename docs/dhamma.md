@@ -86,3 +86,7 @@ A falling figure: `air()` in lum-thalu-lok.js (seat run + arms up, turned round 
 ## Lying down, recovery position, bedroom, hospital (Dec 2026, mao-lap.js, kit-cute v1.29)
 `KD.lie(ch, x, y, z, k, { sit, P })`: lies along x, head to +x; k 0 = on the back, 1 = recovery position on the left side facing the camera, any value between = rolling. `sit` raises the upper body (hospital bed). Rescuer: seat `squat` with bow 0.42 at z -1.3, `KD.reach` to points of the lying body (`userData.J`). Visible breathing: scale `userData.up` in z after `tick`.
 Sets: `KC.mattressSet` (door to a hall, night window), `KC.stomachSet` (needs `renderer.localClippingEnabled = true`), `KC.wardSet`; `KC.levelTube`, `KC.bodyQuilt`, `KC.bucket`.
+
+## Vacuum chamber, thin air, boiling (Dec 2026, nam-lai-dueat.js, kit-cute v1.30)
+`KC.vacSet` (cut-open chamber + control room), `KC.airColumnSet` (1 unit = 1 km: beach, Everest 8.85, balloon basket at 19; scroll with `.g.position.y = -km`), `KC.veinSet`, `KC.lungJar`; `KC.airDots` (air as dots, `H` = thins out with height, `from` + `k` = streams in or out), `KC.boilGlass`, `KC.tongue`, `KC.roundGauge`, `KC.wheelValve`.
+Fainting on screen: pose seat `recover` (roll 0), slerp the figure's quaternion from standing to lying (see `fall`), knees need no cut. A real clock that must hit a spoken word: compute the length of the beat before it (see `LN.r5`).
