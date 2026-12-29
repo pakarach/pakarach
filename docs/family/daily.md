@@ -33,4 +33,5 @@ Laomedeia (free Gemini, voice/jobs/<id>.txt, `#! parts: 1`, clear, calm Thai nar
 Real children's names or photos, violence, abuse, death of a child, sex, politics, the monarchy, medical dosing, shaming parents. No posting, no MP4 render in the sandbox, one clip per run.
 
 ## Dan's feedback (one line each time, newest first)
+- 29 Dec 2026, on luk-ai-du-thong: hidden legs under a flat blanket looked amputated. A seated or lying character always shows both legs (longLegs in luk-ai-du-thong.js), and dolls get arms and legs too.
 - 27 Dec 2026, on ro-rong-thao and khuen-fai-dap: cringe, not funny, not touching. Knowledge only, or questions that make people think.
