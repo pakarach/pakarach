@@ -1,4 +1,4 @@
-/* kit-family v1.1 (26 Dec 2026: act.open, act.reach; v1 25 Dec): the rebranded cast of พ่อแม่หัวจะปวด, sculpted clay chibi (Dan's pick: glossy bead eyes, temple patch on the parents, short arms).
+/* kit-family v1.2 (30 Dec 2026: act.peek 0..1 = both hands over the eyes, act.sit 0..1 = sitting down blended, lower the group with FAM.seat by the same share; 26 Dec: act.open, act.reach; v1 25 Dec): the rebranded cast of พ่อแม่หัวจะปวด, sculpted clay chibi (Dan's pick: glossy bead eyes, temple patch on the parents, short arms).
    Needs FAM.init(renderer) in setup (sRGB + soft shadows) and FAM.mat for every prop: CK materials and CK.room look washed out next to it.
    FAM.make(who, {eye, patch, hair, props, spec}) who = dad|mom|mama|nana|wawa; spec = {top, stripe, trim, bottom, ...} recolours a supporting character (patch:false for them). userData: setExpr('normal'|'happy'|'sad'|'pain'), tick(t, null, act), up (torso group: parent held props here), hy, sy, sx, A, leg, h.
    act = { arm: {1:[x,y,z], '-1':[x,y,z]} hand targets in torso space, x is outward; head:[rx,ry,rz]; legs:'stand'|'sit'|'walk'; talk:true; down:true = eyes lowered to a phone, book or work; open:true = mouth held open; reach:1.8 = a parent's arm may stretch further (default 1.45) }. Seeking is deterministic when dt is null.
@@ -113,11 +113,11 @@
       u.add(ball(s.ar * 1.04, sm2)); u.add(bone(A, s.ar * 1.04, s.ar * 0.92, s.long ? sm2 : skin)); if (!s.long) { const sl = bone(A * 0.72, s.ar * 1.08, s.ar * 1.16, sm2); u.add(sl); const cf = mesh(new T.TorusGeometry(s.ar * 1.1, 0.02, 12, 28), trimM); cf.rotation.x = PI / 2; cf.position.y = A * 0.72; u.add(cf); u.children[1].scale.set(0.82, 1, 0.82); }
       const fm = s.long ? sm2 : skin, z = s.long ? 1 : 0.8; f.add(ball(s.ar * 0.92 * z, fm)); f.add(bone(A * 0.94, s.ar * 0.92 * z, s.ar * 0.8 * z, fm));
       if (s.long) { const cf = mesh(new T.TorusGeometry(s.ar * 0.78, 0.022, 12, 28), trimM); cf.rotation.x = PI / 2; cf.position.y = A * 0.9; f.add(cf); }
-      const hand = new T.Group(); hand.position.y = A * 0.94 + s.ar * 0.55; hand.add(ball(s.ar * 0.98, skin, 0.92, 1.12, 0.7)); const th = ball(s.ar * 0.42, skin, 0.85, 1.35, 0.85); th.position.set(-k * s.ar * 0.78, -s.ar * 0.05, s.ar * 0.2); th.rotation.z = k * 0.55; hand.add(th); f.add(hand);
+      const hand = new T.Group(); hand.position.y = A * 0.94 + s.ar * 0.55; hand.add(ball(s.ar * 0.98, skin, 0.92, 1.12, 0.7)); const th = ball(s.ar * 0.42, skin, 0.85, 1.35, 0.85); th.position.set(-k * s.ar * 0.78, -s.ar * 0.05, s.ar * 0.2); th.rotation.z = k * 0.55; hand.add(th); const fg = new T.Group(); for (let i = 0; i < 4; i++) { const q = ball(s.ar * 0.36, i % 2 ? skin : skinD, 0.95, 2.3, 0.8); q.position.set((i - 1.5) * s.ar * 0.58, s.ar * (1.25 - 0.13 * Math.abs(i - 1.5)), s.ar * 0.1); q.rotation.z = -(i - 1.5) * 0.13; fg.add(q); } fg.visible = false; hand.add(fg); hand.userData.fg = fg; f.add(hand);
       up.add(u, f); arms[k] = { u, f, cur: null };
     }
     const Y = V(0, 1, 0);
-    let maxSt = 1.45; const reach = (k, tx, ty, tz, px, py, pz) => { const S = V(k * sx, sy, 0), D = V(k * tx, ty, tz).sub(S), st = clamp(D.length() / ((A * 1.94 + s.ar * 0.55) * 0.97), 1, maxSt), L1 = A * st, L2 = (A * 0.94 + s.ar * 0.55) * st; let d = clamp(D.length(), Math.abs(L1 - L2) + 0.02, (L1 + L2) * 0.995); D.normalize(); const c = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), pole = V(k * px, py, pz); pole.addScaledVector(D, -pole.dot(D)).normalize(); const E = S.clone().addScaledVector(D, c * L1).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - c * c)) * L1), W = S.clone().addScaledVector(D, d), a = arms[k]; a.u.scale.y = a.f.scale.y = st; a.f.children[a.f.children.length - 1].scale.y = 1 / st; a.u.position.copy(S); a.u.quaternion.setFromUnitVectors(Y, E.clone().sub(S).normalize()); a.f.position.copy(E); a.f.quaternion.setFromUnitVectors(Y, W.sub(E).normalize()); };
+    let maxSt = 1.45, minSt = 1; const reach = (k, tx, ty, tz, px, py, pz) => { const S = V(k * sx, sy, 0), D = V(k * tx, ty, tz).sub(S), st = clamp(D.length() / ((A * 1.94 + s.ar * 0.55) * 0.97), minSt, Math.max(minSt, maxSt)), L1 = A * st, L2 = (A * 0.94 + s.ar * 0.55) * st; let d = clamp(D.length(), Math.abs(L1 - L2) + 0.02, (L1 + L2) * 0.995); D.normalize(); const c = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), pole = V(k * px, py, pz); pole.addScaledVector(D, -pole.dot(D)).normalize(); const E = S.clone().addScaledVector(D, c * L1).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - c * c)) * L1), W = S.clone().addScaledVector(D, d), a = arms[k]; a.u.scale.y = a.f.scale.y = st; a.f.children[a.f.children.length - 1].scale.y = 1 / st; { const j = minSt > 1 ? 1 / st : 1; a.u.children[0].scale.y = a.f.children[0].scale.y = j; } a.u.position.copy(S); a.u.quaternion.setFromUnitVectors(Y, E.clone().sub(S).normalize()); a.f.position.copy(E); a.f.quaternion.setFromUnitVectors(Y, W.sub(E).normalize()); };
 
     /* head */
     cheek = s.cheek; wide = 1.07; tall = 0.92; const hy = H * 1.02 + s.hr * 0.93, head = new T.Group(), HD = new T.Group(); head.position.y = hy; HD.scale.setScalar(s.hr); head.add(HD); up.add(head);
@@ -204,14 +204,14 @@
     const ph = { dad: 0, mom: 1.3, mama: 2.1, nana: 3.4, wawa: 4.2 }[who], cur = {};
     ud.up = up; ud.hy = hy; ud.sy = sy; ud.sx = sx; ud.A = A; ud.leg = s.leg; ud.head = head;
     ud.tick = (t, dt, act) => {
-      act = act || {}; maxSt = act.reach || 1.45;
+      act = act || {}; maxSt = act.reach || 1.45; const pk = act.peek || 0; minSt = 1 + pk * (adult ? 1.0 : 2.3);
       const b = Math.sin(t * 1.9 + ph), bl = ((t + ph * 1.7) % 3.8) < 0.13, closed = ex === 'happy' && !(eye === 'big' && !adult) || (ex === 'pain' && adult) || bl || !!act.down;
-      open.forEach((o) => (o.visible = !closed)); shut.forEach((o) => (o.visible = closed));
+      open.forEach((o) => (o.visible = !closed)); shut.forEach((o) => (o.visible = closed)); if (pk > 0.9) open.concat(shut).forEach((o) => (o.visible = false));
       body.scale.x = 1 + 0.008 * b; head.position.y = hy + 0.008 * b;
       head.rotation.z = 0.035 * Math.sin(t * 0.8 + ph) + (ex === 'sad' ? 0.06 : 0); head.rotation.x = ex === 'sad' ? 0.12 : ex === 'pain' && adult ? 0.08 : 0; head.rotation.y = 0.05 * Math.sin(t * 0.5 + ph);
       if (act.head) { head.rotation.x = act.head[0] + 0.015 * b; head.rotation.y = act.head[1]; head.rotation.z = (act.head[2] || 0) + 0.02 * Math.sin(t * 0.8 + ph); }
       if (mouths) { const o = !!act.open || !!act.talk && Math.sin(t * 17) + 0.5 * Math.sin(t * 11.3) > -0.1; mouths[0].visible = !o; mouths[1].visible = o; }
-      for (const k of [-1, 1]) { legG[k].rotation.x = act.legs === 'sit' ? -PI / 2 + 0.08 : act.legs === 'walk' ? 0.42 * k * Math.sin(t * 9) : 0; legG[k].position.z = act.legs === 'sit' ? 0.08 : 0; }
+      for (const k of [-1, 1]) { legG[k].rotation.x = act.sit != null ? (-PI / 2 + 0.08) * act.sit : act.legs === 'sit' ? -PI / 2 + 0.08 : act.legs === 'walk' ? 0.42 * k * Math.sin(t * 9) : 0; legG[k].position.z = act.sit != null ? 0.08 * act.sit : act.legs === 'sit' ? 0.08 : 0; }
       sway.forEach((o) => (o.rotation.z = 0.05 * Math.sin(t * 2.3 + ph)));
       const L = 2 * A, restX = Math.max(sx + 0.1, s.hip * 1.06 + s.ar * 1.25), rest = [restX, sy - L * 0.9, 0.1, 1, 0, -0.6], top = hy;
       for (const k of [-1, 1]) {
@@ -221,6 +221,8 @@
         if (ex === 'pain' && !adult) g1 = k > 0 ? [sx + A * 1.75, sy - A * 0.15 + 0.05 * Math.sin(t * 9 + ph), 0.2, 0.3, -1, 0] : [restX + 0.04, sy - A * 1.2, 0.16, 1, 0, -0.5];
         if (ex === 'sad') g1 = [restX - 0.0, sy - L * 0.92, 0.12, 1, 0, -0.5];
         if (act.arm && act.arm[k]) { const a = act.arm[k]; g1 = [a[0], a[1], a[2], a[3] == null ? 1 : a[3], a[4] == null ? -0.5 : a[4], a[5] == null ? -0.3 : a[5]]; } else if (act.legs === 'walk') g1 = [restX, sy - L * 0.85, 0.1 - 0.16 * k * Math.sin(t * 9), 1, 0, -0.6];
+        if (pk) { cheek = s.cheek; wide = 1.07; tall = 0.92; const e = P(k * (s.ex - 0.02), s.ey, 0.12).multiplyScalar(s.hr).applyEuler(head.rotation).add(head.position), q = [k * e.x, e.y, e.z, 1, -0.35, 0.55]; g1 = g1.map((v, i) => v + (q[i] - v) * pk); }
+        { const hd = arms[k].f.children[arms[k].f.children.length - 1], z = 1 + 0.75 * pk; hd.children[0].scale.set(0.92 * z, 1.12 * z, 0.7); hd.userData.fg.visible = pk > 0.5; }
         const c = cur[k] || (cur[k] = g1.slice()), f = dt == null ? 1 : 1 - Math.exp(-dt * 9); for (let i = 0; i < 6; i++) c[i] += (g1[i] - c[i]) * f; reach(k, ...c);
       }
     };
