@@ -98,3 +98,6 @@ Fainting on screen: pose seat `recover` (roll 0), slerp the figure's quaternion 
 ## Kitchen counter, burning pan, cut-open pan (Dec 2026, kratha-fai-luk.js, kit-cute v1.32)
 `KC.counterSet`: the cook stands BEHIND the counter (z -0.42) and faces the camera; lid, glass and tray have home places in `.at`, objects are moved by the clip each frame. `KC.panFire(T, r)`: `.set(k, t, { cut, ball })`, `cut` = flames only right of x (a lid sliding in from the left), `ball` = fireball. Transparent smoke and flames are not in clash.js.
 `KC.oilCutSet` (water sinks in oil, steam ball true to scale), `KC.twoPanSet` (normal next to danger, labels on the counter front, source pill at y 1690), `KC.exitSet` (house front, `.door(k)`, `.fire(k, t)`).
+
+## Year boards, month tiles, flip cards (Dec 2026, pi-9-duean.js, kit-cute v1.33)
+`KC.yearBoardSet` (3 x 4 month tiles on two standing boards + a law sheet on an easel, `.slotA(i)` / `.slotB(j)`, `.showB`), `KC.monthTile` (`.set(n)`, `.lit(k)`), `KC.flipCard` (one card, two sides), `KC.numCake` (age on a cake), `KC.cardString` (cards on a string, one goes missing). Sets: `KC.elderPairSet`, `KC.oldNewYearSet`, `KC.retireSet`. A tile that leaves its slot must come forward before it moves sideways (sqrt of the sine), or it cuts through its neighbour.
