@@ -1,0 +1,37 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "d9ae0f9d920bdfb7",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 4201040,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The narration is extremely clear, natural, and expertly paced with perfect standard Thai pronunciation and phrasing (10/10).",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "43e11743dd685ed6",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4467440,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The Thai narration sounds entirely natural, clear, and expressive with native pronunciation and pacing (10/10).",
+    "issues": [
+     {
+      "no": 12,
+      "script": "ปีนี้ ภูมิไม่ต้องชวนแล้ว พ่อเป็นคนพูดเอง ไปกินข้าวกับปู่กัน",
+      "heard": "ปีนี้ ภูมิไม่ต้องชวนละ พ่อเป็นคนพูดเอง ไปกินข้าวกับปู่กัน"
+     }
+    ]
+   }
+  }
+ ]
+}
