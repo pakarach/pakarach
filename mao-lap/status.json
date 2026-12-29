@@ -5,13 +5,13 @@
  "parts": [
   {
    "file": "part1.wav",
-   "hash": "608c1b96c970ca06",
-   "paragraphs": 14,
+   "hash": "9b0326d08b449b60",
+   "paragraphs": 16,
    "ok": true,
-   "bytes": 4080560,
+   "bytes": 4193360,
    "check": {
     "model": "gemini-3.6-flash",
-    "accent": "The speaker sounds completely natural, clear, professional, and native with excellent pacing and emotional depth (10/10).",
+    "accent": "น้ำเสียงและสำเนียงภาษาไทยมีความเป็นธรรมชาติ ชัดเจนถูกต้องตามอักขรวิธี 10/10",
     "issues": []
    }
   }
