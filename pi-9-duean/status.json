@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "b1fd85f7f42910f2",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 3863600,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "10/10 - Perfectly natural native Thai speaker with clear and precise pronunciation.",
+    "issues": []
+   }
+  }
+ ]
+}
