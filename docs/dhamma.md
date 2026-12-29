@@ -90,3 +90,7 @@ Sets: `KC.mattressSet` (door to a hall, night window), `KC.stomachSet` (needs `r
 ## Vacuum chamber, thin air, boiling (Dec 2026, nam-lai-dueat.js, kit-cute v1.30)
 `KC.vacSet` (cut-open chamber + control room), `KC.airColumnSet` (1 unit = 1 km: beach, Everest 8.85, balloon basket at 19; scroll with `.g.position.y = -km`), `KC.veinSet`, `KC.lungJar`; `KC.airDots` (air as dots, `H` = thins out with height, `from` + `k` = streams in or out), `KC.boilGlass`, `KC.tongue`, `KC.roundGauge`, `KC.wheelValve`.
 Fainting on screen: pose seat `recover` (roll 0), slerp the figure's quaternion from standing to lying (see `fall`), knees need no cut. A real clock that must hit a spoken word: compute the length of the beat before it (see `LN.r5`).
+
+## Horses, a goad, a cut block (Dec 2026, ma-4-tua.js, kit-cute v1.31)
+`KC.horse(T, { coat, mane, sock, blaze })` (back y 2.85, faces +z): `userData.pose({ t, neck 0..1, ear, eye, turn, rear, stomp, step })` every frame. Side view = ry -PI/2, needs camera distance 27. A stick that touches the rump comes in on the near side (local x +0.5), or it goes through the tail; horses are not in clash.js limb by limb, so zoom into those frames.
+`KC.goad`, `KC.stripShadow` (a stick's shadow on the ground), `KC.layerBlock` (hair / skin / bone, `.set(0..3, t, hit)`), set `KC.horseYardSet`. With the 4 chips in the HUD aim the camera lower (look y ~1.6), or the chips cover what stands on the ground. Lying people: `skirt: false`, a skirt turns into a stiff bell.
