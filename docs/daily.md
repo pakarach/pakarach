@@ -29,3 +29,4 @@ Set up by Dan, 24 Dec 2026. He opens the chat in the morning, presses 'Render MP
 - One clip per run. If it cannot be finished well, deliver what works and say what is missing; don't start a second topic.
 
 ## Dan's feedback on daily clips (add one line each time he comments, newest first)
+- 29 Dec 2026 (mao-lap): "hard to tell, a normal drunk sleeps like that too". Every clip that warns about a danger must show NORMAL next to DANGER (same picture, then the one test that tells them apart), early in the clip, with what to do in both cases. Dan said ok to this as a rule for every night.
