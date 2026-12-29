@@ -1,0 +1,19 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "2f56dd4ded304df0",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 4158320,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The speaker sounds perfectly natural with native Central Thai pronunciation and standard tone inflections (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
