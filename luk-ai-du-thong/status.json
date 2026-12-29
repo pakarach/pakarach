@@ -1,0 +1,19 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "3ef773323723b40d",
+   "paragraphs": 10,
+   "ok": true,
+   "bytes": 4901360,
+   "check": {
+    "model": "gemini-3.5-flash-lite",
+    "accent": "10, the speaker sounds completely natural.",
+    "issues": []
+   }
+  }
+ ]
+}
