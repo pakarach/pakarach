@@ -1,0 +1,25 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "abce2f4be6d05db9",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 4298960,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration is completely natural, clear, and native Thai with excellent pacing and warm tone (10/10).",
+    "issues": [
+     {
+      "no": 3,
+      "script": "เรามักคิดว่า เพราะลูกมองไม่เห็นเรา... เลยนึกว่าเราก็มองไม่เห็นเขา แต่อาจไม่ใช่แค่นั้น",
+      "heard": "เรามักคิดว่า เพราะลูกมองไม่เห็นเรา หรือนึกว่าเราก็มองไม่เห็นเขา แต่อาจไม่ใช่แค่นั้น"
+     }
+    ]
+   }
+  }
+ ]
+}
