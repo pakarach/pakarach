@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "8c1f0e72e3783982",
+   "paragraphs": 17,
+   "ok": true,
+   "bytes": 4384880,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "10/10 - Standard Thai spoken very clearly, fluently, and naturally with perfect rhythm and pronunciation.",
+    "issues": []
+   }
+  }
+ ]
+}
