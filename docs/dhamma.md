@@ -101,3 +101,7 @@ Fainting on screen: pose seat `recover` (roll 0), slerp the figure's quaternion 
 
 ## Year boards, month tiles, flip cards (Dec 2026, pi-9-duean.js, kit-cute v1.33)
 `KC.yearBoardSet` (3 x 4 month tiles on two standing boards + a law sheet on an easel, `.slotA(i)` / `.slotB(j)`, `.showB`), `KC.monthTile` (`.set(n)`, `.lit(k)`), `KC.flipCard` (one card, two sides), `KC.numCake` (age on a cake), `KC.cardString` (cards on a string, one goes missing). Sets: `KC.elderPairSet`, `KC.oldNewYearSet`, `KC.retireSet`. A tile that leaves its slot must come forward before it moves sideways (sqrt of the sine), or it cuts through its neighbour.
+
+## Hens, hatching eggs, a worn handle, a sewn ship (Dec 2026, mae-kai-fak-khai.js, kit-cute v1.34)
+`KC.hen` (scale 1.5; best at ry 0.8-1.0 or side view, a hen looking up straight at the camera loses her eyes), `KC.chick`, `KC.egg` (`.set({ warm, crack, wob, hatch })`: the chick rises with the shell cap on its head), `KC.nest` (when a hen sits in it show only eggs 0-2). `KC.workKnife` (`.wear(k)`), `KC.sewnShip` (`.sail`, `.rot(k)`, `.mast`), `KC.boundHeart` (`.loose(k)`), `KC.puddle`. Sets: `KC.henYardSet`, `KC.woodShopSet`, `KC.knifeStageSet`.
+Pale cream (#ecd9bd and lighter) on smooth shapes turns mint green under the calm light: use #cdab82-like tones. Add figures to a set AFTER KD.calm. With chips in the HUD keep everything above y 1310 px (camera look y about 1 lower than without). `KC.tearCal` pages print "ธ.ค." unless `m` is given.
