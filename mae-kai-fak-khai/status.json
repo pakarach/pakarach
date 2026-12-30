@@ -1,0 +1,37 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "c7aec596385f7f05",
+   "paragraphs": 13,
+   "ok": true,
+   "bytes": 4502960,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai speech sounds extremely natural, fluent, and well-articulated, like a professional storyteller or podcaster (10/10).",
+    "issues": [
+     {
+      "no": 2,
+      "script": "แม่ไก่ตัวนี้ อยากให้ลูกออกจากไข่ ที่สุดเลย",
+      "heard": "แม่ไก่ตัวเนี้ย อยากให้ลูกออกจากไข่ ที่สุดเลย"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "9d326ba122ca6096",
+   "paragraphs": 12,
+   "ok": true,
+   "bytes": 4048880,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration is performed by a native Thai speaker with a calm, clear, and perfectly natural cadence (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
