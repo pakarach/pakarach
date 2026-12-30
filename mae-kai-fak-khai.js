@@ -79,7 +79,7 @@
       const talk = (a, e, o) => (win(t, a, e) ? (Math.floor(t * 4) % 2 ? 'talk' : 'neutral') : o);
 
       if (pl === 'yard') {
-        const hen = (h, p, ry, P) => { h.visible = true; h.position.set(...p); h.rotation.y = ry; h.userData.pose(Object.assign({ t }, P)); }, [NL, NR] = S.N, set = (n, i, P) => { const e = n.eggs[i]; e.visible = true; e.scale.setScalar(1); e.userData.set(Object.assign({ t, ph: i * 1.7 }, P)); }, sitB = (P) => hen(S.hB, [2.2, 0.18, 1.0], -1.3, Object.assign({ sit: 1, turn: 0.35, ph: 1 }, P)), only = (n, f) => n.eggs.forEach((e, i) => { e.visible = false; if (i < 3) set(n, i, f(i)); });
+        const hen = (h, p, ry, P) => { h.visible = true; h.position.set(...p); h.rotation.y = ry; h.userData.pose(Object.assign({ t, ph: 0.6 }, P)); }, [NL, NR] = S.N, set = (n, i, P) => { const e = n.eggs[i]; e.visible = true; e.scale.setScalar(1); e.userData.set(Object.assign({ t, ph: i * 1.7 }, P)); }, sitB = (P) => hen(S.hB, [2.2, 0.18, 1.0], -1.3, Object.assign({ sit: 1, turn: 0.35, ph: 1 }, P)), only = (n, f) => n.eggs.forEach((e, i) => { e.visible = false; if (i < 3) set(n, i, f(i)); });
         S.ck.forEach((c) => (c.visible = false)); S.hB.visible = false;
         const chicks = (n0) => S.ck.forEach((c, i) => { const q = ez(cl(n0 - i)); c.visible = q > 0.02; c.scale.setScalar(1.15 * Math.max(0.02, q)); c.userData.pose({ t, ph: i, hop: 0.7, up: 0.3 }); });
         const backA = [-2.2, 0.05, -1.75], cold = (w) => NL.eggs.forEach((e, i) => set(NL, i, { warm: w }));
