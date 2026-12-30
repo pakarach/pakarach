@@ -1,0 +1,25 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "65ad66a07f3fdeac",
+   "paragraphs": 9,
+   "ok": true,
+   "bytes": 3716720,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "น้ำเสียงและสำเนียงภาษาไทยมีความเป็นธรรมชาติสูงมาก ควบคุมจังหวะการพูดได้ชัดเจนและน่าฟัง (9/10)",
+    "issues": [
+     {
+      "no": 6,
+      "script": "พ่อวางช่องนี้",
+      "heard": "เพราะวางช่องนี้"
+     }
+    ]
+   }
+  }
+ ]
+}
