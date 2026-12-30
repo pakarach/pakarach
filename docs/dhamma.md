@@ -109,3 +109,8 @@ Pale cream (#ecd9bd and lighter) on smooth shapes turns mint green under the cal
 ## Big phone, money trail, two chats (Dec 2026, on-ngoen-phit.js, kit-cute v1.35)
 `KC.bigPhone(T)`: person-high phone, `userData.show(key, fn)` redraws the screen only when the key changes; ready screens in `KC.phoneUI` (msgIn, call, send, frozen, dial, chat); `userData.at(u, v)` = a point on the glass for `KD.reach`. `KC.iceBlock` (frozen account), `KC.cashBand`, `KC.slotBox` (an account), `KC.miniBank`, `KC.askCard` (a '?' board that hides a person, sinks to reveal them; mark it fx).
 Sets: `KC.snackStallSet` (seller behind the counter, phone beside her), `KC.moneyTrailSet` (3 places at `.X`, camera distance ~22, `.trail(a, b, k, red)`), `KC.twoChatSet` (normal next to danger as two chats). Running device = a real count of calls instead of seconds.
+
+## Ants, huge leaves, a clear body, puppet strings (Dec 2026, mot-zombie.js, kit-cute v1.36)
+`KC.ant(T, { k, ghost })` (3 units long at k 1, faces +z): `userData.pose({ t, step, amp, shake, bite, stalk, dead, air, surf })` every frame, `step = KC.antStep(distance, k)`; on a round branch or stem `surf: KC.onLog(R / k)`. Ants in one line need 2.85 units between them at k 0.5, or the antennae touch. `ghost: true` = clear shell with brain and muscles, `.fungus(0..1)`. `KC.antBake` for many still ants.
+`KC.bigLeaf`, `KC.puppetBar` + `KC.string` (tie to `pts.knee(i)`; a person's knee = `ch.localToWorld(userData.J.Lkn)`). Sets: `KC.antTrailSet`, `KC.saplingSet` (ruler), `KC.leafSet` (`.on(ant, x, y, angle)`), `KC.graveSet` (26 seedlings), `KC.antLabSet`.
+clash.js does not measure ants: check their vertices against the branch, leaf and each other with a small script.
