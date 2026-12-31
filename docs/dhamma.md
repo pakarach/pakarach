@@ -117,3 +117,7 @@ clash.js does not measure ants: check their vertices against the branch, leaf an
 
 ## Yakkha that changes looks, devas, Sakka's hall (Jan 2027, yak-kin-krot.js, kit-cute v1.37)
 `KD.yakkha(T)`: `userData.grow(0..1)` every frame, ugly and short -> tall and handsome (it sets the scale, multiply afterwards for a smaller copy). `KD.deva(T, { big })`: crown, necklace, armlets. Celestial hall: `KC.tavatimsaSet` (`.seat`; back-row devas at x +-2.5, front row +-3.4), `KC.sakkaThrone`, `KC.riceBowl`, `KC.riceBall` (a flying bite: start and end it small, or it hides a mouth), `KC.layerCake`, `KC.famTableSet` (table top y 1.2, `KC.bigPhone` at `.phone` scale 0.85). Keep a set's beam below the captions (world y under 6 at camera distance 26-29).
+
+## Pool cut open, people in deep water (Jan 2027, jom-nam-ngiap.js, kit-cute v1.38)
+Seat `water` (P.kick 0..1, P.step) + arms `press`; y = water level - 2.85 * scale puts the mouth at the surface, `userData.fly = true`. See `drown` and `play` in the clip. `KC.poolSet` (deck at y 0, `.W` water, `.wave(t, k)`, `.flops(n)`, `.lights(k)`), `KC.tankSet` (two people in glass tanks = normal next to danger, `.divider(false)` = one tank).
+`KC.lifebuoy`, `KC.floatRing`, `KC.reachPole`, `KC.splash`, `KC.ripple`, `KC.towel`. An arm over a floating ring: raise the body (~0.4) and turn the elbow up with `poleL`. Labels under water: z > 1.75, or the water tints them.
