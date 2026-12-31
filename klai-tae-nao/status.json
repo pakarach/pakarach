@@ -1,0 +1,19 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "bb91f1183bd07b1d",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4295120,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "น้ำเสียงพูดเป็นธรรมชาติ ชัดเจน และถูกต้องตามอักขรวิธีภาษาไทยอย่างสมบูรณ์ ให้ 10/10",
+    "issues": []
+   }
+  }
+ ]
+}
