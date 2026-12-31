@@ -1,0 +1,31 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "868b9587e1f6d9a5",
+   "paragraphs": 13,
+   "ok": true,
+   "bytes": 4486640,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration is performed by a native Thai speaker with completely natural intonation, clear pronunciation, and excellent pacing (10/10).",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "b791a4953afb1490",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 3453680,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The Thai narration sounds completely natural, fluent, and native with excellent tone and pacing (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
