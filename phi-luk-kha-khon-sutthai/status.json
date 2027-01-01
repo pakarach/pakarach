@@ -1,0 +1,49 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "9dc3b099b4d90d2f",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 5431760,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural, fluent, and well-paced like a native Thai storyteller (10/10).",
+    "issues": []
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "f7bc9f50af0c5b83",
+   "paragraphs": 15,
+   "ok": true,
+   "bytes": 5261360,
+   "check": {
+    "model": "gemini-3.5-flash-lite",
+    "accent": "9",
+    "issues": [
+     {
+      "no": 8,
+      "script": "ตะโกนฝ่าน้ำเข้ามา",
+      "heard": "ตะโกนฝ่าหนามเข้ามา"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part3.wav",
+   "hash": "613df670c8f4949b",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4922000,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "10/10 - Extremely natural, soft whisper-tone native Thai pronunciation with accurate rhythm and emotion.",
+    "issues": []
+   }
+  }
+ ]
+}
