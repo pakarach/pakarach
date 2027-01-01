@@ -133,3 +133,8 @@ Seat `ride` (P.rw, P.rd) = astride a horse or an elephant's neck, trousers only.
 Seat `shoulders` + `KD.shoulderY(lower)`: one adult stands on another (see `tower` in the clip; upper figure scale 0.9, z -0.1, trousers, keep the lower head almost still or it meets the thighs). `KC.yoke` = plank across the shoulders with two people sitting on it (see `carry`). Gripping an upright pole: wrist 0.13 behind it, fingers pointing at it, or the forearm cuts the pole.
 Set: `KC.acroSet` (village square, `.seats` for a baked audience, `.flags(t)`), `KC.bambooPole`, `KC.drum`. `KC.levelHud` = 2D spirit level as the running device; colour follows `o.a` (how far it swings), not the bubble.
 When beats are longer than their voice, use `VN` / `F` of this clip: fractions of the spoken part, so captions stay on the words.
+
+## Downhill road, pedal, brake cut open, escape ramp (Jan 2027, brake-long-khao.js, kit-cute v1.42)
+`KC.cutDoor(KC.sedan(T))` + `KC.carControls(T, car)`: driver's side open (camera az -0.6 .. -1.0), seat `pedal` with P.press 0..1 and `.pedal(k)` for the same k; `.gear(k)`, `.hand(k)`, reach `.knob` / `.grip`, `.hazard(on)`. Gear and hand brake are seen from az -0.1 .. -0.4, el ~0.55.
+Sets: `KC.hillRoadSet` (put the car in `.deck`, cliff on +x so az < 0), `KC.brakeLabSet` (firm pedal next to sinking pedal), `KC.rampSet` (`.drive(obj, s, wheelbase, sink)`, `.sAt(z)`), `KC.viewBaySet`. `KC.coach` = long-distance bus. With the timer bar on, aim lower (look y ~1.35) so that the pedal stays above it.
+KD.calm hides any mesh whose radius is exactly 0.09: use 0.095.

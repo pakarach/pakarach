@@ -142,6 +142,9 @@
   ARMS.hug = () => ({ R: { p: [-0.2, 0.26, 0.74], d: [0.98, -0.1, 0.12], n: [0.1, 0, -1] }, L: { p: [0.2, 0.2, 0.75], d: [-0.98, -0.1, 0.12], n: [-0.1, 0, -1] } });
   ARMS.phone = () => ({ R: { p: [-0.15, 0.4, 0.47], d: [0.1, 0.9, 0.35], n: [1, 0, 0.1] }, L: { p: [0.15, 0.4, 0.47], d: [-0.1, 0.9, 0.35], n: [-1, 0, 0.1] } });
   /* getting up on screen: P.rise 0 = crouched on the floor, 1 = standing (no jump between seats) */
+  /* driver with the right foot on the brake pedal of KC.carControls: P.press 0 (pedal up) .. 1 (pedal on the floor). KD.PEDAL(k) = where the sole is, hip-side units of the figure */
+  KD.PEDAL = (k) => { const f = lerp(0.95, 0.34, k), an = [-0.06, 0.125 - 0.02 * k, 0.7 + 0.07 * k]; return { f, an, pad: [an[0] - 0.01, an[1] + 0.17 * Math.sin(f) - 0.088 * Math.cos(f), an[2] + 0.17 * Math.cos(f) + 0.088 * Math.sin(f)] }; };
+  SEAT.pedal = (P) => { const h = (P.seatY == null ? 0.72 : P.seatY) + 0.15, q = KD.PEDAL(P.press || 0); return { hip: h, R: { an: q.an, to: [-0.04, Math.sin(q.f), Math.cos(q.f)], sole: [0, -Math.cos(q.f), Math.sin(q.f)], pole: [-0.25, 0.7, 1] }, L: { kn: [0.19, h + 0.02, 0.71], an: [0.19, 0.085, 0.72], to: [0.1, 0, 1] }, pole: [0, 0.4, 1] }; };
   SEAT.rise = (P) => { const k = P.rise || 0; return { hip: lerp(0.5, 1.5, k), z: lerp(-0.12, 0, k), R: { an: [-0.16, 0.085, 0], to: [-0.12, 0, 1] }, L: { an: [0.16, 0.085, 0.04], to: [0.12, 0, 1] } }; };
   /* archer = left arm holds a bow out to the figure's left (+x), right hand draws at the chest: use KC.bow at KD.ARCHER.grip (upper-body space); hop = standing on the left leg, right foot lifted after a stubbed toe */
   ARMS.archer = () => ({ R: { p: [0.2, 0.8, 0.42], d: [1, 0.05, 0.05], n: [0, 0, -1] }, L: { p: [1.16, 0.72, 0.42], d: [0.12, 1, 0], n: [1, 0, 0] } }); KD.ARCHER = { grip: [1.24, 0.83, 0.42] };
