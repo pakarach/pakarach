@@ -11,7 +11,7 @@
 (function () {
   const T = THREE, U = VE.u, PI = Math.PI, CO = KD.pal.gold, CB = KD.pal.cream, RD = '#b5442e', GR = '#55743a', BR = '#5a3c22';
   const cl = U.clamp, ez = U.easeIO, eo = U.easeOut, lerp = U.lerp, ph = (t, a, b) => cl((t - a) / (b - a)), pk = (t, a, b, f) => ez(ph(t, a, a + (f || 0.3))) * (1 - ez(ph(t, b - (f || 0.3), b)));
-  const SPAN = [['cover', 3.3], ['h1', 5], ['w1', 6], ['w2', 5], ['cmp', 7], ['ok', 2.6], ['sp', 5], ['t1', 4.5], ['t2', 5.3], ['t3', 4.8], ['t4', 5], ['r1', 8.3], ['tw', 7.3], ['pv', 5.2], ['q', 4.8], ['end', 1.6]], IDS = SPAN.map((x) => x[0]), TAIL = -0.04, LEAD = 0.14;
+  const SPAN = [['cover', 3.3], ['h1', 5], ['w1', 6], ['w2', 5], ['cmp', 7], ['ok', 2.6], ['sp', 5], ['t1', 4.5], ['t2', 5.3], ['t3', 4.8], ['t4', 5], ['r1', 8.3], ['tw', 7.3], ['pv', 5.2], ['q', 4.8], ['end', 1.6]], IDS = SPAN.map((x) => x[0]), TAIL = 0.4, LEAD = 0.14;
   const VO = window.DATA && DATA.vo, VS = VO && Object.assign({}, VO, { segs: VO.segs.map((q) => [q[0], q[1] - TAIL]) });
   const B = VE.beats(SPAN.map((x) => x.slice()), VS, LEAD), A = (id, d) => B.at(id) + (d || 0), E = (id) => B.end(id), VOICE = VE.voice(VO, B); window.__beats = IDS.map((id) => [id, A(id), E(id)]);
   const beatOf = (t) => { for (const id of IDS) if (t < E(id)) return id; return 'end'; };
