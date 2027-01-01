@@ -324,3 +324,6 @@
     const H0 = H.scale.clone(); let last = -1; ud.k = 1; ud.grow = (k) => { k = Math.max(0, Math.min(1, k)); ch.scale.setScalar(lerp(o.s0, o.s1, k)); ud.k = k; if (Math.abs(k - last) < 1e-4) return; last = k; const e = k * k * (3 - 2 * k), q = Math.max(0, 1 - e * 1.25); sk.color.copy(cU).lerp(cF, e); tp.color.copy(tU).lerp(tF, e); ud.botM.color.copy(bU).lerp(bF, e); parts.forEach(([a, b]) => { a.visible = q > 0.02; a.scale.copy(b).multiplyScalar(Math.max(0.02, q)); }); const j = Math.max(0, (e - 0.45) / 0.55); J.forEach((a) => { a.visible = j > 0.02; a.scale.setScalar(Math.max(0.02, j)); }); H.scale.set(H0.x * lerp(1.22, 1, e), H0.y * lerp(0.94, 1, e), H0.z * lerp(1.08, 1, e)); };
     ud.nm = 'ยักษ์'; ud.grow(0); return ch; };
 })();
+
+/* ---------- seat 'ride' (Jan 2027, mued-pai-sawang.js): astride a horse or an elephant's neck. P.rw = knee distance from the middle (figure units), P.rd = how far the knees drop. Use trousers (skirt: false). ---------- */
+KD.SEAT.ride = (P) => { const w = P.rw || 0.72, d = P.rd == null ? 0.14 : P.rd; return { hip: 1.5, R: { kn: [-w, 1.5 - d, 0.2], an: [-w - 0.07, 0.78, 0.12], to: [-0.12, -0.15, 1] }, L: { kn: [w, 1.5 - d, 0.2], an: [w + 0.07, 0.78, 0.12], to: [0.12, -0.15, 1] } }; };
