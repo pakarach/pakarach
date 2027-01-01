@@ -1,0 +1,25 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "13745e04f018a768",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4937840,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai speech is completely natural, clear, and well-paced, spoken by a native speaker with excellent intonation (10/10).",
+    "issues": [
+     {
+      "no": 12,
+      "script": "แต่จริง ๆ แล้ว เบรกเตือนเขาก่อน ด้วยกลิ่นไหม้",
+      "heard": "แต่จริง ๆ แล้ว เบรกเตือนก่อน ๆ ด้วยกลิ่นไหม้"
+     }
+    ]
+   }
+  }
+ ]
+}
