@@ -1,0 +1,25 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "71cfa99fb23ea669",
+   "paragraphs": 14,
+   "ok": true,
+   "bytes": 4766480,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural and fluent like a native Thai storyteller, 10/10.",
+    "issues": [
+     {
+      "no": 2,
+      "script": "สตราสบูร์ก",
+      "heard": "สตราบวก"
+     }
+    ]
+   }
+  }
+ ]
+}
