@@ -1,0 +1,43 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "3b232732860742b7",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 4426640,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai reading sounds extremely natural, fluent, and clear with correct tonal pronunciation (10/10).",
+    "issues": [
+     {
+      "no": 10,
+      "script": "ส่วนคนที่สว่างมา แต่ทำไม่ดี ก็ใช้ทางเส้นเดียวกันนี่แหละ แค่เดินลง",
+      "heard": "ส่วนคนที่สว่างมา แต่ทำไม่ดี ก็ใช้ทางเส้นเดียวกันเนี่ยแหละ แค่เดินลง"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "b94ee626971869c7",
+   "paragraphs": 10,
+   "ok": true,
+   "bytes": 3338480,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural, clear, and native with excellent storytelling tone and cadence (10/10).",
+    "issues": [
+     {
+      "no": 1,
+      "script": "ไฟรอบตัวเขา ยังสว่างเท่าเดิม แต่ข้างใน เริ่มมืดลงแล้ว",
+      "heard": "ไฟรอบตัวเขา ยังสว่างเท่าเดิม แต่ข้างใน เริ่มมืดลงและ"
+     }
+    ]
+   }
+  }
+ ]
+}
