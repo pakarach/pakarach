@@ -1,0 +1,43 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "dde0f152073fb547",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 3580880,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural and like a native Thai speaker, 10/10.",
+    "issues": [
+     {
+      "no": 2,
+      "script": "คนหนึ่งยืนบนพื้น",
+      "heard": "คนนึงยืนบนพื้น"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "6674ec05a245da4d",
+   "paragraphs": 10,
+   "ok": true,
+   "bytes": 3300560,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "Native Thai speaker reading in a calm, highly natural storytelling tone, 10/10.",
+    "issues": [
+     {
+      "no": 10,
+      "script": "แล้วตอนนี้",
+      "heard": "แล้วตอนเนี้ย"
+     }
+    ]
+   }
+  }
+ ]
+}
