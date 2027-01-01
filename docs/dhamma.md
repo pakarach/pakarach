@@ -138,3 +138,9 @@ When beats are longer than their voice, use `VN` / `F` of this clip: fractions o
 `KC.cutDoor(KC.sedan(T))` + `KC.carControls(T, car)`: driver's side open (camera az -0.6 .. -1.0), seat `pedal` with P.press 0..1 and `.pedal(k)` for the same k; `.gear(k)`, `.hand(k)`, reach `.knob` / `.grip`, `.hazard(on)`. Gear and hand brake are seen from az -0.1 .. -0.4, el ~0.55.
 Sets: `KC.hillRoadSet` (put the car in `.deck`, cliff on +x so az < 0), `KC.brakeLabSet` (firm pedal next to sinking pedal), `KC.rampSet` (`.drive(obj, s, wheelbase, sink)`, `.sAt(z)`), `KC.viewBaySet`. `KC.coach` = long-distance bus. With the timer bar on, aim lower (look y ~1.35) so that the pedal stays above it.
 KD.calm hides any mesh whose radius is exactly 0.09: use 0.095.
+
+## Dancing crowd, old European town, school camp (Jan 2027, ten-mai-yut.js, kit-cute v1.43)
+`KD.dance(ch, step, { k 0..1, v 0..2, w, lift })`: k blends from standing to dancing, so dancing can start and die down on screen. `KD.flip(ch, 16, poseAt, 0.055)` = a MOVING figure on one mesh; `.make()` goes into `KD.crowd` like a baked one, `.set(u)` once per frame per look (8 looks x 34 copies is fine). In a crowd use `w: 0` (narrow arms) and 1.7 between neighbours; clash.js does not measure crowd against crowd, count shared 0.14 voxels instead.
+Clothes about 1500: `KD.person({ tunic: true })` for men (lift at most 0.14), `{ skirt: true, flare: 0.33-0.5 }` for women, `KC.coif` (grey-white: cream looks like blond hair), `KC.feltCap`, `KC.doctorCap`. Instruments `KC.pipe`, `KC.tabor` (`.play(t, k, speed)`).
+Sets: `KC.strasSet` (`.build(0..1)` lays or removes the stage plank by plank), `KC.campSet` (figures at scale 0.62), `KC.twoRingSet` (danger next to right way), `KC.shrineSet`. `KC.spot` = glowing ring under a person.
+One paragraph spoken over two sets: split its segment at a pause (see `KS`).
