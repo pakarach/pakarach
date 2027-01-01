@@ -128,3 +128,8 @@ Seat `water` (P.kick 0..1, P.step) + arms `press`; y = water level - 2.85 * scal
 
 ## Dark to light: riding, lanes, night street (Jan 2027, mued-pai-sawang.js, kit-cute v1.40)
 Seat `ride` (P.rw, P.rd) = astride a horse or an elephant's neck, trousers only. `KC.riseSet` (`.st[i]` = five places from the ground to a palace terrace; change place with a quick shrink / grow, see `stepOf`), `KC.fourLaneSet` (`.show(a, b)`), `KC.afterPartySet` (2 a.m. street; `.sign` only when the camera is high), `KC.heartLamp` (inner light over a head), `KC.dustPan`. Helpers in the clip: `broom()` (two hands on a broom), `torch()` (torch + beam to a point on the ground). With chips in the HUD aim ~0.7 lower than without. Street scenes: give people shoes (`barefoot: false, shoes`).
+
+## Standing on shoulders, a plank on the shoulders, spirit level (Jan 2027, yuen-bon-lai.js, kit-cute v1.41)
+Seat `shoulders` + `KD.shoulderY(lower)`: one adult stands on another (see `tower` in the clip; upper figure scale 0.9, z -0.1, trousers, keep the lower head almost still or it meets the thighs). `KC.yoke` = plank across the shoulders with two people sitting on it (see `carry`). Gripping an upright pole: wrist 0.13 behind it, fingers pointing at it, or the forearm cuts the pole.
+Set: `KC.acroSet` (village square, `.seats` for a baked audience, `.flags(t)`), `KC.bambooPole`, `KC.drum`. `KC.levelHud` = 2D spirit level as the running device; colour follows `o.a` (how far it swings), not the bubble.
+When beats are longer than their voice, use `VN` / `F` of this clip: fractions of the spoken part, so captions stay on the words.

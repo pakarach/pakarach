@@ -327,3 +327,7 @@
 
 /* ---------- seat 'ride' (Jan 2027, mued-pai-sawang.js): astride a horse or an elephant's neck. P.rw = knee distance from the middle (figure units), P.rd = how far the knees drop. Use trousers (skirt: false). ---------- */
 KD.SEAT.ride = (P) => { const w = P.rw || 0.72, d = P.rd == null ? 0.14 : P.rd; return { hip: 1.5, R: { kn: [-w, 1.5 - d, 0.2], an: [-w - 0.07, 0.78, 0.12], to: [-0.12, -0.15, 1] }, L: { kn: [w, 1.5 - d, 0.2], an: [w + 0.07, 0.78, 0.12], to: [0.12, -0.15, 1] } }; };
+
+/* ---------- seat 'shoulders' (Jan 2027, yuen-bon-lai.js): standing on somebody's shoulders. Feet wide apart beside the lower head, knees pushed outwards so the shins pass it. P.sk = spread 0..1. Put the figure at y = KD.shoulderY(lower) in the lower figure's space, z about -0.06; trousers only. ---------- */
+KD.SEAT.shoulders = () => ({ hip: 1.37, z: -0.34, R: { an: [-0.41, 0.085, -0.06], to: [-0.3, 0, 1], pole: [-1, 0, 0.05] }, L: { an: [0.41, 0.085, -0.06], to: [0.3, 0, 1], pole: [1, 0, 0.05] } });
+KD.shoulderY = (ch) => 2.44 * ch.scale.x;
