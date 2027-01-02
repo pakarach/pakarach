@@ -144,3 +144,7 @@ KD.calm hides any mesh whose radius is exactly 0.09: use 0.095.
 Clothes about 1500: `KD.person({ tunic: true })` for men (lift at most 0.14), `{ skirt: true, flare: 0.33-0.5 }` for women, `KC.coif` (grey-white: cream looks like blond hair), `KC.feltCap`, `KC.doctorCap`. Instruments `KC.pipe`, `KC.tabor` (`.play(t, k, speed)`).
 Sets: `KC.strasSet` (`.build(0..1)` lays or removes the stage plank by plank), `KC.campSet` (figures at scale 0.62), `KC.twoRingSet` (danger next to right way), `KC.shrineSet`. `KC.spot` = glowing ring under a person.
 One paragraph spoken over two sets: split its segment at a pause (see `KS`).
+
+## Comedy, several voices, gravestones, moon (Jan 2027, uan-khuen-mai.js, kit-cute v1.44)
+`voice/merge.py` packs several voices (one job per speaker) into one vo json, one seg or `null` per beat; see `uan-khuen-mai.sh`. Beat lengths come from `PLAN` in the clip (voice + a chosen silence), not from VE.beats, so punch lines keep their timing.
+`KC.tombstone(T, head, text)`, sets `KC.dressRoomSet`, `KC.moonSet(T, DATA.world, { flag })`, `KC.tombHillSet(T, [[head, text] x 6])`. Falling flat like a plank: rotation order YXZ, see beat f4.
