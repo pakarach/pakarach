@@ -7,8 +7,13 @@
    "file": "part1.wav",
    "hash": "5b1daf6b14b4d4d7",
    "paragraphs": 3,
-   "ok": false,
-   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 6h23m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+   "ok": true,
+   "bytes": 300080,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The speaker sounds completely native, expressive, and natural with appropriate conversational tone and pronunciation, 10/10.",
+    "issues": []
+   }
   }
  ]
 }
