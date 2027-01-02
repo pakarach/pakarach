@@ -1,0 +1,14 @@
+{
+ "voice": "Aoede",
+ "voice_id": "Aoede",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "8c3e4d8f43cbc51b",
+   "paragraphs": 6,
+   "ok": false,
+   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 6h23m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+  }
+ ]
+}
