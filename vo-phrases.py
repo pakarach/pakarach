@@ -29,7 +29,7 @@ for k, (a, b) in enumerate(v['segs'], 1):
     INF = 1e9; D = [[INF] * (len(g) + 1) for _ in range(need + 1)]; D[0] = [0] * (len(g) + 1); B = {}
     for i in range(1, need + 1):
         for j in range(1, len(g) + 1):
-            c = D[i - 1][j - 1] + (g[j - 1][0] - exp[i - 1]) ** 2 - 1.5 * min(g[j - 1][1], 0.7)
+            c = D[i - 1][j - 1] + (g[j - 1][0] - exp[i - 1]) ** 2 - 9 * min(g[j - 1][1], 0.9)
             if c < D[i][j - 1]: D[i][j] = c; B[i, j] = 1
             else: D[i][j] = D[i][j - 1]; B[i, j] = 0
     r = []; j = len(g); i = need

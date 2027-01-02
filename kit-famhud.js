@@ -8,7 +8,7 @@
   FH.make = (beats, add) => {
     const DATA = window.DATA || {}, B0 = Object.entries(beats).map((q) => q.slice()), vo = DATA.vo; if (vo) (vo.segs || []).forEach((q, i) => { const id = B0[i + 1][0]; B0[i + 1][1] = q[1] - q[0] + 0.8 + ((add || {})[id] || 0.15); });
     const B = VE.beats(B0, vo), MK = (vo && vo.marks) || {}, F = { B, at: B.at, end: B.end, DUR: B.DUR, vo }; F.ORDER = B0.map((b) => b[0]).filter((k) => k !== 'end');
-    F.P = (id, i) => B.at(id) + B.lead + (MK[id] && MK[id][i] != null ? MK[id][i] - 0.05 : (B.dur(id) - 1) * i / 5);
+    F.P = (id, i) => (MK[id] && MK[id][i] == null && console.error('no phrase ' + id + ' ' + i), 0) || B.at(id) + B.lead + (MK[id] && MK[id][i] != null ? MK[id][i] - 0.05 : (B.dur(id) - 1) * i / 5);
     F.beatAt = (t) => F.ORDER.find((k) => t < B.end(k)) || F.ORDER[F.ORDER.length - 1];
     F.ease = (a, b, t) => { const x = U.clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); }; F.mix = (a, b, k) => a + (b - a) * k;
     F.cam = (shots) => { F.CAM = []; for (const [a, b, p, q] of shots) F.CAM.push(Object.assign({ t: a }, p), Object.assign({ t: b - 0.001 }, q || p)); }; return F;
