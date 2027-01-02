@@ -7,8 +7,13 @@
    "file": "part1.wav",
    "hash": "40a485860ea88f8a",
    "paragraphs": 9,
-   "ok": false,
-   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 5h47m5s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+   "ok": true,
+   "bytes": 4001360,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "Natural native Thai narration with clear pacing and emotive tone, 10/10.",
+    "issues": []
+   }
   }
  ]
 }
