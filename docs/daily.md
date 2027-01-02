@@ -7,6 +7,7 @@ Set up by Dan, 24 Dec 2026. He opens the chat in the morning, presses 'Render MP
 | dhamma | one teaching from the Tipitaka, series พุทธวิธี (cosmology = พุทธจักรวาล, a person's life = พุทธโปรไฟล์) | ~3 min | 2 |
 | know-a | useful today: survival, health, safety, money basics, how-to (รู้ไว้ รอดได้, ความรู้รอบตัว) | 60-90 s, Reel formula | 1 |
 | know-b | surprising: strange fact, what-if, space, animals, body, history, or a trending-news explainer (ทันข่าว) | 60-90 s, Reel formula | 1 |
+| jaifu | one TRUE heartwarming story, series ใจฟูสตอรี่ (Dan liked khong-khwan-17-pi, 2 Jan 2027, and asked for one every day) | ~1:45-2:20 | 2 |
 | shopee | affiliate clip from Dan's product screenshots (affiliate-photo-review-clips skill) | 22-28 s | 0, music only |
 
 ## Steps
@@ -30,3 +31,10 @@ Set up by Dan, 24 Dec 2026. He opens the chat in the morning, presses 'Render MP
 
 ## Dan's feedback on daily clips (add one line each time he comments, newest first)
 - 29 Dec 2026 (mao-lap): "hard to tell, a normal drunk sleeps like that too". Every clip that warns about a danger must show NORMAL next to DANGER (same picture, then the one test that tells them apart), early in the clip, with what to do in both cases. Dan said ok to this as a rule for every night.
+
+## Slot jaifu (ใจฟูสตอรี่)
+- Model clip: `khong-khwan-17-pi.js` (sets, hand-overs, cover with the series name, caption style). New story, new sets and a new hook each day; do not reuse its scene order.
+- The story must be true: at least two sources, one of them the original outlet or the person's own account. Viral stories are often invented: check for fact-checks first; AI-written kindness sites and 'share this' posts are not sources. Details that only one source gives: leave out, or tell Dan.
+- Vary it: strangers, animals, old people, children, work, Thailand and abroad; not two days in a row with the same theme, ending or country. Any year is fine, it need not be news.
+- Real people are allowed in this slot only, and only when they told the story publicly themselves: first names, generic figures (no likeness), nothing about them beyond the story, no addresses, a child only with what the family made public. Tag 'เรื่องจริง · ภาพจำลอง', source line at the end. Poems, letters and posts: say what they are about, do not quote them.
+- Shape: a hook that makes the viewer ask 'would I?', go back to the start, the quiet turn, a long wait or effort shown as a real count, the reunion, one last twist, one question anyone can answer. Warm, not cringe: no begging for tears, no moral lecture. Illness or death in a few respectful words, never shown; no killings, abuse or suicide.
