@@ -148,3 +148,7 @@ One paragraph spoken over two sets: split its segment at a pause (see `KS`).
 ## Comedy, several voices, gravestones, moon (Jan 2027, uan-khuen-mai.js, kit-cute v1.44)
 `voice/merge.py` packs several voices (one job per speaker) into one vo json, one seg or `null` per beat; see `uan-khuen-mai.sh`. Beat lengths come from `PLAN` in the clip (voice + a chosen silence), not from VE.beats, so punch lines keep their timing.
 `KC.tombstone(T, head, text)`, sets `KC.dressRoomSet`, `KC.moonSet(T, DATA.world, { flag })`, `KC.tombHillSet(T, [[head, text] x 6])`. Falling flat like a plank: rotation order YXZ, see beat f4.
+
+## True heartwarming story, toy shop, tree rooms, snow square (Jan 2027, khong-khwan-17-pi.js, kit-cute v1.45)
+Model clip for ใจฟูสตอรี่ in the calm look (2:18, 14 takes). Sets: `KC.toyStoreSet`, `KC.treeRoomSet({ wall, door, chair })` (rug top y 0.055: people and props stand on it), `KC.snowSquareSet` (`.snow(t)`), `KC.skyFieldSet` (figure on a cloud, catcher below). Props: xmasTree, rcTruck, ragDoll, teddy, envelope, letter, bauble (picture inside), ballCap, batToy, mitt, baseball, ballStool.
+Handing a thing over: both palms meet, then the thing lerps between the two hands (`hand`, beats g2, r2), a box between two palms: `carry` (m3). Children with gifts: pose, add the gift to `userData.up`, `KD.bake`, `KD.crowd`.
