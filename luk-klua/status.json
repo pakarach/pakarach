@@ -1,0 +1,14 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "b94f91bd8fa4c33e",
+   "paragraphs": 9,
+   "ok": false,
+   "error": "429 {\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 5h43m14s or upgrade your tier at https://aistudio.google.com/rate-limit.\\\",\\\"code\\\":\\\"too_many_requests\\\"}}\"}"
+  }
+ ]
+}

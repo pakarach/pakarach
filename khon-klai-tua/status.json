@@ -1,0 +1,19 @@
+{
+ "voice": "Laomedeia",
+ "voice_id": "Laomedeia",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "ac9d73e0bc2a01ee",
+   "paragraphs": 8,
+   "ok": true,
+   "bytes": 3692720,
+   "check": {
+    "model": "gemini-3.6-flash",
+    "accent": "The Thai speech is completely natural, native, clear, and perfectly paced (10/10).",
+    "issues": []
+   }
+  }
+ ]
+}
