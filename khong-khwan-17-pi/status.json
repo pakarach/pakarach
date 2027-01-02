@@ -1,0 +1,48 @@
+{
+ "voice": "Daro",
+ "voice_id": "en-us-daro",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part1.wav",
+   "hash": "2106aac0e6ef9e84",
+   "paragraphs": 11,
+   "ok": true,
+   "bytes": 3533840,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The narration sounds completely natural and native with excellent storytelling tone and clear pronunciation, 10/10.",
+    "issues": [
+     {
+      "no": 5,
+      "script": "แล้วยังไม่ลืมหยิบตุ๊กตา",
+      "heard": "และยังไม่ลืมหยิบตุ๊กตา"
+     },
+     {
+      "no": 11,
+      "script": "ทำแบบนี้",
+      "heard": "ทำแบบเนี้ย"
+     }
+    ]
+   }
+  },
+  {
+   "file": "part2.wav",
+   "hash": "7b6e8e745e167684",
+   "paragraphs": 9,
+   "ok": true,
+   "bytes": 3012560,
+   "check": {
+    "model": "gemini-3.8-flash",
+    "accent": "The Thai narration sounds completely natural, emotionally well-paced, and native (10/10).",
+    "issues": [
+     {
+      "no": 9,
+      "script": "แล้วคุณล่ะ",
+      "heard": "เฮ้อ แล้วคุณล่ะ"
+     }
+    ]
+   }
+  }
+ ]
+}
